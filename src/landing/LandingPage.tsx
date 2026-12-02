@@ -1,5 +1,5 @@
 import landingPages from '../content/landingPages.json'
-import { localizedPath, type LandingPageId, type Locale } from '../i18n'
+import { hasPage, localizedPath, type LandingPageId, type Locale } from '../i18n'
 import SiteHeader from '../SiteHeader'
 import DownloadButton from '../DownloadButton'
 import GuideLinks from './GuideLinks'
@@ -23,8 +23,8 @@ interface LandingEntry {
   related?: LandingPageId[]
   checked?: string
   sources?: { label: string; url: string }[]
-  en: LandingCopy & { nav: string }
-  zh: LandingCopy & { nav: string }
+  en?: LandingCopy & { nav: string }
+  zh?: LandingCopy & { nav: string }
 }
 
 function checkedLabel(value: string, locale: Locale) {
@@ -37,11 +37,13 @@ function checkedLabel(value: string, locale: Locale) {
 export default function LandingPage({ page, locale = 'en' }: { page: LandingPageId; locale?: Locale }) {
   const entries = landingPages.pages as LandingEntry[]
   const entry = entries.find(({ id }) => id === page)!
-  const copy = entry[locale]
+  const copy = entry[locale]!
   const zh = locale === 'zh'
   const home = localizedPath('home', locale)
   const hub = entries[0]
-  const navName = (id: string) => entries.find((candidate) => candidate.id === id)![locale].nav
+  const navName = (id: string) => entries.find((candidate) => candidate.id === id)![locale]!.nav
+  // Shared related lists may name a page that exists only in the other language.
+  const related = (ids: LandingPageId[] = []) => ids.filter((id) => hasPage(id, locale))
   // Reviews and guides are articles: they lead with the reader's question and say plainly who wrote them.
   const isArticle = entry.kind === 'review' || entry.kind === 'guide'
   const underHub = entry !== hub && (entry.kind === 'compare' || entry.kind === 'review')
@@ -65,7 +67,7 @@ export default function LandingPage({ page, locale = 'en' }: { page: LandingPage
           <nav className="landing-breadcrumbs" aria-label={zh ? '页面路径' : 'Breadcrumb'}>
             <ol>
               <li><a href={home}>TypeAloud</a></li>
-              {underHub && <li><a href={localizedPath(hub.id as LandingPageId, locale)}>{hub[locale].nav}</a></li>}
+              {underHub && <li><a href={localizedPath(hub.id as LandingPageId, locale)}>{hub[locale]!.nav}</a></li>}
               <li aria-current="page">{copy.nav}</li>
             </ol>
           </nav>
@@ -107,11 +109,11 @@ export default function LandingPage({ page, locale = 'en' }: { page: LandingPage
             </section>
           ))}
           {!copy.table && sources}
-          {copy.related && (
+          {related(copy.related).length > 0 && (
             <section className="landing-related" aria-labelledby="landing-related-title">
               <h2 id="landing-related-title">{zh ? '逐个详细对比' : 'Detailed comparisons'}</h2>
               <ul>
-                {copy.related.map((id) => <li key={id}><a href={localizedPath(id, locale)}>{navName(id)}</a></li>)}
+                {related(copy.related).map((id) => <li key={id}><a href={localizedPath(id, locale)}>{navName(id)}</a></li>)}
               </ul>
             </section>
           )}
@@ -121,11 +123,11 @@ export default function LandingPage({ page, locale = 'en' }: { page: LandingPage
               {copy.faq.map(({ q, a }) => <div key={q}><dt>{q}</dt><dd><RichText value={a} locale={locale} /></dd></div>)}
             </dl>
           </section>
-          {entry.related && (
+          {related(entry.related).length > 0 && (
             <section className="landing-related" aria-labelledby="landing-more-title">
               <h2 id="landing-more-title">{entry.kind === 'compare' || entry.kind === 'review' ? (zh ? '相关对比' : 'Related comparisons') : (zh ? '相关阅读' : 'Related reading')}</h2>
               <ul>
-                {entry.related.map((id) => <li key={id}><a href={localizedPath(id, locale)}>{navName(id)}</a></li>)}
+                {related(entry.related).map((id) => <li key={id}><a href={localizedPath(id, locale)}>{navName(id)}</a></li>)}
               </ul>
             </section>
           )}

@@ -11,6 +11,11 @@ describe('global language switch', () => {
     expect(html).toContain('中文')
     expect(html).toContain('EN')
   })
+  it('points a one-language page at the roundup in the other language', () => {
+    const html = renderToStaticMarkup(<LanguageSwitcher locale="en" page="dragon-mac-alternative" />)
+    expect(html).toContain('href="/dragon-mac-alternative"')
+    expect(html).toContain('href="/zh/best-dictation-apps-mac"')
+  })
   it('localizes accessible text and marks the selected language', () => {
     const html = renderToStaticMarkup(<LanguageSwitcher locale="zh" page="home" />)
     expect(html).toContain('aria-label="网站语言"')

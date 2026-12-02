@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import landingPages from './content/landingPages.json'
-import { landingPageIds, localizedPath, parseRoute, switchLocaleHref } from './i18n'
+import { hasPage, landingPageIds, localizedPath, parseRoute, singleLanguagePageIds, switchLocaleHref } from './i18n'
 
 describe('locale routes', () => {
   it.each([
@@ -19,20 +19,27 @@ describe('locale routes', () => {
   it.each(['/zh-extra', '/zh/updates-extra', '/changelog/unknown', '//evil.example', '/ZH'])('does not guess locales from prefixes: %s', path => {
     expect(parseRoute(path)).toBeNull()
   })
-  it('routes every landing page in both languages and keeps the route list in sync with its content', () => {
-    expect(landingPages.pages.map(({ id }) => id)).toEqual([...landingPageIds])
-    for (const page of landingPages.pages) {
+  it('routes every landing page in the languages it is written in and keeps the route list in sync with its content', () => {
+    const entries = landingPages.pages as { id: string; kind: string; en?: { related?: string[] }; zh?: { related?: string[] } }[]
+    expect(entries.map(({ id }) => id)).toEqual([...landingPageIds])
+    expect(entries.filter((page) => !page.en || !page.zh).map(({ id }) => id).sort()).toEqual([...singleLanguagePageIds].sort())
+    for (const page of entries) {
       expect(['compare', 'product', 'review', 'guide']).toContain(page.kind)
       for (const locale of ['en', 'zh'] as const) {
-        const related = (page[locale] as { related?: string[] }).related ?? []
-        for (const id of related) expect(landingPageIds as readonly string[]).toContain(id)
+        expect(Boolean(page[locale])).toBe(hasPage(page.id as never, locale))
+        for (const id of page[locale]?.related ?? []) expect(hasPage(id as never, locale)).toBe(true)
       }
     }
     for (const id of landingPageIds) {
-      expect(parseRoute(`/${id}`)).toEqual({ page: id, locale: 'en' })
-      expect(parseRoute(`/zh/${id}/`)).toEqual({ page: id, locale: 'zh' })
-      expect(switchLocaleHref(`/${id}`, 'zh')).toBe(`/zh/${id}`)
+      expect(parseRoute(`/${id}`)).toEqual(hasPage(id, 'en') ? { page: id, locale: 'en' } : null)
+      expect(parseRoute(`/zh/${id}/`)).toEqual(hasPage(id, 'zh') ? { page: id, locale: 'zh' } : null)
+      if (hasPage(id, 'en') && hasPage(id, 'zh')) expect(switchLocaleHref(`/${id}`, 'zh')).toBe(`/zh/${id}`)
     }
+  })
+  it('sends the language link of a one-language page to the roundup in the other language', () => {
+    expect(switchLocaleHref('/dragon-mac-alternative', 'zh')).toBe('/zh/best-dictation-apps-mac')
+    expect(switchLocaleHref('/zh/best-chinese-voice-input-mac', 'en')).toBe('/best-dictation-apps-mac')
+    expect(switchLocaleHref('/zh/best-chinese-voice-input-mac', 'zh')).toBe('/zh/best-chinese-voice-input-mac')
   })
   it('preserves the same logical page, query and release fragment when changing language', () => {
     expect(switchLocaleHref('/changelog','zh','?ref=home','#release-v1-15-3')).toBe('/zh/changelog?ref=home#release-v1-15-3')

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { landingPages, sitePages, pageMetadata } from './site-pages.mjs';
+import { landingPages, sitePages, pageLocales, pageMetadata } from './site-pages.mjs';
 const releases = JSON.parse(await readFile('src/content/releases.json', 'utf8'));
 const milestones = JSON.parse(await readFile('src/content/milestones.json', 'utf8'));
 // Matches how React's server renderer escapes text content.
@@ -16,10 +16,12 @@ test('built pages contain localized HTML, reciprocal metadata and working local 
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
     assert.ok(html.includes('data-prerendered="true"'));
-    assert.equal((html.match(/hreflang=/g)||[]).length,3);
+    assert.equal((html.match(/hreflang=/g)||[]).length,pageLocales(page).length + 1);
     for (const targetLocale of ['en','zh']) {
-      const alternate = pageMetadata(page,targetLocale);
-      assert.ok(html.includes(`hreflang="${alternate.lang}" href="${alternate.url}"`));
+      // The language switcher leads to the roundup when this page does not exist in the other language.
+      const exists = pageLocales(page).includes(targetLocale);
+      const alternate = pageMetadata(exists ? page : 'best-dictation-apps-mac',targetLocale);
+      if (exists) assert.ok(html.includes(`hreflang="${alternate.lang}" href="${alternate.url}"`));
       assert.ok(html.includes(`href="${alternate.path}" hrefLang="${alternate.lang}"`));
     }
     for (const match of html.matchAll(/(?:src|href)="(\/(?:assets\/[^"#]+|[^"#]+\.(?:png|webp|svg)))"/g)) assert.ok((await stat(`dist${match[1]}`)).isFile(),`${path}: ${match[1]}`);
@@ -40,9 +42,9 @@ test('built pages contain localized HTML, reciprocal metadata and working local 
       const copy = landingPages.find(({id}) => id === page)[locale];
       assert.ok(html.includes('application/ld+json'));
       for(const {q} of copy.faq) assert.ok(html.includes(`<dt>${escapeText(q)}</dt>`),`${path}: ${q}`);
-      for(const {id} of landingPages) assert.ok(html.includes(`href="${pageMetadata(id,locale).path}"`),`${path} links to ${id}`);
+      for(const {id} of landingPages) if(pageLocales(id).includes(locale)) assert.ok(html.includes(`href="${pageMetadata(id,locale).path}"`),`${path} links to ${id}`);
     } else {
-      for(const {id} of landingPages) assert.ok(html.includes(`href="${pageMetadata(id,locale).path}"`),`${path} links to ${id}`);
+      for(const {id} of landingPages) if(pageLocales(id).includes(locale)) assert.ok(html.includes(`href="${pageMetadata(id,locale).path}"`),`${path} links to ${id}`);
       for(const section of ['workflow','product','privacy','download']) assert.ok(html.includes(`id="${section}"`));
       assert.ok(html.includes(locale === 'zh' ? '/zh/updates' : '/updates'));
     }

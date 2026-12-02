@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { landingPages, pageMetadata, renderDocument, renderSitemap, sitePages, structuredData } from './site-pages.mjs';
+import { readFileSync } from 'node:fs';
+import { landingPages, pageLocales, pageMetadata, renderDocument, renderSitemap, sitePages, structuredData } from './site-pages.mjs';
 const template = '<!doctype html><html lang="en"><head><title>Home</title><meta name="description" content="Home copy"/><meta property="og:title" content="Home"/><meta property="og:description" content="Home"/><link rel="canonical" href="https://typealoud.app/"/><script type="module" src="/assets/index.js"></script><link rel="stylesheet" href="/assets/index.css"></head><body><div id="root"></div></body></html>';
 test('renders unique self-canonical documents with complete server HTML and reusable assets', () => {
   for(const page of ['updates','changelog']) {
@@ -44,16 +45,19 @@ test('serves six language-specific metadata documents with reciprocal alternativ
   }
   assert.throws(()=>pageMetadata('home','fr'));
 });
-test('sitemap includes both languages for every page', () => {
+test('sitemap includes every language each page is written in', () => {
   const sitemap = renderSitemap();
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,8 + landingPages.length * 2);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,8 + landingPages.reduce((sum,page) => sum + pageLocales(page.id).length,0));
+  assert.deepEqual(pageLocales('dragon-mac-alternative'),['en']);
+  assert.deepEqual(pageLocales('best-chinese-voice-input-mac'),['zh']);
+  assert.ok(!sitemap.includes('/zh/dragon-mac-alternative'));
   for (const path of ['/zh','/zh/updates','/zh/changelog','/privacy','/zh/privacy']) assert.ok(sitemap.includes(`<loc>https://typealoud.app${path}</loc>`));
 });
 test('landing pages have unique localized metadata and FAQ structured data that survives embedding', () => {
   assert.equal(new Set(sitePages.map(({title}) => title)).size, sitePages.length);
   assert.equal(new Set(sitePages.map(({description}) => description)).size, sitePages.length);
   for (const {id} of landingPages) {
-    for (const locale of ['en','zh']) {
+    for (const locale of pageLocales(id)) {
       const meta = pageMetadata(id,locale);
       assert.equal(meta.url, `https://typealoud.app${locale === 'zh' ? '/zh' : ''}/${id}`);
       const data = structuredData(id,locale);
@@ -70,4 +74,20 @@ test('landing pages have unique localized metadata and FAQ structured data that 
   }
   assert.equal(structuredData('home')['@type'],'SoftwareApplication');
   assert.equal(structuredData('updates'),null);
+});
+test('a one-language page links only its own language and is the x-default', () => {
+  const html = renderDocument(template,'<main>Landing</main>','best-chinese-voice-input-mac','zh');
+  assert.equal((html.match(/hreflang=/g)||[]).length,2);
+  assert.ok(html.includes('hreflang="x-default" href="https://typealoud.app/zh/best-chinese-voice-input-mac"'));
+  assert.ok(!html.includes('og:locale:alternate'));
+  assert.throws(()=>pageMetadata('best-chinese-voice-input-mac','en'));
+});
+test('every redirect of a removed page lands on a published page and replaces no published one', () => {
+  const {redirects} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));
+  const published = new Set(sitePages.map(({path}) => path));
+  for (const {source,destination,permanent} of redirects) {
+    assert.equal(permanent,true,source);
+    assert.ok(published.has(destination),`${source} -> ${destination}`);
+    assert.ok(!published.has(source),`${source} is still published`);
+  }
 });

@@ -41,7 +41,8 @@ const metadata = {
   },
 };
 for (const landing of landingPages) {
-  for (const locale of ['en','zh']) metadata[locale][landing.id] = {title:landing[locale].title, description:landing[locale].description};
+  // A landing page written for one language's readers has only that language's copy.
+  for (const locale of ['en','zh']) if (landing[locale]) metadata[locale][landing.id] = {title:landing[locale].title, description:landing[locale].description};
 }
 const pageIds = ['home','updates','changelog','privacy',...landingPages.map(({id}) => id)];
 
@@ -50,7 +51,8 @@ export function pageMetadata(page, locale = 'en') {
   const path = `${locale === 'zh' ? '/zh' : ''}${page === 'home' ? '' : `/${page}`}` || '/';
   return {...metadata[locale][page], path, url:`${siteUrl}${path}`, lang:locale === 'zh' ? 'zh-CN' : 'en', ogLocale:locale === 'zh' ? 'zh_CN' : 'en_US'};
 }
-export const sitePages = ['en','zh'].flatMap(locale => pageIds.map(page => ({page,locale,...pageMetadata(page,locale)})));
+export const pageLocales = page => ['en','zh'].filter(locale => Object.hasOwn(metadata[locale], page));
+export const sitePages = ['en','zh'].flatMap(locale => pageIds.filter(page => pageLocales(page).includes(locale)).map(page => ({page,locale,...pageMetadata(page,locale)})));
 
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const plainText = value => value.replace(/\[([^\]]+)\]\([a-z0-9-]+(?:#[a-z0-9-]+)?\)|`([^`]+)`/g, (_, label, code) => code ?? label);
@@ -73,10 +75,12 @@ export function structuredData(page, locale = 'en') {
 export function renderDocument(template, markup, page, locale = 'en') {
   if (!template.includes('<div id="root"></div>')) throw new Error('Missing empty root in Vite template');
   const meta = pageMetadata(page,locale);
-  const alternate = ['en','zh'].map(language => {
+  const locales = pageLocales(page);
+  const alternate = locales.map(language => {
     const target = pageMetadata(page,language);
     return `    <link rel="alternate" hreflang="${target.lang}" href="${target.url}" />`;
   }).join('\n');
+  const otherLocale = locales.length > 1 ? `    <meta property="og:locale:alternate" content="${locale === 'zh' ? 'en_US' : 'zh_CN'}" />\n` : '';
   const data = structuredData(page,locale);
   const jsonLd = data ? `    <script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>\n` : '';
   return template
@@ -87,7 +91,7 @@ export function renderDocument(template, markup, page, locale = 'en') {
     .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escape(meta.title)}" />`)
     .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escape(meta.description)}" />`)
     .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${meta.url}" />`)
-    .replace('</head>', () => `    <meta property="og:url" content="${meta.url}" />\n    <meta property="og:locale" content="${meta.ogLocale}" />\n    <meta property="og:locale:alternate" content="${locale === 'zh' ? 'en_US' : 'zh_CN'}" />\n${alternate}\n    <link rel="alternate" hreflang="x-default" href="${pageMetadata(page,'en').url}" />\n${jsonLd}  </head>`)
+    .replace('</head>', () => `    <meta property="og:url" content="${meta.url}" />\n    <meta property="og:locale" content="${meta.ogLocale}" />\n${otherLocale}${alternate}\n    <link rel="alternate" hreflang="x-default" href="${pageMetadata(page,locales[0]).url}" />\n${jsonLd}  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${markup}</div>`);
 }
 export function renderSitemap() {
