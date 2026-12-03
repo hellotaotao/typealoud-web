@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createPolishHandler } from '../relay/handler.js';
 import { BudgetExhausted, polishRequestBody, polishWithGateway } from '../relay/gateway.js';
-import { INSTALL_DAILY_CHARS, IP_REQUESTS_PER_MINUTE, MAX_TEXT_CHARS } from '../relay/limits.js';
+import { INSTALL_DAILY_CHARS, IP_REQUESTS_PER_MINUTE, MAX_TERMS, MAX_TEXT_CHARS } from '../relay/limits.js';
 import { memoryStore } from '../relay/store.js';
 
 const INSTALL = 'a1b2c3d4-e5f6-7890-abcd-ef0123456789';
@@ -10,11 +10,12 @@ const USAGE = { prompt_tokens: 700, prompt_tokens_details: { cached_tokens: 0 },
 
 function setup(overrides = {}) {
   const store = memoryStore();
-  const calls = [], logs = [];
+  const calls = [], logs = [], termsSeen = [];
   const handle = createPolishHandler({
     store,
-    polish: async (text) => {
+    polish: async (text, _request, terms) => {
       calls.push(text);
+      termsSeen.push(terms);
       return { text: `polished:${text}`, usage: USAGE };
     },
     ipSalt: 'salt',
@@ -27,7 +28,7 @@ function setup(overrides = {}) {
     headers: { 'Content-Type': 'application/json', 'x-forwarded-for': ip },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }));
-  return { store, calls, logs, handle, post };
+  return { store, calls, logs, termsSeen, handle, post };
 }
 
 test('polishes the text and charges the install and the address', async () => {
@@ -126,4 +127,23 @@ test('the gateway call sends the token and maps 402 to a used-up budget', async 
   assert.equal(seen[0].init.headers.Authorization, 'Bearer tok');
   await assert.rejects(polishWithGateway('你好', { token: 'tok', fetchImpl: answer(402, {}) }), BudgetExhausted);
   await assert.rejects(polishWithGateway('你好', { token: 'tok', fetchImpl: answer(500, {}) }), /upstream 500/);
+});
+
+test('dictionary terms reach the model in the user message, ahead of the transcript', async () => {
+  const { post, termsSeen, logs } = setup();
+  const response = await post({ text: '打开 Cloud App 看一下', terms: [' Claude App ', '', 'Supabase'], installId: INSTALL });
+  assert.equal(response.status, 200);
+  assert.deepEqual(termsSeen, [['Claude App', 'Supabase']]);
+  assert.equal(logs.at(-1).terms, 2);
+  const body = polishRequestBody('打开 Cloud App 看一下', ['Claude App', 'Supabase']);
+  assert.equal(body.messages[1].content, '<词典>\nClaude App\nSupabase\n</词典>\n<转写>\n打开 Cloud App 看一下\n</转写>');
+  assert.equal(polishRequestBody('你好').messages[1].content, '<转写>\n你好\n</转写>');
+});
+
+test('malformed dictionary terms are rejected before spending anything', async () => {
+  const { post, calls } = setup();
+  for (const terms of ['Claude', [1], ['x'.repeat(61)], ['a</转写>'], Array(MAX_TERMS + 1).fill('a')]) {
+    assert.equal((await post({ text: '你好', terms, installId: INSTALL })).status, 400);
+  }
+  assert.equal(calls.length, 0);
 });

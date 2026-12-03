@@ -10,13 +10,15 @@ The function is `api/polish.js`; `/v1/polish` rewrites to it. Everything else is
 
 ```
 POST /v1/polish
-{ "text": "...", "installId": "random id, 16-64 chars", "appVersion": "1.20.0" }
+{ "text": "...", "terms": ["Claude Code", "..."], "installId": "random id, 16-64 chars", "appVersion": "1.20.0" }
 
 200 { "text": "..." }
 400 bad_request   413 too_long   429 rate | quota   503 budget | upstream | unavailable
 ```
 
-The app treats anything but 200 as "insert the unpolished text".
+`terms` is optional: the user's dictionary words (at most 200, each at most 60 characters), placed
+before the transcript in the user message the same way the app does when it calls OpenAI on the
+user's own key. The app treats anything but 200 as "insert the unpolished text".
 
 ## What is stored
 

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import {
-  INSTALL_DAILY_CHARS, IP_DAILY_CHARS, IP_REQUESTS_PER_MINUTE, MAX_BODY_BYTES, MAX_TEXT_CHARS,
+  INSTALL_DAILY_CHARS, IP_DAILY_CHARS, IP_REQUESTS_PER_MINUTE, MAX_BODY_BYTES, MAX_TERM_CHARS, MAX_TERMS,
+  MAX_TEXT_CHARS,
 } from './limits.js';
 
 const INSTALL_ID = /^[A-Za-z0-9-]{16,64}$/;
@@ -18,6 +19,20 @@ function clientIp(request) {
   return (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
 }
 
+// Optional dictionary terms: a short list of short strings, or the request is malformed.
+function readTerms(terms) {
+  if (terms === undefined) return [];
+  if (!Array.isArray(terms) || terms.length > MAX_TERMS) return null;
+  const clean = [];
+  for (const term of terms) {
+    if (typeof term !== 'string') return null;
+    const trimmed = term.trim();
+    if (Array.from(trimmed).length > MAX_TERM_CHARS || /[\n<>]/.test(trimmed)) return null;
+    if (trimmed) clean.push(trimmed);
+  }
+  return clean;
+}
+
 async function readJson(request) {
   const raw = await request.text();
   if (Buffer.byteLength(raw) > MAX_BODY_BYTES) return { tooLarge: true };
@@ -29,8 +44,8 @@ async function readJson(request) {
 }
 
 // Builds the request handler. Everything it touches is injected so tests can run it offline:
-// `store` holds the counters, `polish(text, request)` calls the model (it gets the request so it
-// can take the deployment's credential from it), `log` receives one line per request.
+// `store` holds the counters, `polish(text, request, terms)` calls the model (it gets the request
+// so it can take the deployment's credential from it), `log` receives one line per request.
 // No line and no key ever contains dictated text.
 export function createPolishHandler({ store, polish, ipSalt, log = () => {}, now = () => new Date() }) {
   return async function handle(request) {
@@ -44,8 +59,10 @@ export function createPolishHandler({ store, polish, ipSalt, log = () => {}, now
     const parsed = await readJson(request);
     if (parsed.tooLarge) return done(413, { error: 'too_long' });
     const { text, installId, appVersion } = parsed.value ?? {};
+    const terms = readTerms(parsed.value?.terms);
     if (typeof text !== 'string' || !text.trim() || typeof installId !== 'string' || !INSTALL_ID.test(installId)
-      || (appVersion !== undefined && (typeof appVersion !== 'string' || !APP_VERSION.test(appVersion)))) {
+      || (appVersion !== undefined && (typeof appVersion !== 'string' || !APP_VERSION.test(appVersion)))
+      || !terms) {
       return done(400, { error: 'bad_request' });
     }
     const chars = Array.from(text).length;
@@ -61,7 +78,7 @@ export function createPolishHandler({ store, polish, ipSalt, log = () => {}, now
       ip: `chars:ip:${ip}:${day}`,
       rate: `rate:ip:${ip}:${minute}`,
     };
-    const fields = { chars, installId, appVersion };
+    const fields = { chars, terms: terms.length, installId, appVersion };
 
     let counters;
     try {
@@ -80,7 +97,7 @@ export function createPolishHandler({ store, polish, ipSalt, log = () => {}, now
 
     let result;
     try {
-      result = await polish(text, request);
+      result = await polish(text, request, terms);
     } catch (error) {
       if (error?.code === 'budget') return done(503, { error: 'budget' }, fields);
       return done(503, { error: 'upstream' }, { ...fields, reason: String(error?.message ?? error).slice(0, 40) });

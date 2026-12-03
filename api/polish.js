@@ -15,10 +15,10 @@ function gatewayToken(request) {
 
 const handle = configured && createPolishHandler({
   store: upstashStore({ url: storeUrl, token: storeToken }),
-  polish: async (text, request) => {
+  polish: async (text, request, terms) => {
     const token = gatewayToken(request);
     if (!token) throw new Error('no gateway credential');
-    return polishWithGateway(text, { token });
+    return polishWithGateway(text, { token, terms });
   },
   ipSalt: env.IP_HASH_SALT,
   log: (line) => console.log(JSON.stringify(line)),
