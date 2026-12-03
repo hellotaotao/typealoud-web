@@ -9,6 +9,21 @@ describe('TypeAloud launch page', () => {
     expect(html.match(/<footer[\s\S]*?<\/footer>/)?.[0]).toContain('href="/updates"')
   })
 
+  for (const locale of ['en', 'zh'] as const) {
+    it(`links the featured ${locale} guides from the page body and the roundup from the header`, () => {
+      const html = renderToStaticMarkup(<App locale={locale} />)
+      const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ''
+      const prefix = locale === 'zh' ? '/zh/' : '/'
+      const featured = locale === 'zh'
+        ? ['best-dictation-apps-mac', 'best-chinese-voice-input-mac', 'chinese-english-dictation', 'offline-dictation-mac']
+        : ['best-dictation-apps-mac', 'chinese-english-dictation', 'offline-dictation-mac', 'free-dictation-mac']
+      for (const id of featured) expect(main).toContain(`href="${prefix}${id}"`)
+      expect(main).toContain('href="#guides"')
+      expect(html).toContain('id="guides"')
+      expect(html.match(/<header\b[\s\S]*?<\/header>/)?.[0]).toContain(`href="${prefix}best-dictation-apps-mac"`)
+    })
+  }
+
   it('renders the local-first hero and primary path', () => {
     const html = renderToStaticMarkup(<App />)
 

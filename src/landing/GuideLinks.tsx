@@ -13,7 +13,7 @@ const entries = landingPages.pages as { id: string; en?: { nav: string }; zh?: {
 
 export default function GuideLinks({ locale, current }: { locale: Locale; current?: Page }) {
   return (
-    <nav className="guide-links" aria-label={locale === 'zh' ? '对比与指南' : 'Comparisons and guides'}>
+    <nav className="guide-links" id="guides" aria-label={locale === 'zh' ? '对比与指南' : 'Comparisons and guides'}>
       {groups.map((group) => (
         <div className="guide-links-group" key={group.en}>
           <p>{group[locale]}</p>

@@ -11,6 +11,7 @@ import { AppsScene, BenefitIcon, StepScene } from './Illustrations'
 import { releasePageUrl, sourceRepoUrl } from './downloads'
 import { useDownload } from './useDownload'
 import GuideLinks from './landing/GuideLinks'
+import FeaturedGuides from './landing/FeaturedGuides'
 const workflowSteps = [
   {
     number: '01',
@@ -65,6 +66,7 @@ function App({ locale = 'en' }: { locale?: Locale }) {
         <WorkflowSection locale={locale} />
         <ProductSection locale={locale} />
         <PlatformSection locale={locale} />
+        <FeaturedGuides locale={locale} />
         <DownloadSection locale={locale} />
       </main>
       <GuideLinks locale={locale} />
