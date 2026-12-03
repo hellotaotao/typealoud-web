@@ -23,10 +23,8 @@ export function polishRequestBody(text, terms = []) {
     ],
     providerOptions: {
       gateway: {
-        // The privacy notice promises that OpenAI keeps nothing; the gateway refuses to route
-        // the request anywhere that cannot honour that, instead of quietly retaining it.
-        zeroDataRetention: true,
-        // OpenAI only, so the notice can name who processes the text.
+        // OpenAI only, so the notice can name who processes the text. What OpenAI retains is
+        // under its own API terms; the promise here is that the relay keeps nothing.
         only: ['openai'],
         serviceTier: SERVICE_TIER,
       },

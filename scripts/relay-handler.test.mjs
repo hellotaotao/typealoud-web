@@ -103,13 +103,13 @@ test('neither logs nor stored keys contain the text or the address', async () =>
   assert.equal(logs.at(-1).chars, 8);
 });
 
-test('the model request keeps reasoning off, bounds the output and requires zero retention', () => {
+test('the model request keeps reasoning off, bounds the output and stays with OpenAI', () => {
   const body = polishRequestBody('好的，收到。');
   assert.equal(body.model, 'openai/gpt-6-luna');
   assert.equal(body.reasoning_effort, 'none');
   assert.equal(body.max_completion_tokens, 6 * 2 + 64);
   assert.equal(body.messages[1].content, '<转写>\n好的，收到。\n</转写>');
-  assert.deepEqual(body.providerOptions.gateway, { zeroDataRetention: true, only: ['openai'], serviceTier: 'fast' });
+  assert.deepEqual(body.providerOptions.gateway, { only: ['openai'], serviceTier: 'fast' });
 });
 
 test('the gateway call sends the token and maps 402 to a used-up budget', async () => {

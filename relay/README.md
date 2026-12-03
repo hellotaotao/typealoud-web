@@ -1,7 +1,7 @@
 # TypeAloud polish relay
 
 `POST /v1/polish` takes dictated text, sends it to the polish model (OpenAI `gpt-6-luna` through
-Vercel AI Gateway, with zero data retention required) with a fixed prompt, and returns the
+Vercel AI Gateway, routed only to OpenAI) with a fixed prompt, and returns the
 cleaned text. It exists so users get polish without their own API key. Design,
 measurements and the reasons for the limits are in the app repository:
 `docs/superpowers/specs/2026-10-13-cloud-polish-design.md` in `hellotaotao/typealoud`.
@@ -24,9 +24,10 @@ user's own key. The app treats anything but 200 as "insert the unpolished text".
 
 Counters only: characters per install per day, and characters and requests per hashed address.
 Dictated text is never written to the store or the logs. A log line holds the status, duration,
-character and token counts, install id and app version. Every request asks AI Gateway for zero
-data retention, so the gateway only routes it to OpenAI under its no-retention agreement and
-fails it otherwise; the gateway itself records metadata (model, tokens, cost, duration), not text.
+character and token counts, install id and app version. The gateway itself records metadata
+(model, tokens, cost, duration), not text. OpenAI handles the text under its API data policy; the
+relay asks for nothing beyond that (zero data retention was dropped on 2026-12-04: the promise is
+that TypeAloud keeps nothing).
 
 ## Run the tests
 
@@ -49,8 +50,8 @@ passes to every function invocation, so there is no model API key to keep. The p
 1. **An Upstash Redis store** attached from the Vercel Marketplace (it sets `KV_REST_API_URL` and
    `KV_REST_API_TOKEN`).
 2. **`IP_HASH_SALT`**: any long random string.
-3. **A paid AI Gateway account** (Pro, or purchased AI Gateway credits): zero data retention is
-   refused on Hobby, and every request requires it, so without this each call fails.
+3. **AI Gateway credits** on the team (dashboard, or `vercel buy credits gateway 20`); the
+   relay's requests are billed to them.
 4. **A monthly AI Gateway budget on this project**, with the 50%, 75% and 100% email alerts on.
    This is the relay's only spend cap: once it is used up the gateway answers 402 and the relay
    answers `503 budget`. Without a budget the project's spend is unlimited.
