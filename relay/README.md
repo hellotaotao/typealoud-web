@@ -57,8 +57,11 @@ passes to every function invocation, so there is no model API key to keep. The p
    answers `503 budget`. Without a budget the project's spend is unlimited.
 
    ```bash
-   vercel ai-gateway budgets set project typealoud-web --amount 50 --refresh-period monthly
+   vercel ai-gateway budgets set project typealoud-web --limit 50 --refresh-period monthly
    ```
+
+`scripts/setup-relay.sh` does items 2 and 4, redeploys production and checks the endpoint; run
+it after attaching the store and buying credits.
 
 Without the store or the salt the endpoint answers 503. `AI_GATEWAY_API_KEY`, when set, is used
 instead of the OIDC token (for running the function outside Vercel). Per-install and per-address
