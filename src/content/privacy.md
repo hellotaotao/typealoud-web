@@ -24,8 +24,12 @@ TypeAloud has no account and no sign-up.
 | After an app update, if an installed local Qwen runtime needs replacement | GitHub or the TypeAloud website | Only the updated runtime files. Downloads retry later if offline; no recordings or model weights are sent. |
 | Only if you choose OpenAI | OpenAI, directly with your own key | The recorded audio of each dictation, and the dictionary's words (for an automatic replacement, only the corrected spelling). TypeAloud's servers are not involved. |
 | Only if you choose OpenRouter | OpenRouter, directly with your own key; OpenRouter passes the audio to the company running the chosen model (for Qwen, a hosting provider such as DeepInfra; for MAI, Microsoft Azure) | The recorded audio of each dictation, the app's name in OpenRouter's attribution headers, and, with the MAI model only, the dictionary's words (for an automatic replacement, only the corrected spelling). TypeAloud's servers are not involved. |
-| Only if you turn on AI polish | With an OpenAI key: OpenAI, directly. Otherwise, with an OpenRouter key: OpenRouter, which passes the text only to OpenAI. Both use your own key. | The text of each finished dictation, except very short ones, and the dictionary's words (for an automatic replacement, only the corrected spelling); through OpenRouter also the app's name in its attribution headers. Never the audio or History. TypeAloud's servers are not involved. |
+| Only if you turn on AI polish with your OpenAI key | OpenAI, directly with your own key | The text of each finished dictation, except very short ones, and the dictionary's words (for an automatic replacement, only the corrected spelling). Never the audio or History. TypeAloud's servers are not involved. |
+| Only if you turn on AI polish with your OpenRouter key | OpenRouter, directly with your own key; OpenRouter passes the text only to OpenAI | The same text and dictionary words, and the app's name in OpenRouter's attribution headers. TypeAloud's servers are not involved. |
 | Once a day, unless turned off | PostHog, EU region (Frankfurt) | Anonymous usage statistics, described below. |
+
+With AI polish on, the app may also send a connection probe to the configured AI polish provider
+when you finish recording. It carries no audio, text, dictionary words, or API key.
 
 ## Anonymous usage statistics
 
@@ -62,7 +66,7 @@ One row per day on which the app ran, sent the following day:
   number of characters.
 
 In addition, a few one-off events describe the first run, each sent at most once per install:
-the onboarding step reached (`onboarding_step`: welcome, privacy, engine, microphone, accessibility,
+the onboarding step reached (`onboarding_step`: welcome, privacy, engine, polish, microphone, accessibility,
 shortcut, practice), finishing onboarding (`onboarding_completed`), a local model download finishing, failing
 or being cancelled (`model_download`, with the model name), and whether the very first dictation
 worked (`first_dictation`).
@@ -114,8 +118,12 @@ TypeAloud 没有账号，也不需要注册。
 | App 更新后，已安装的本地千问运行包需要更新时 | GitHub 或 TypeAloud 官网 | 只下载新的运行包。离线时稍后重试，不发送录音或模型权重。 |
 | 仅当你选择 OpenAI | OpenAI，用你自己的 key 直连 | 每次听写的录音和词典，不经过 TypeAloud 的服务器 |
 | 仅当你选择 OpenRouter | OpenRouter，用你自己的 key 直连；OpenRouter 再把录音交给运行所选模型的公司（千问是 DeepInfra 等托管商，MAI 是微软 Azure） | 每次听写的录音、OpenRouter 署名请求头里的应用名称；只有用 MAI 模型时才发送词典。不经过 TypeAloud 的服务器 |
-| 仅当你打开 AI 润色 | 填了 OpenAI key：直连 OpenAI。否则用 OpenRouter key：发给 OpenRouter，由它只转给 OpenAI。都用你自己的 key | 每次听写完成后的文字（很短的不发）和词典里的词（自动替换只发改正后的写法）；经 OpenRouter 时还有它署名请求头里的应用名称。不发送录音和历史记录，不经过 TypeAloud 的服务器 |
+| 仅当你打开 AI 润色并用自己的 OpenAI key | OpenAI，用你自己的 key 直连 | 每次听写完成后的文字（很短的不发）和词典里的词（自动替换只发改正后的写法）。不发送录音和历史记录，不经过 TypeAloud 的服务器 |
+| 仅当你打开 AI 润色并用自己的 OpenRouter key | OpenRouter，用你自己的 key 直连；OpenRouter 只把文字转给 OpenAI | 同样的文字和词典里的词，以及 OpenRouter 署名请求头里的应用名称，不经过 TypeAloud 的服务器 |
 | 每天一次（可关闭） | PostHog 欧盟节点（法兰克福） | 匿名使用统计，见下文 |
+
+开启 AI 润色后，App 也可能在录音结束时向所用的润色服务发一次请求，提前建立连接。
+这个请求不发送录音、文字、词典或 API key。
 
 ## 匿名使用统计
 
