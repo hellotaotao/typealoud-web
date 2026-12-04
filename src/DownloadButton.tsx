@@ -3,7 +3,7 @@ import { homeCopy, type HomeCopyKey } from './content/homeCopy'
 import type { Locale } from './i18n'
 import './DownloadButton.css'
 import { detectDownloadPlatform, type DownloadPlatform } from './downloads'
-import { useDownload } from './useDownload'
+import { useDownload, type DownloadPlacement } from './useDownload'
 
 const downloadPlatforms = {
   macos: { label: 'Download for Mac', name: 'Mac' },
@@ -24,11 +24,11 @@ function getCurrentDownloadPlatform(): DownloadPlatform | null {
   return detectDownloadPlatform(platform, navigator.userAgent)
 }
 
-export default function DownloadButton({ locale, label: customLabel }: { locale: Locale; label?: HomeCopyKey }) {
+export default function DownloadButton({ locale, label: customLabel, placement }: { locale: Locale; label?: HomeCopyKey; placement: DownloadPlacement }) {
   const t = homeCopy(locale)
   const [platform, setPlatform] = useState<DownloadPlatform | null>('macos')
   useEffect(() => { setPlatform(getCurrentDownloadPlatform()) }, [])
-  const { href, onClick, isResolving } = useDownload(platform)
+  const { href, onClick, isResolving } = useDownload(platform, placement)
   const platformDetails = platform ? downloadPlatforms[platform] : null
   const label = t(customLabel ?? platformDetails?.label ?? 'View downloads')
 

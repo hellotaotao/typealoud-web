@@ -21,7 +21,7 @@ export default function SiteHeader({ locale, page }: { locale: Locale; page: Pag
         <a href={localizedPath('updates', locale)} aria-current={page === 'updates' ? 'page' : page === 'changelog' ? 'true' : undefined}>{t('Changelog')}</a>
       </nav>
       <LanguageSwitcher locale={locale} page={page} />
-      <DownloadButton locale={locale} />
+      <DownloadButton locale={locale} placement="header" />
     </header>
   )
 }
