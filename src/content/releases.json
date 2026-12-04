@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.25.1",
+    "publishedAt": "2026-12-04T14:59:48Z",
+    "updatedAt": "2026-12-04T14:59:48Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.25.1",
+    "body": "## Fixes\n\n- Fixed a bug where the OpenRouter API key would appear blank in Settings after reloading, and the Home screen would incorrectly treat OpenRouter as having no key configured — the key itself was always saved correctly, it just wasn't being read back under the right name.\n\n## Improvements\n\n- AI Polish now always recognizes \"TypeAloud\" as a term, even if it's not in your personal dictionary, so dictating the app's own name comes out right.\n- Added TypeAloud, SenseVoice, TestFlight and CloudKit to the built-in term list, along with recognition of their commonly misheard spaced-out forms (e.g. \"Cloud Kit\" → \"CloudKit\", \"Test Flight\" → \"TestFlight\", \"Sense Voice\" → \"SenseVoice\").\n- The website's changelog now updates right after a release is published instead of waiting up to a day for its daily sync (no user-facing change to the app itself).\n\n## 中文\n\n## 修复\n\n- 修复了设置页面重新加载后 OpenRouter API 密钥显示为空的问题，主页也会误判 OpenRouter 为未配置密钥——密钥其实一直都保存成功了，只是读取时字段名对不上。\n\n## 改进\n\n- AI 润色功能现在总会识别 \"TypeAloud\" 这个词，即使它不在你的个人词典里，这样听写到应用自身名字时能正确转写。\n- 内置术语库新增 TypeAloud、SenseVoice、TestFlight、CloudKit，并能识别这些词常见的分写误听形式（例如 \"Cloud Kit\" → \"CloudKit\"、\"Test Flight\" → \"TestFlight\"、\"Sense Voice\" → \"SenseVoice\"）。\n- 官网更新日志现在会在发布后立即同步，不再需要等待每天一次的例行更新（此项不影响应用本身）。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.25.0",
     "publishedAt": "2026-12-04T08:44:47Z",
     "updatedAt": "2026-12-04T08:44:47Z",
