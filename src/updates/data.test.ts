@@ -64,7 +64,7 @@ describe('localized release data', () => {
       expect(item.introducedVersion).toBe(original.introducedVersion)
       expect(item.details).toHaveLength(original.details.length)
       expect(item.evolution.map(step => step.version)).toEqual(original.evolution.map(step => step.version))
-      for (const text of [item.title, item.summary, item.category, item.scope, ...item.details, ...item.evolution.map(step => step.description)]) expect(text).toMatch(/[\u4e00-\u9fff]/)
+      for (const text of [item.title, item.summary, item.category, item.timelineLabel, item.scope, ...item.details, ...item.evolution.map(step => step.description)]) expect(text).toMatch(/[\u4e00-\u9fff]/)
     }
   })
   it('localizes release anchors and translates only documented legacy notes', () => {

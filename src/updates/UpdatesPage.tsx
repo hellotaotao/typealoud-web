@@ -115,12 +115,13 @@ function MilestoneTimeline({ milestones, locale }: { milestones: Milestone[]; lo
   const versions = [...new Set([...milestones].reverse().map((milestone) => milestone.introducedVersion))]
   return (
     <div className="milestone-timeline">
+      <p className="timeline-start">{locale === 'zh' ? 'v1.4.0 之前，TypeAloud 只能把录音传到云端转写，没有本地引擎。' : 'Before v1.4.0, TypeAloud could only transcribe in the cloud; it had no local engine.'}</p>
       <ol aria-label={locale === 'zh' ? '按版本排列的里程碑' : 'Milestones by version'}>
         {versions.map((version) => (
           <li key={version}>
-            <span className="timeline-dots">{milestones.filter((milestone) => milestone.introducedVersion === version).map((milestone) => <a key={milestone.id} href={`#${milestone.id}`} className={`timeline-dot theme-${milestoneTheme(milestone.id)}`} aria-label={milestone.category}><i aria-hidden="true" /></a>)}</span>
+            <span className="timeline-dots">{milestones.filter((milestone) => milestone.introducedVersion === version).map((milestone) => <a key={milestone.id} href={`#${milestone.id}`} className={`timeline-dot theme-${milestoneTheme(milestone.id)}`} aria-label={milestone.timelineLabel}><i aria-hidden="true" /></a>)}</span>
             <span className="timeline-version">{shortVersion(version)}</span>
-            <span className="timeline-labels">{milestones.filter((milestone) => milestone.introducedVersion === version).map((milestone) => <a key={milestone.id} href={`#${milestone.id}`} tabIndex={-1}>{milestone.category}</a>)}</span>
+            <span className="timeline-labels">{milestones.filter((milestone) => milestone.introducedVersion === version).map((milestone) => <a key={milestone.id} href={`#${milestone.id}`} tabIndex={-1}>{milestone.timelineLabel}</a>)}</span>
           </li>
         ))}
       </ol>

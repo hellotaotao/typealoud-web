@@ -18,6 +18,7 @@ export interface Milestone {
   title: string
   summary: string
   category: string
+  timelineLabel: string
   introducedVersion: string
   details: string[]
   scope: string

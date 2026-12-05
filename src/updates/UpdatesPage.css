@@ -72,6 +72,7 @@
 .milestone-intro a { color: var(--updates-teal); text-decoration: underline; text-underline-offset: 3px; }
 
 .milestone-timeline { margin-top: 40px; padding: 28px 28px 22px; border-radius: 10px; background: #f3f2ed; overflow-x: auto; }
+.timeline-start { margin: 0 0 20px; font-size: 0.82rem; color: var(--updates-muted); }
 .milestone-timeline > ol { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 1020px; margin: 0; padding: 0; list-style: none; }
 .milestone-timeline > ol::before { content: ''; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: linear-gradient(90deg, #c8d4d1, #064c5a); border-radius: 2px; }
 .milestone-timeline > ol > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 10px; }
@@ -80,7 +81,7 @@
 .timeline-dot i { width: 16px; height: 16px; border-radius: 50%; background: var(--m-accent); box-shadow: 0 0 0 3px #fff; }
 .timeline-dot:hover, .timeline-dot:focus-visible { transform: scale(1.18); }
 .timeline-version { font-size: 0.82rem; font-weight: 800; color: var(--updates-ink); }
-.timeline-labels { display: grid; gap: 2px; font-size: 0.72rem; line-height: 1.35; color: var(--updates-muted); }
+.timeline-labels { display: grid; gap: 7px; font-size: 0.72rem; line-height: 1.35; color: var(--updates-muted); }
 .timeline-labels a:hover { color: var(--updates-teal); }
 .timeline-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid #e0e1da; font-size: 0.74rem; color: var(--updates-muted); }
 .timeline-legend li { display: inline-flex; align-items: center; gap: 8px; }
