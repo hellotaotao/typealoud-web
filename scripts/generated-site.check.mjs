@@ -12,7 +12,7 @@ test('built pages contain localized HTML, reciprocal metadata and working local 
     const html = await readFile(path === '/' ? 'dist/index.html' : `dist${path}.html`, 'utf8');
     if(path !== '/') assert.equal(html, await readFile(`dist${path}/index.html`, 'utf8'));
     assert.ok(html.includes(`rel="canonical" href="${url}"`));
-    assert.ok(html.includes(`<title>${title}</title>`));
+    assert.ok(html.includes(`<title>${escapeText(title)}</title>`));
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
     assert.ok(html.includes('data-prerendered="true"'));

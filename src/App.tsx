@@ -172,7 +172,9 @@ function ProductSection({ locale }: { locale: Locale }) {
       </div>
       <details className="model-details cloud-options">
         <summary>{t('Optional cloud features')}</summary>
-        <p className="cloud-disclosure">{t('Optional cloud transcription sends audio to OpenRouter or OpenAI using your own API key. Provider charges may apply.')}</p>
+        <p className="cloud-disclosure">{t('Local dictation works offline after the model downloads. With cloud features off, neither your recording nor your transcript is sent to a speech or AI service.')}</p>
+        <p className="cloud-disclosure">{t('Optional AI polish sends the transcript and dictionary words, not recordings or your history, to OpenAI directly or through OpenRouter using your own API key. It does not go through a TypeAloud relay.')}</p>
+        <p className="cloud-disclosure">{t('Optional cloud transcription sends the recording to OpenRouter or OpenAI using your own API key. Providers may charge for cloud features.')}</p>
       </details>
       <div className="product-reassurance reveal-target">
         <div className="history-reassurance">

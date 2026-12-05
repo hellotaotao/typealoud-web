@@ -5,8 +5,8 @@ export const landingPages = JSON.parse(readFileSync(new URL('../src/content/land
 const metadata = {
   en: {
     home: {
-      title: 'TypeAloud — Local transcription. No account. No subscription.',
-      description: 'Offline transcription on your Mac: local transcription needs no account, API key or subscription. Cloud transcription is optional with your own API key.',
+      title: 'TypeAloud | Free Offline Voice Typing for Mac, Windows & Linux',
+      description: 'Free local dictation for macOS, Windows and Linux, without an account or subscription. Optional cloud text polishing uses your own API key.',
     },
     updates: {
       title: 'TypeAloud product highlights — Milestones in local transcription',
@@ -23,8 +23,8 @@ const metadata = {
   },
   zh: {
     home: {
-      title: 'TypeAloud — 本地语音转写，无需账号，无需订阅',
-      description: 'TypeAloud 首推本地离线语音转写，无需账号、API key 或订阅，音频无需上传。也支持使用自己的 API key 选择云端转写。',
+      title: 'TypeAloud：免费离线语音输入法，支持 macOS、Windows 和 Linux',
+      description: '在 macOS、Windows 和 Linux 上开口输入，支持中英混说。本地听写免费，无需账号或订阅。可选云端文字润色使用你自己的 API key。',
     },
     updates: {
       title: 'TypeAloud 重要更新 — 本地语音转写的主要进展',
