@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { homeCopy, type HomeCopyKey } from './content/homeCopy'
-import type { Locale } from './i18n'
+import { homeCopy } from './content/homeCopy'
+import { localizedPath, type Locale } from './i18n'
 import './DownloadButton.css'
 import { detectDownloadPlatform, type DownloadPlatform } from './downloads'
 import { useDownload, type DownloadPlacement } from './useDownload'
@@ -13,32 +13,31 @@ const downloadPlatforms = {
 
 function getCurrentDownloadPlatform(): DownloadPlatform | null {
   if (typeof navigator === 'undefined') {
-    return 'macos'
+    return null
   }
 
   const navigatorWithUserAgentData = navigator as Navigator & {
-    userAgentData?: { platform?: string }
+    userAgentData?: { platform?: string; mobile?: boolean }
   }
-  const platform = navigatorWithUserAgentData.userAgentData?.platform ?? navigator.platform
+  const hints = navigatorWithUserAgentData.userAgentData
+  if (hints?.mobile) return null
 
-  return detectDownloadPlatform(platform, navigator.userAgent)
+  return detectDownloadPlatform(hints?.platform || navigator.platform, navigator.userAgent, navigator.maxTouchPoints)
 }
 
-export default function DownloadButton({ locale, label: customLabel, placement }: { locale: Locale; label?: HomeCopyKey; placement: DownloadPlacement }) {
+export default function DownloadButton({ locale, placement, platformsHref = `${localizedPath('home', locale)}#platforms` }: { locale: Locale; placement: DownloadPlacement; platformsHref?: string }) {
   const t = homeCopy(locale)
-  const [platform, setPlatform] = useState<DownloadPlatform | null>('macos')
+  const [platform, setPlatform] = useState<DownloadPlatform | null>(null)
   useEffect(() => { setPlatform(getCurrentDownloadPlatform()) }, [])
   const { href, onClick, isResolving } = useDownload(platform, placement)
   const platformDetails = platform ? downloadPlatforms[platform] : null
-  const label = t(customLabel ?? platformDetails?.label ?? 'View downloads')
+  const label = t(platformDetails?.label ?? 'Choose your platform')
 
   return (
     <a
       className="download-button"
-      href={href}
-      aria-label={
-        [customLabel ? t(customLabel) : null, t(platformDetails ? `Download TypeAloud for ${platformDetails.name}` : 'View TypeAloud downloads')].filter(Boolean).join(' — ')
-      }
+      href={platform ? href : platformsHref}
+      aria-label={platformDetails ? t(`Download TypeAloud for ${platformDetails.name}`) : undefined}
       aria-busy={isResolving || undefined}
       onClick={onClick}
     >

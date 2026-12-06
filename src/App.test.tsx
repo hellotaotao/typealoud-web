@@ -32,7 +32,11 @@ describe('TypeAloud launch page', () => {
     expect(html).toContain('No subscription.')
     expect(html).toContain('Optional cloud transcription · Bring your own API key.')
     expect(html).toContain('Hold. Speak. Release.')
-    expect(html).toContain('Download for Mac')
+    expect(html).not.toContain('Download for Mac')
+    expect(html).toContain('Choose your platform')
+    expect(html).toContain('href="#platforms"')
+    expect(html).toContain('id="platforms"')
+    expect(html).toContain('All platforms')
     expect(html).toContain('href="#workflow"')
   })
 

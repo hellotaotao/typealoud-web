@@ -11,7 +11,7 @@ describe('local-first marketing hierarchy', () => {
         const heading = hero.match(/<h1[\s\S]*?<\/h1>/)![0]
         for (const text of locale === 'zh' ? ['本地语音转写。', '自然说，', '混着说。'] : ['Local transcription.', 'Speak naturally.', 'Mix languages.']) expect(heading).toContain(text)
         expect(hero).not.toContain('Ctrl+Shift')
-        expect(hero).toContain(locale === 'zh' ? '免费下载' : 'Download for free')
+        expect(hero).toContain(locale === 'zh' ? '选择下载平台' : 'Choose your platform')
         expect(hero).toContain(locale === 'zh' ? '无需账号 · 无需订阅 · 下载模型后即可离线使用' : 'No account · No subscription · Works offline after model download')
         expect(hero).not.toMatch(/Chinese|中英/)
         expect(html.indexOf('id="privacy"')).toBeLessThan(html.indexOf('id="workflow"'))

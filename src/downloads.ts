@@ -38,11 +38,15 @@ const assetMatchers: Record<DownloadPlatform, RegExp[]> = {
 export function detectDownloadPlatform(
   platform: string,
   userAgent: string,
+  maxTouchPoints = 0,
 ): DownloadPlatform | null {
   const normalizedPlatform = platform.toLowerCase()
   const normalizedUserAgent = userAgent.toLowerCase()
 
-  if (/iphone|ipad|ipod|android|mobile/.test(`${normalizedPlatform} ${normalizedUserAgent}`)) {
+  // iPadOS can request desktop sites while reporting MacIntel. ChromeOS can
+  // also advertise Linux compatibility without running this desktop installer natively.
+  if (/iphone|ipad|ipod|android|mobile|cros|chrome os/.test(`${normalizedPlatform} ${normalizedUserAgent}`) ||
+      (normalizedPlatform.includes('mac') && maxTouchPoints > 1)) {
     return null
   }
 

@@ -90,7 +90,8 @@ function HeroSection({ locale }: { locale: Locale }) {
           </h1>
           <p className="hero-description">{t('Turn your voice into text on your device, right in the app you’re using—even when you mix languages.')}</p>
           <div className="hero-actions">
-            <DownloadButton locale={locale} label="Download for free" placement="hero" />
+            <DownloadButton locale={locale} placement="hero" platformsHref="#platforms" />
+            <a className="text-link" href="#platforms">{t('All platforms')}</a>
             <a className="text-link" href="#workflow">{t('See how it works')}</a>
           </div>
           <p className="hero-tagline">{t('No account · No subscription · Works offline after model download')}</p>
@@ -293,8 +294,8 @@ function DownloadSection({ locale }: { locale: Locale }) {
           <summary>{t('Which local engine should I choose?')}</summary>
           <p>{t('Qwen3-ASR 0.6B is the recommended local model, with a ~1 GB one-time download. Qwen3-ASR 1.7B and Nemotron live transcription are experimental options. The larger Qwen model needs a ~2.52 GB download; performance varies with your hardware.')}</p>
         </details>
-        <DownloadButton locale={locale} placement="download-section" />
-        <a className="download-other" href="#platforms">{t('On Windows or Linux? See all platforms')}</a>
+        <DownloadButton locale={locale} placement="download-section" platformsHref="#platforms" />
+        <a className="download-other" href="#platforms">{t('All platforms')}</a>
       </div>
     </section>
   )

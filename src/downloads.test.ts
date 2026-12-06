@@ -59,6 +59,13 @@ describe('download platform detection', () => {
     expect(detectDownloadPlatform('Linux armv8l', 'Mozilla/5.0 (Linux; Android 15)')).toBeNull()
   })
 
+  it('shows the picker for iPad desktop mode, ChromeOS, and unknown browsers', () => {
+    expect(detectDownloadPlatform('MacIntel', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15)', 5)).toBeNull()
+    expect(detectDownloadPlatform('Linux x86_64', 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0)')).toBeNull()
+    expect(detectDownloadPlatform('Chrome OS', 'Mozilla/5.0 (X11; Linux x86_64)')).toBeNull()
+    expect(detectDownloadPlatform('', 'Unknown')).toBeNull()
+  })
+
   it('does not select an x64 installer for unsupported ARM desktops', () => {
     expect(
       detectDownloadPlatform('Linux aarch64', 'Mozilla/5.0 (X11; Linux aarch64)'),

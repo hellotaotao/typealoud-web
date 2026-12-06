@@ -35,8 +35,13 @@ export function useDownload(platform: DownloadPlatform | null, placement: Downlo
     }
 
     setIsResolving(true)
-    const downloadUrl = await resolveLatestDownloadUrl(platform)
-    window.location.assign(downloadUrl)
+    try {
+      const downloadUrl = await resolveLatestDownloadUrl(platform)
+      window.location.assign(downloadUrl)
+    } finally {
+      // An installer download may leave this document open.
+      setIsResolving(false)
+    }
   }
 
   return { href, onClick, isResolving }
