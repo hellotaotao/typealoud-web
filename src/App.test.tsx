@@ -37,6 +37,9 @@ describe('TypeAloud launch page', () => {
     expect(html).toContain('href="#platforms"')
     expect(html).toContain('id="platforms"')
     expect(html).toContain('All platforms')
+    expect(html).toContain('href="/download/mac"')
+    expect(html).toContain('href="/download/windows"')
+    expect(html).toContain('href="/download/linux"')
     expect(html).toContain('href="#workflow"')
   })
 
@@ -76,6 +79,9 @@ describe('TypeAloud launch page', () => {
 
     expect(html).toContain('aria-label="Primary navigation"')
     expect(html).toContain('aria-label="Download TypeAloud for Mac"')
+    expect(html).toContain('href="/download/mac"')
+    expect(html).toContain('href="/download/windows"')
+    expect(html).toContain('href="/download/linux"')
     expect(html).toContain(
       'href="https://github.com/hellotaotao/typealoud/releases/latest"',
     )

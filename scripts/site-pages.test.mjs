@@ -91,3 +91,17 @@ test('every redirect of a removed page lands on a published page and replaces no
     assert.ok(!published.has(source),`${source} is still published`);
   }
 });
+test('fixed platform download rewrites precede the blob store wildcard rewrite', () => {
+  const {rewrites} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));
+  const wildcardIndex = rewrites.findIndex(rule => rule.source === '/download/:path*');
+  assert.ok(wildcardIndex >= 0);
+  for (const [source, destination] of [
+    ['/download/mac', '/api/download?platform=macos'],
+    ['/download/macos', '/api/download?platform=macos'],
+    ['/download/windows', '/api/download?platform=windows'],
+    ['/download/linux', '/api/download?platform=linux'],
+  ]) {
+    const index = rewrites.findIndex(rule => rule.source === source && rule.destination === destination);
+    assert.ok(index >= 0 && index < wildcardIndex, `${source} must come before /download/:path*`);
+  }
+});

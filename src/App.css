@@ -331,6 +331,8 @@
 .platform-card { display: grid; justify-items: center; min-height: 270px; padding: 36px 24px 30px; border: 1px solid rgba(7, 20, 27, 0.09); border-radius: 24px; background: #fff; box-shadow: 0 14px 34px rgba(7, 20, 27, 0.06); transition: transform 220ms ease, box-shadow 220ms ease; }
 .platform-card:hover { transform: translateY(-5px); box-shadow: 0 22px 42px rgba(7, 20, 27, 0.1); }
 .platform-card { position: relative; }
+.platform-card.is-unavailable .platform-download::after { display: none; }
+.platform-card .download-recovery { margin-top: 16px; width: 100%; }
 .platform-download { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; color: var(--teal); font-size: 0.9rem; font-weight: 750; }
 .platform-download::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .platform-download svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -449,6 +451,7 @@
   .platform-glyph svg { width: 30px; height: 30px; }
   .platform-card h3 { margin: 0; font-size: 1.05rem; }
   .platform-status { grid-column: 2 / 4; margin-top: 6px; padding: 6px 10px; font-size: 0.68rem; }
+  .platform-card .download-recovery { grid-column: 1 / -1; margin-top: 12px; }
   .download-section { padding-inline: 20px; }
   .download-copy { width: 100%; padding-block: 67px 72px; }
   .download-copy h2 { font-size: 2.8rem; }

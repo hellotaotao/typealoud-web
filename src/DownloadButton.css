@@ -1,3 +1,12 @@
+.download-control {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+  position: relative;
+}
+
 .download-button {
   display: inline-flex;
   justify-content: center;
@@ -10,15 +19,132 @@
   background: #064c5a;
   color: white;
   box-shadow: 0 12px 28px rgba(4, 76, 90, 0.14);
+  font: inherit;
   font-size: 1.04rem;
   font-weight: 700;
+  cursor: pointer;
   transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 .download-button:hover, .download-button:focus-visible { transform: translateY(-2px); background: #043845; box-shadow: 0 18px 34px rgba(4, 76, 90, 0.2); }
 .download-button:active { transform: translateY(0); }
 .download-button img { width: 25px; height: auto; }
-.download-icon { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.download-icon { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; flex: 0 0 auto; }
 .download-button[aria-busy="true"] { cursor: wait; }
+
+.download-mobile-note {
+  display: grid;
+  gap: 6px;
+  max-width: 440px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.download-desktop-only {
+  margin: 0;
+  color: #46575d;
+  font-weight: 600;
+}
+.download-mobile-feedback:empty {
+  display: none;
+}
+.download-mobile-feedback {
+  margin: 0;
+  color: #064c5a;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.download-manual-platforms {
+  width: fit-content;
+  color: #064c5a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.download-recovery {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border: 1px solid rgba(163, 77, 57, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 249, 246, 0.96);
+  color: #2f201c;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.download-recovery-message {
+  margin: 0;
+  font-weight: 650;
+}
+.download-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.download-recovery-retry {
+  padding: 7px 14px;
+  border: 1px solid rgba(6, 76, 90, 0.28);
+  border-radius: 8px;
+  background: #064c5a;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.download-recovery-retry:hover,
+.download-recovery-retry:focus-visible {
+  background: #043845;
+}
+.download-recovery-retry:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.download-recovery-link {
+  color: #064c5a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.download-section .download-control,
+.landing-cta .download-control {
+  margin-top: 30px;
+}
+.landing-cta .download-control {
+  margin-top: 0;
+}
+.download-section .download-desktop-only,
+.landing-cta .download-desktop-only {
+  color: #dce9e9;
+}
+.download-section .download-mobile-feedback,
+.landing-cta .download-mobile-feedback {
+  color: #a9e3e8;
+}
+.download-section .download-manual-platforms,
+.landing-cta .download-manual-platforms {
+  color: #cfe6e8;
+}
+.download-section .download-manual-platforms:hover,
+.download-section .download-manual-platforms:focus-visible,
+.landing-cta .download-manual-platforms:hover,
+.landing-cta .download-manual-platforms:focus-visible {
+  color: #fff;
+}
+
+.site-header .download-control > .download-recovery {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 260px;
+  z-index: 20;
+  box-shadow: 0 14px 30px rgba(7, 20, 27, 0.16);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .download-button { transition: none; }

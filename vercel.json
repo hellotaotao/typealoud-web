@@ -6,7 +6,8 @@
   "trailingSlash": false,
   "regions": ["iad1"],
   "functions": {
-    "api/polish.js": { "maxDuration": 15 }
+    "api/polish.js": { "maxDuration": 15 },
+    "api/download.js": { "maxDuration": 10, "includeFiles": "src/content/downloads.json" }
   },
   "redirects": [
     { "source": "/wispr-flow-vs-typeless", "destination": "/best-dictation-apps-mac", "permanent": true },
@@ -49,6 +50,10 @@
   ],
   "rewrites": [
     { "source": "/v1/polish", "destination": "/api/polish" },
+    { "source": "/download/mac", "destination": "/api/download?platform=macos" },
+    { "source": "/download/macos", "destination": "/api/download?platform=macos" },
+    { "source": "/download/windows", "destination": "/api/download?platform=windows" },
+    { "source": "/download/linux", "destination": "/api/download?platform=linux" },
     {
       "source": "/download/:path*",
       "destination": "https://649ogrnzpi9dgfiw.public.blob.vercel-storage.com/:path*"

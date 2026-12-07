@@ -1,3 +1,5 @@
+import { RELEASE_DOWNLOAD_PREFIX, selectReleaseAsset } from '../download/handler.js';
+
 export const repository = 'hellotaotao/typealoud';
 const releaseBase = `https://github.com/${repository}/releases/tag/`;
 const placeholder = /^(?:下载下方的\s*\.dmg\s*安装。?|下载对应平台的安装包。?|Download the installer for your platform\.?)$/i;
@@ -51,4 +53,36 @@ export function validateSnapshotUpdate(before, after) {
     if (!next) throw new Error(`Previously published release ${record.version} is missing; review removal manually`);
     if (record.notesStatus === 'available' && next.notesStatus !== 'available') throw new Error(`Published notes regressed for ${record.version}; keeping the previous snapshot`);
   }
+}
+
+export function extractLatestDownloads(records) {
+  const normalized = normalizeReleases(records);
+  if (!normalized.length) return null;
+
+  const latest = normalized[0];
+  const rawLatest = records.find(record => !record.draft && !record.prerelease && record.tag_name === latest.version);
+  const rawAssets = Array.isArray(rawLatest?.assets) ? rawLatest.assets : [];
+  const validAssets = rawAssets.filter(
+    asset =>
+      asset &&
+      typeof asset.name === 'string' &&
+      typeof asset.browser_download_url === 'string' &&
+      asset.browser_download_url.startsWith(RELEASE_DOWNLOAD_PREFIX),
+  );
+
+  const pick = platform => {
+    const match = selectReleaseAsset(platform, validAssets);
+    return match ? { name: match.name, url: match.browser_download_url } : null;
+  };
+
+  return {
+    version: latest.version,
+    publishedAt: latest.publishedAt,
+    releaseUrl: latest.url,
+    platforms: {
+      macos: pick('macos'),
+      windows: pick('windows'),
+      linux: pick('linux'),
+    },
+  };
 }

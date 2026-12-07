@@ -1,15 +1,17 @@
 import './App.css'
 import './updates/UpdatesPage.css'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { setupPageMotion } from './motion'
 import { homeCopy } from './content/homeCopy'
 import { localizedPath, type Locale } from './i18n'
 import SiteHeader from './SiteHeader'
 import DownloadButton from './DownloadButton'
+import DownloadRecovery from './DownloadRecovery'
 import DictationDemo from './DictationDemo'
 import { AppsScene, BenefitIcon, StepScene } from './Illustrations'
-import { releasePageUrl, sourceRepoUrl } from './downloads'
-import { useDownload } from './useDownload'
+import { parseUnavailableDownloadParam, releasePageUrl, sourceRepoUrl, type DownloadPlatform, type VisitorDevice } from './downloads'
+import { useDownload, useVisitorDevice } from './useDownload'
+import { trackGitHubReleasesOpen, trackPlatformPickerOpen } from './analytics'
 import GuideLinks from './landing/GuideLinks'
 import FeaturedGuides from './landing/FeaturedGuides'
 const workflowSteps = [
@@ -51,6 +53,12 @@ const downloadRequirements = [
 function App({ locale = 'en' }: { locale?: Locale }) {
   const t = homeCopy(locale)
   const root = useRef<HTMLDivElement>(null)
+  const device = useVisitorDevice()
+  const [unavailablePlatform, setUnavailablePlatform] = useState<DownloadPlatform | null>(null)
+
+  useEffect(() => {
+    setUnavailablePlatform(parseUnavailableDownloadParam(window.location.search))
+  }, [])
 
   useEffect(() => {
     if (root.current) return setupPageMotion(root.current)
@@ -61,13 +69,13 @@ function App({ locale = 'en' }: { locale?: Locale }) {
       <a className="skip-link" href="#main">{t('Skip to content')}</a>
       <SiteHeader locale={locale} page="home" />
       <main id="main" tabIndex={-1}>
-        <HeroSection locale={locale} />
+        <HeroSection locale={locale} device={device} />
         <PrivacySection locale={locale} />
         <WorkflowSection locale={locale} />
         <ProductSection locale={locale} />
-        <PlatformSection locale={locale} />
+        <PlatformSection locale={locale} unavailablePlatform={unavailablePlatform} />
         <FeaturedGuides locale={locale} />
-        <DownloadSection locale={locale} />
+        <DownloadSection locale={locale} device={device} />
       </main>
       <GuideLinks locale={locale} />
       <SiteFooter locale={locale} />
@@ -75,7 +83,7 @@ function App({ locale = 'en' }: { locale?: Locale }) {
   )
 }
 
-function HeroSection({ locale }: { locale: Locale }) {
+function HeroSection({ locale, device }: { locale: Locale; device: VisitorDevice }) {
   const t = homeCopy(locale)
 
   return (
@@ -91,7 +99,15 @@ function HeroSection({ locale }: { locale: Locale }) {
           <p className="hero-description">{t('Turn your voice into text on your device, right in the app you’re using—even when you mix languages.')}</p>
           <div className="hero-actions">
             <DownloadButton locale={locale} placement="hero" platformsHref="#platforms" />
-            <a className="text-link" href="#platforms">{t('All platforms')}</a>
+            {device.kind !== 'mobile' && (
+              <a
+                className="text-link"
+                href="#platforms"
+                onClick={() => trackPlatformPickerOpen({ placement: 'hero', device: device.kind, source: 'all-platforms-link' })}
+              >
+                {t('All platforms')}
+              </a>
+            )}
             <a className="text-link" href="#workflow">{t('See how it works')}</a>
           </div>
           <p className="hero-tagline">{t('No account · No subscription · Works offline after model download')}</p>
@@ -239,12 +255,28 @@ const platforms = [
   { id: 'linux', name: 'Linux', status: 'Experimental', icon: 'linux', downloadLabel: 'Download TypeAloud for Linux' },
 ] as const
 
-function PlatformCard({ platform, locale }: { platform: (typeof platforms)[number]; locale: Locale }) {
+function PlatformCard({
+  platform,
+  locale,
+  initialNoMatch = false,
+}: {
+  platform: (typeof platforms)[number]
+  locale: Locale
+  initialNoMatch?: boolean
+}) {
   const t = homeCopy(locale)
-  const { href, onClick, isResolving } = useDownload(platform.id, 'platforms')
+  const {
+    href,
+    onClick,
+    isResolving,
+    noMatch,
+    retry,
+    onOpenGitHubReleases,
+    releasePageUrl: latestReleasesUrl,
+  } = useDownload(platform.id, 'platforms', { initialNoMatch })
 
   return (
-    <li className={`platform-card platform-${platform.id}`}>
+    <li className={`platform-card platform-${platform.id}${noMatch ? ' is-unavailable' : ''}`}>
       <span className="platform-glyph" aria-hidden="true">
         {platform.icon === 'apple' ? <svg viewBox="0 0 48 48"><path d="M33 25c0-5 4-7.5 4.2-7.7-2.3-3.4-5.9-3.9-7.2-4-3-.3-5.8 1.8-7.3 1.8-1.6 0-4-1.7-6.6-1.6-3.4.1-6.5 2-8.2 5-3.5 6-.9 14.8 2.5 19.7 1.6 2.4 3.5 5 6.1 4.9 2.4-.1 3.3-1.6 6.3-1.6s3.8 1.6 6.4 1.5c2.7-.1 4.4-2.4 5.9-4.8 1.9-2.8 2.6-5.6 2.6-5.7-.1 0-4.7-1.8-4.7-7.5ZM28.2 10.2c1.3-1.6 2.2-3.9 1.9-6.2-1.9.1-4.3 1.3-5.6 2.9-1.2 1.4-2.3 3.8-2 6 2.1.2 4.3-1.1 5.7-2.7Z" /></svg> : platform.icon === 'windows' ? <svg viewBox="0 0 48 48"><path d="M4 9 21 6v17H4V9Zm20-3 20-3v20H24V6ZM4 25h17v17L4 39V25Zm20 0h20v20l-20-3V25Z" /></svg> : <svg viewBox="0 0 48 48"><path d="M24 5c-8 0-13 7-13 17v8c-3 2-4 6-2 9 2 3 8 2 10-1 3 2 7 2 10 0 2 3 8 4 10 1 2-3 1-7-2-9v-8C37 12 32 5 24 5Zm-6 17a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm12 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM18 29h12l-2 5h-8l-2-5Z" /></svg>}
       </span>
@@ -254,11 +286,27 @@ function PlatformCard({ platform, locale }: { platform: (typeof platforms)[numbe
         {isResolving ? t('Preparing download…') : t('Download')}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg>
       </a>
+      {noMatch && (
+        <DownloadRecovery
+          locale={locale}
+          platform={platform.id}
+          isResolving={isResolving}
+          releasePageUrl={latestReleasesUrl}
+          onRetry={retry}
+          onOpenGitHubReleases={onOpenGitHubReleases}
+        />
+      )}
     </li>
   )
 }
 
-function PlatformSection({ locale }: { locale: Locale }) {
+function PlatformSection({
+  locale,
+  unavailablePlatform,
+}: {
+  locale: Locale
+  unavailablePlatform: DownloadPlatform | null
+}) {
   const t = homeCopy(locale)
 
   return (
@@ -270,14 +318,19 @@ function PlatformSection({ locale }: { locale: Locale }) {
       </div>
       <ul className="platform-grid">
         {platforms.map((platform) => (
-          <PlatformCard key={platform.id} platform={platform} locale={locale} />
+          <PlatformCard
+            key={platform.id}
+            platform={platform}
+            locale={locale}
+            initialNoMatch={unavailablePlatform === platform.id}
+          />
         ))}
       </ul>
     </section>
   )
 }
 
-function DownloadSection({ locale }: { locale: Locale }) {
+function DownloadSection({ locale, device }: { locale: Locale; device: VisitorDevice }) {
   const t = homeCopy(locale)
   return (
     <section className="download-section" id="download" aria-labelledby="download-title">
@@ -295,7 +348,15 @@ function DownloadSection({ locale }: { locale: Locale }) {
           <p>{t('Qwen3-ASR 0.6B is the recommended local model, with a ~1 GB one-time download. Qwen3-ASR 1.7B and Nemotron live transcription are experimental options. The larger Qwen model needs a ~2.52 GB download; performance varies with your hardware.')}</p>
         </details>
         <DownloadButton locale={locale} placement="download-section" platformsHref="#platforms" />
-        <a className="download-other" href="#platforms">{t('All platforms')}</a>
+        {device.kind !== 'mobile' && (
+          <a
+            className="download-other"
+            href="#platforms"
+            onClick={() => trackPlatformPickerOpen({ placement: 'download-section', device: device.kind, source: 'all-platforms-link' })}
+          >
+            {t('All platforms')}
+          </a>
+        )}
       </div>
     </section>
   )
@@ -312,7 +373,12 @@ function SiteFooter({ locale }: { locale: Locale }) {
       <p>{t('Voice to text. On your device.')}</p>
       <a href={localizedPath('updates', locale)}>{t('Changelog')}</a>
       <a href={localizedPath('privacy', locale)}>{t('Privacy policy')}</a>
-      <a href={releasePageUrl}>{t('GitHub releases ↗')}</a>
+      <a
+        href={releasePageUrl}
+        onClick={() => trackGitHubReleasesOpen({ platform: 'all', placement: 'footer', reason: 'manual' })}
+      >
+        {t('GitHub releases ↗')}
+      </a>
       <a href={sourceRepoUrl}>{t('Open source on GitHub ↗')}</a>
     </footer>
   )

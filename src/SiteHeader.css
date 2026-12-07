@@ -15,6 +15,7 @@
 .site-nav { display: flex; align-items: center; gap: 26px; margin-left: auto; font-size: 0.88rem; font-weight: 650; white-space: nowrap; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 6px; }
 .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current] { color: #064c5a; text-decoration: underline; }
+.site-header .download-control { flex: 0 0 auto; }
 .site-header .download-button { flex: 0 0 auto; min-height: 48px; padding-inline: 20px; font-size: 0.87rem; }
 .site-header .download-button img { width: 19px; }
 .site-header .download-icon { width: 19px; height: 19px; }
@@ -23,6 +24,7 @@
   .site-nav { gap: 20px; }
 }
 @media (max-width: 900px) {
+  .site-header > .download-control,
   .site-header > .download-button { display: none; }
 }
 @media (max-width: 700px) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeReleases, fetchAllReleases, changedReleases, validateSnapshotUpdate } from './release-data.mjs';
+import { normalizeReleases, fetchAllReleases, changedReleases, validateSnapshotUpdate, extractLatestDownloads } from './release-data.mjs';
 
 const item = (tag = 'v1.2.0', body = '## Fixes\n- Keeps saved audio.') => ({
   tag_name: tag, body, html_url: `https://github.com/hellotaotao/typealoud/releases/tag/${tag}`,
@@ -46,4 +46,53 @@ test('refuses accidental history loss and replacement of good notes by placehold
   assert.throws(() => validateSnapshotUpdate(before, []), /missing/i);
   assert.throws(() => validateSnapshotUpdate(before, normalizeReleases([item('v1.2.0','')])), /notes/i);
   assert.doesNotThrow(() => validateSnapshotUpdate(before,before));
+});
+test('extracts synced installer URLs from the latest published release only', () => {
+  const asset = (name, url = `https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/${name}`) => ({
+    name,
+    browser_download_url: url,
+  });
+  const older = {
+    ...item('v1.24.0'),
+    published_at: '2026-12-01T10:00:00Z',
+    assets: [asset('TypeAloud_1.24.0_universal.dmg', 'https://github.com/hellotaotao/typealoud/releases/download/v1.24.0/TypeAloud_1.24.0_universal.dmg')],
+  };
+  const latest = {
+    ...item('v1.25.1'),
+    published_at: '2026-12-04T14:59:48Z',
+    assets: [
+      asset('TypeAloud_1.25.1_universal.dmg.sig'),
+      asset('TypeAloud_1.25.1_universal.dmg'),
+      asset('TypeAloud_1.25.1_x64-setup.exe'),
+      asset('TypeAloud_1.25.1_x64_en-US.msi'),
+      asset('TypeAloud_1.25.1_amd64.AppImage.sig'),
+      asset('TypeAloud_1.25.1_amd64.AppImage'),
+    ],
+  };
+  const draftNewer = {
+    ...item('v1.26.0'),
+    published_at: '2026-12-08T10:00:00Z',
+    draft: true,
+    assets: [asset('TypeAloud_1.26.0_universal.dmg')],
+  };
+
+  assert.deepEqual(extractLatestDownloads([older, draftNewer, latest]), {
+    version: 'v1.25.1',
+    publishedAt: '2026-12-04T14:59:48Z',
+    releaseUrl: 'https://github.com/hellotaotao/typealoud/releases/tag/v1.25.1',
+    platforms: {
+      macos: {
+        name: 'TypeAloud_1.25.1_universal.dmg',
+        url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_universal.dmg',
+      },
+      windows: {
+        name: 'TypeAloud_1.25.1_x64-setup.exe',
+        url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_x64-setup.exe',
+      },
+      linux: {
+        name: 'TypeAloud_1.25.1_amd64.AppImage',
+        url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_amd64.AppImage',
+      },
+    },
+  });
 });

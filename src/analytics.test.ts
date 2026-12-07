@@ -1,7 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { trackEvent } from './analytics'
+import {
+  AnalyticsEvents,
+  trackCopyDesktopLink,
+  trackEvent,
+  trackGitHubReleasesOpen,
+  trackInstallerDownload,
+  trackPlatformPickerOpen,
+} from './analytics'
 
-describe('trackEvent', () => {
+describe('trackEvent and download-flow analytics', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
   })
@@ -11,6 +18,23 @@ describe('trackEvent', () => {
     vi.stubGlobal('window', { va })
     trackEvent('Download', { platform: 'macos', placement: 'hero' })
     expect(va).toHaveBeenCalledWith('event', { name: 'Download', data: { platform: 'macos', placement: 'hero' } })
+  })
+
+  it('separates platform picker open, installer jump, and GitHub releases jump into distinct events', () => {
+    const va = vi.fn()
+    vi.stubGlobal('window', { va })
+
+    trackPlatformPickerOpen({ placement: 'hero', device: 'unknown', source: 'button' })
+    trackInstallerDownload({ platform: 'macos', placement: 'hero', source: 'release' })
+    trackGitHubReleasesOpen({ platform: 'macos', placement: 'platforms', reason: 'no-match' })
+    trackCopyDesktopLink({ placement: 'hero' })
+
+    expect(va.mock.calls).toEqual([
+      ['event', { name: AnalyticsEvents.openPlatformPicker, data: { placement: 'hero', device: 'unknown', source: 'button' } }],
+      ['event', { name: AnalyticsEvents.downloadInstaller, data: { platform: 'macos', placement: 'hero', source: 'release' } }],
+      ['event', { name: AnalyticsEvents.openGitHubReleases, data: { platform: 'macos', placement: 'platforms', reason: 'no-match' } }],
+      ['event', { name: AnalyticsEvents.copyDesktopLink, data: { placement: 'hero' } }],
+    ])
   })
 
   it('does nothing when the analytics queue is missing', () => {

@@ -9,10 +9,45 @@ declare global {
   }
 }
 
+export const AnalyticsEvents = {
+  openPlatformPicker: 'Open Platform Picker',
+  downloadInstaller: 'Download Installer',
+  openGitHubReleases: 'Open GitHub Releases',
+  copyDesktopLink: 'Copy Desktop Link',
+} as const
+
 export function trackEvent(name: string, data?: EventData): void {
   try {
     window.va?.('event', { name, data })
   } catch {
     // Analytics must never block a download.
   }
+}
+
+export function trackPlatformPickerOpen(data: {
+  placement: string
+  device: string
+  source: string
+}): void {
+  trackEvent(AnalyticsEvents.openPlatformPicker, data)
+}
+
+export function trackInstallerDownload(data: {
+  platform: string
+  placement: string
+  source: 'release' | 'mirror' | 'entry'
+}): void {
+  trackEvent(AnalyticsEvents.downloadInstaller, data)
+}
+
+export function trackGitHubReleasesOpen(data: {
+  platform: string
+  placement: string
+  reason: 'no-match' | 'manual'
+}): void {
+  trackEvent(AnalyticsEvents.openGitHubReleases, data)
+}
+
+export function trackCopyDesktopLink(data: { placement: string }): void {
+  trackEvent(AnalyticsEvents.copyDesktopLink, data)
 }
