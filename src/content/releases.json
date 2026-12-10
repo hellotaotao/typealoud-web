@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.26.0",
+    "publishedAt": "2026-12-10T12:58:41Z",
+    "updatedAt": "2026-12-10T12:58:41Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.26.0",
+    "body": "## What's new\n\n- Onboarding's practice step now uses real dictation: holding your shortcut in the practice box actually records, transcribes, and inserts text, the same way it will in everyday use, instead of just testing that the keys are detected. This also makes the practice step work correctly on Windows, where the shortcut is verified directly in the practice field.\n\n## Improvements\n\n- Windows now uses a dedicated keyboard hook for the hold-to-record shortcut instead of the previous cross-platform listener, making shortcut detection more reliable, including while TypeAloud's own window is focused.\n- Changing the shortcut in Settings is simpler: picking a new combination just saves it, without a separate on-the-spot test.\n\n## Fixes\n\n- Onboarding practice: if you started holding the shortcut again while the previous sentence was still being transcribed, the app could lose track of the earlier sentence. If the new hold was then a quick tap, cancelled, or failed, a sentence that had actually landed in the practice box could leave you unable to click Done. This is fixed.\n- The onboarding practice instructions now say \"click Done,\" matching the actual button label.\n\n## 中文\n\n## 新功能\n\n- 引导流程中的练习步骤现在使用真实听写：在练习框中按住快捷键说话会真正进行录音、转写并插入文本，与日常使用完全一致，而不只是检测按键是否被识别。这也修复了 Windows 上该步骤的问题，现在会直接在练习框中验证快捷键。\n\n## 改进\n\n- Windows 上的按住录音快捷键改为使用专用的键盘钩子，而不是此前的跨平台监听方案，提升了快捷键检测的可靠性，包括在 TypeAloud 自身窗口获得焦点时。\n- 在“设置”中更换快捷键更简单了：选择新组合后直接保存，无需再单独进行即时测试。\n\n## 修复\n\n- 引导流程练习：如果在上一句还在转写时就又开始按住快捷键，应用可能会丢失对前一句的跟踪。若新的一次按住随后变成轻点、取消或失败，原本已成功插入练习框的句子可能导致“完成”按钮无法点亮。现已修复。\n- 引导练习的提示文字现已改为“点击完成”，与按钮文字一致。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.25.2",
     "publishedAt": "2026-12-10T00:16:24Z",
     "updatedAt": "2026-12-10T00:16:24Z",
