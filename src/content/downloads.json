@@ -1,19 +1,19 @@
 {
-  "version": "v1.25.1",
-  "publishedAt": "2026-12-04T14:59:48Z",
-  "releaseUrl": "https://github.com/hellotaotao/typealoud/releases/tag/v1.25.1",
+  "version": "v1.25.2",
+  "publishedAt": "2026-12-10T00:16:24Z",
+  "releaseUrl": "https://github.com/hellotaotao/typealoud/releases/tag/v1.25.2",
   "platforms": {
     "macos": {
-      "name": "TypeAloud_1.25.1_universal.dmg",
-      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_universal.dmg"
+      "name": "TypeAloud_1.25.2_universal.dmg",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.25.2/TypeAloud_1.25.2_universal.dmg"
     },
     "windows": {
-      "name": "TypeAloud_1.25.1_x64-setup.exe",
-      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_x64-setup.exe"
+      "name": "TypeAloud_1.25.2_x64-setup.exe",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.25.2/TypeAloud_1.25.2_x64-setup.exe"
     },
     "linux": {
-      "name": "TypeAloud_1.25.1_amd64.AppImage",
-      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_amd64.AppImage"
+      "name": "TypeAloud_1.25.2_amd64.AppImage",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.25.2/TypeAloud_1.25.2_amd64.AppImage"
     }
   }
 }

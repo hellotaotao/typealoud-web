@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.25.2",
+    "publishedAt": "2026-12-10T00:16:24Z",
+    "updatedAt": "2026-12-10T00:16:24Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.25.2",
+    "body": "## Fixes\n\n- **Windows dictation output**: fixed an issue where inserted text could contain doubled newlines or tabs, affecting multi-line dictation and apps that use tab characters.\n- **Windows stability**: hardened the system tray, background process handling, and local speech-recognition model paths to prevent crashes and stuck states on some Windows configurations.\n- **Model downloads**: improved reliability of downloading speech-recognition models — corrupted or interrupted downloads are now detected and retried instead of silently failing or looping, stalled downloads time out instead of hanging, and local network requests used during setup no longer get blocked by system proxy settings.\n- **Security**: downloads now verify server certificates through the operating system's trust store instead of a bundled certificate list, improving compatibility with corporate networks and custom certificate setups.\n\n## 中文\n\n## Fixes / 修复\n\n- **Windows 听写输出**：修复了插入文本中可能出现重复换行或制表符的问题，此前会影响多行听写以及使用制表符的应用。\n- **Windows 稳定性**：加固了系统托盘、后台进程管理以及本地语音识别模型路径的处理，修复了部分 Windows 环境下可能出现的崩溃或卡死问题。\n- **模型下载**：提升了语音识别模型下载的可靠性——损坏或中断的下载现在会被检测并自动重试，而不是静默失败或陷入循环；卡住的下载会在超时后中止，不再无限等待；设置过程中使用的本地网络请求不再受系统代理设置的影响。\n- **安全性**：下载过程现在通过操作系统的证书信任库验证服务器证书，而不是使用内置证书列表，提升了与企业网络及自定义证书环境的兼容性。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.25.1",
     "publishedAt": "2026-12-04T14:59:48Z",
     "updatedAt": "2026-12-04T14:59:48Z",
