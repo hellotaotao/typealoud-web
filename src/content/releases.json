@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.26.1",
+    "publishedAt": "2026-12-11T10:24:12Z",
+    "updatedAt": "2026-12-11T10:24:12Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.26.1",
+    "body": "## What's new\n\n- Added a small set of anonymous, opt-in setup metrics (only sent from official builds, after the privacy step is passed) to help us see where first-time setup gets stuck: whether an install is fresh or an update, whether the model/API key is ready, when a download starts, and when dictation first succeeds. No text, audio, paths, device names or keys are ever included. See `PRIVACY.md` for the full breakdown; this can still be turned off entirely via the usage-stats setting.\n- Model-download diagnostics (also anonymous, opt-in) now record, per file, which source answered (and whether it was the source's own site, its CDN, or something else), whether a resume was requested and honored, how long the download took, and whether it looks like a retry — all as fixed labels, never URLs, host names, IPs or file paths.\n\n## Fixes\n\n- **Windows:** Fixed Home incorrectly showing \"Microphone not yet checked\" after every app update/restart, even when the microphone was already working. TypeAloud now remembers a successful microphone capture across restarts and starts from \"ready\" instead of \"unknown.\"\n\n## 中文\n\n## 新增功能\n\n- 新增了一组匿名、可选的安装设置统计（仅官方构建发送，且需先通过隐私引导页），用于帮助我们了解新用户在首次设置过程中卡在哪一步：是全新安装还是版本升级、模型/API Key 是否就绪、何时开始下载模型、何时第一次听写成功。不会包含文本、音频、路径、设备名或密钥等内容。详见 `PRIVACY.md`；该统计仍可通过\"使用统计\"设置项完全关闭。\n- 模型下载诊断信息（同样是匿名、可选的）现在会记录每个文件分别由哪个下载源响应（是源站本身、其 CDN，还是其他服务器）、是否请求并成功进行了断点续传、下载耗时，以及是否像是一次重试——均以固定标签形式记录，绝不包含网址、主机名、IP 地址或文件路径。\n\n## 修复\n\n- **Windows：** 修复了每次应用更新/重启后，首页都会错误显示\"麦克风尚未检测\"的问题，即使麦克风其实已经可用。TypeAloud 现在会记住上一次成功的麦克风录音状态，重启后直接从\"就绪\"开始，而不是\"未知\"。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.26.0",
     "publishedAt": "2026-12-10T12:58:41Z",
     "updatedAt": "2026-12-10T12:58:41Z",
