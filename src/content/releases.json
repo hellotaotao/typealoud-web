@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.26.2",
+    "publishedAt": "2026-12-12T01:38:23Z",
+    "updatedAt": "2026-12-12T01:38:23Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.26.2",
+    "body": "No user-visible changes in this release — it's internal CI/release-tooling and anonymous usage-telemetry work only (release workflow automation, and adjusting when a usage-reporting event is sent for PostHog analytics). Nothing changed in the app's features, fixes, or behavior.\n\n## 中文\n\n本次发布没有用户可感知的变化——全部是内部的 CI/发布工具改动，以及匿名使用统计上报时机的调整（发布流程自动化、PostHog 统计事件发送时机）。应用本身的功能、修复和行为均无变化。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.26.1",
     "publishedAt": "2026-12-11T10:24:12Z",
     "updatedAt": "2026-12-11T10:24:12Z",
