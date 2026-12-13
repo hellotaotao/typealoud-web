@@ -30,7 +30,7 @@ describe('release evidence and milestone history', () => {
     expect(milestones.find(item => item.id === 'local-transcription')?.introducedVersion).toBe('v1.4.0')
     expect(milestones.find(item => item.id === 'recording-recovery')?.introducedVersion).toBe('v1.8.0')
   })
-  it('keeps milestone facts current and includes major v1.19-v1.22 capabilities', () => {
+  it('keeps milestone facts current and includes major v1.19-v1.24 capabilities', () => {
     for (const locale of ['en', 'zh'] as const) {
       const items = getMilestones(locale)
       const handsFree = items.find(item => item.id === 'hands-free-dictation')!
@@ -39,6 +39,7 @@ describe('release evidence and milestone history', () => {
       expect(recovery.scope).toContain('200')
       expect(recovery.scope).not.toContain('100')
       for (const [id, version] of [
+        ['ai-polish', 'v1.24.0'],
         ['openrouter-cloud', 'v1.22.0'],
         ['single-key-shortcuts', 'v1.21.0'],
         ['open-source-and-platform', 'v1.20.0'],

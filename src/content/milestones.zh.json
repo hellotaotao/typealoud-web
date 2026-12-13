@@ -1,5 +1,16 @@
 [
   {
+    "id": "ai-polish",
+    "title": "AI 润色，把说出来的话理成文字。",
+    "category": "AI 润色",
+    "timelineLabel": "可选的 AI 润色",
+    "introducedVersion": "v1.24.0",
+    "summary": "可选功能，默认关闭：每段听写完成后，可以把文字交给 OpenAI 模型润色，去掉说错重来的部分和口头禅，理顺标点和断句，并把词典里的词写对，包括“Cloud App”这类应为“Claude App”的同音误听。",
+    "details": ["历史记录同时保留原始转写，可以在润色版和原文之间切换。", "润色失败、超时，或改得离原话太远时，TypeAloud 会直接插入未润色的原文，润色不会让一次听写落空。"],
+    "scope": "AI 润色需要你自己的 OpenAI 或 OpenRouter API key，会把转写文字连同词典词条发给 OpenAI（用 OpenRouter key 时经由 OpenRouter）。润色从不发送音频。",
+    "evolution": [{"version": "v1.25.0", "description": "同时保存了 OpenAI 和 OpenRouter 两把 key 时，可以自选用哪一把润色。润色改走 OpenAI 优先处理通道，并在松开快捷键时就预先建立连接，速度更快；还会去掉没说完就重来的半句话，以及“是吧/对吧”这类口头禅。"}, {"version": "v1.27.0", "description": "润色分为轻度、标准、深度三档，各有专门的提示词。中文听写使用专门的中文提示词，其他语言使用多语言提示词；润色模型新增 GPT-6.1 Terra，更慢但更稳。"}]
+  },
+  {
     "id": "openrouter-cloud",
     "title": "一把 OpenRouter 密钥，两种云端模型。",
     "category": "云端模型",
@@ -8,7 +19,7 @@
     "summary": "OpenRouter 取代 Groq 成为主要云端选项，默认提供千问 Qwen3-ASR 1.7B（约每小时 0.03 美元），并可选微软 MAI-Transcribe-2（约每小时 0.10 美元），中英混说准确率更高。",
     "details": ["引导流程、首页和设置页中，OpenRouter 现为主要云端选项，也是低配设备的默认推荐；OpenAI 收进“更多”。", "使用微软 MAI-Transcribe-2 时，自定义词典会作为参考词一并发送，且始终关闭脏话打码。原有 Groq 配置会自动迁移，需重新填写 OpenRouter API key。"],
     "scope": "可选的云端转写需要你自己的 OpenRouter API key，并会将音频上传至服务提供商。OpenRouter 上的千问模型不支持词典参考；价格为近似估算。",
-    "evolution": []
+    "evolution": [{"version": "v1.24.0", "description": "API key 集中到设置里的同一处，每个服务商一个编辑框。保存前会先向服务商验证 key，OpenRouter 还会显示账户余额。"}]
   },
   {
     "id": "single-key-shortcuts",
@@ -85,7 +96,7 @@
     "summary": "重新设计的设置引导依次介绍隐私、引擎选择、麦克风权限、macOS 辅助功能权限、快捷键选择和听写练习。中途离开后，下次可以从原来的步骤继续。",
     "details": ["模型下载和权限设置可以同时进行，引擎的选择状态与就绪状态分别显示。", "新安装默认使用 Qwen3-ASR 0.6B；检测为低配置的设备默认使用 OpenRouter（此前为 OpenAI）。已有安装会保留原来选择的引擎。"],
     "scope": "云端引擎（OpenRouter 或 OpenAI）需要你自己的 API key，并会将音频发送给服务提供商。首次设置不再提供 1.7B 选项，较大模型可在之后选择。",
-    "evolution": [{"version": "v1.15.5", "description": "Windows 的麦克风状态改为依据实际录音尝试判断。设置引导、首页和设置页会显示就绪、权限被拒绝、无设备或错误状态。"}, {"version": "v1.17.0", "description": "首次设置简化为选择本地或云端，不再预先提供 1.7B；Groq 和 Nemotron 收进“更多”，当前使用的引擎仍保持可见。"}, {"version": "v1.21.0", "description": "引导流程新增选择并测试录音快捷键的步骤。"}, {"version": "v1.22.0", "description": "OpenRouter 取代 Groq 成为主要云端选项（默认 Qwen3-ASR 1.7B，更准的选项是微软 MAI-Transcribe-2），也成为低配设备的默认推荐；OpenAI 收进“更多”。"}]
+    "evolution": [{"version": "v1.15.5", "description": "Windows 的麦克风状态改为依据实际录音尝试判断。设置引导、首页和设置页会显示就绪、权限被拒绝、无设备或错误状态。"}, {"version": "v1.17.0", "description": "首次设置简化为选择本地或云端，不再预先提供 1.7B；Groq 和 Nemotron 收进“更多”，当前使用的引擎仍保持可见。"}, {"version": "v1.21.0", "description": "引导流程新增选择并测试录音快捷键的步骤。"}, {"version": "v1.22.0", "description": "OpenRouter 取代 Groq 成为主要云端选项（默认 Qwen3-ASR 1.7B，更准的选项是微软 MAI-Transcribe-2），也成为低配设备的默认推荐；OpenAI 收进“更多”。"}, {"version": "v1.26.0", "description": "练习步骤改为真实听写：在练习框里按住快捷键说话，会像日常使用一样录音、转写并插入文字。在设置里选择快捷键改为直接保存。"}]
   },
   {
     "id": "native-recording",
@@ -140,7 +151,7 @@
     "summary": "v1.4.0 带来了后台更新检查和应用内安装。TypeAloud 每天检查更新，下载可用的新版本，再由你决定何时重启。",
     "details": ["也可以在设置中手动检查更新。", "安装更新仍需要你主动操作，不会在工作过程中自动重启。"],
     "scope": "以上功能适用于直接下载的桌面版内置更新器；通过微软商店安装的 Windows 版本由商店负责更新。",
-    "evolution": [{"version": "v1.15.6", "description": "首页更新卡片新增“更新内容”链接，指向该版本的 GitHub 发布说明，方便在重启前查看变化。"}, {"version": "v1.19.1", "description": "更新检查与下载会根据时区自动尝试中国大陆镜像节点，方便访问 GitHub 不畅的用户。"}, {"version": "v1.20.0", "description": "新增 Windows 微软商店（MSIX）安装包；通过商店安装时会自动交由商店处理更新，不再使用内置更新器。"}]
+    "evolution": [{"version": "v1.15.6", "description": "首页更新卡片新增“更新内容”链接，指向该版本的 GitHub 发布说明，方便在重启前查看变化。"}, {"version": "v1.19.1", "description": "更新检查与下载会根据时区自动尝试中国大陆镜像节点，方便访问 GitHub 不畅的用户。"}, {"version": "v1.20.0", "description": "新增 Windows 微软商店（MSIX）安装包；通过商店安装时会自动交由商店处理更新，不再使用内置更新器。"}, {"version": "v1.24.1", "description": "点击侧边栏的版本号即可检查更新，不必离开当前页面；结果（已是最新、正在下载、重启以更新）直接显示在原处。"}]
   },
   {
     "id": "local-transcription",
@@ -151,6 +162,6 @@
     "summary": "Qwen3-ASR 为 TypeAloud 带来了设备端语音识别。下载模型后，本地转写无需账号、API key 或网络连接即可运行。",
     "details": ["设置页新增模型下载、进度和移除功能，并支持在本地与云端转写之间选择。", "下一个版本在 Apple Silicon 上更突出本地设置，并提供首页和菜单栏的快捷引擎切换。"],
     "scope": "最初面向 Mac 推出，推荐使用 Apple Silicon 进行本地转写。可选的 OpenRouter/OpenAI 转写仍会将音频上传至所选服务提供商；翻译模式已移除。",
-    "evolution": [{"version": "v1.5.0", "description": "Apple Silicon 的首次设置开始优先引导使用本地模型，并在首页和托盘中增加切换引擎的入口。"}, {"version": "v1.6.0", "description": "本地解码新增录音结束后逐字显示的进度预览。这并不是后来由 Nemotron 提供的实时识别。"}, {"version": "v1.16.0", "description": "移除翻译模式，Shift+Alt 改为普通录音快捷键。"}, {"version": "v1.19.0", "description": "千问模型下载改为中国大陆以外优先走 Hugging Face、大陆时区优先走 ModelScope；下载卡住或过慢时自动切换源并续传。"}, {"version": "v1.21.0", "description": "Windows 多显卡设备可在设置中指定运行本地转写的 GPU，未指定时默认选用性能更强的独立显卡。"}, {"version": "v1.23.0", "description": "本地千问运行时升级到新版 llama.cpp，修复工作进程复用几次后静默崩溃的问题；运行时更新改为后台下载并在空闲时切换，不再打断离线听写。"}]
+    "evolution": [{"version": "v1.5.0", "description": "Apple Silicon 的首次设置开始优先引导使用本地模型，并在首页和托盘中增加切换引擎的入口。"}, {"version": "v1.6.0", "description": "本地解码新增录音结束后逐字显示的进度预览。这并不是后来由 Nemotron 提供的实时识别。"}, {"version": "v1.16.0", "description": "移除翻译模式，Shift+Alt 改为普通录音快捷键。"}, {"version": "v1.19.0", "description": "千问模型下载改为中国大陆以外优先走 Hugging Face、大陆时区优先走 ModelScope；下载卡住或过慢时自动切换源并续传。"}, {"version": "v1.21.0", "description": "Windows 多显卡设备可在设置中指定运行本地转写的 GPU，未指定时默认选用性能更强的独立显卡。"}, {"version": "v1.23.0", "description": "本地千问运行时升级到新版 llama.cpp，修复工作进程复用几次后静默崩溃的问题；运行时更新改为后台下载并在空闲时切换，不再打断离线听写。"}, {"version": "v1.25.2", "description": "模型下载会识别损坏或中断的文件并重试，卡住时超时退出而不是一直等待；证书改由操作系统验证，杀毒软件或公司代理重新签发 HTTPS 证书时也不再导致下载失败。"}, {"version": "v1.27.0", "description": "默认的 0.6B 模型新增第三个下载源：TypeAloud 自己的镜像，排在 Hugging Face 和 ModelScope 之后，传输中断时会续传重试。所有来源都失败时，可以在设置页和引导流程里选择自己下载好的模型文件安装，安装前会核对大小和校验值。"}]
   }
 ]
