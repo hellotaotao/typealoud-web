@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.27.1",
+    "publishedAt": "2026-12-14T12:26:07Z",
+    "updatedAt": "2026-12-14T12:26:07Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.27.1",
+    "body": "## Fixes\n- **Windows:** Fixed Qwen voice model downloads defaulting to the (paid) China mirror for Hong Kong users. On Windows, the system time zone for China and Hong Kong can be ambiguous; TypeAloud now checks the Windows user region setting and, for Hong Kong, correctly prefers downloading from Hugging Face instead.\n\n## 中文\n\n## 修复\n- **Windows：** 修复了 Hong Kong 用户下载 Qwen 语音模型时被错误地默认使用（付费的）中国大陆镜像的问题。在 Windows 上，中国大陆与香港的系统时区判断可能存在歧义；现在 TypeAloud 会读取 Windows 用户地区设置，对香港用户正确地优先从 Hugging Face 下载。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.27.0",
     "publishedAt": "2026-12-13T13:59:42Z",
     "updatedAt": "2026-12-13T13:59:42Z",
