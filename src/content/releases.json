@@ -2,9 +2,9 @@
   {
     "version": "v1.27.5",
     "publishedAt": "2026-12-15T15:14:09Z",
-    "updatedAt": "2026-12-15T15:14:09Z",
+    "updatedAt": "2026-12-15T15:16:20Z",
     "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.27.5",
-    "body": "## Fixes\n\n- When an update check or download fails, TypeAloud now retries on the backup update source instead of giving up — fixing cases where an update silently failed to apply when the primary source was unreachable.\n\n## 中文\n\n## 修复\n\n- 修复更新检查或下载失败时直接放弃的问题：现在主更新源失败后会自动改用备用源重试，避免更新在主源不可达时悄悄失败。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "body": "## Fixes\n\n- **App updates:** If the first source fails to check for, download, or verify an update, TypeAloud tries the backup source.\n- **Local model downloads:** If upstream downloads fail, TypeAloud tries its Cloudflare mirror before the existing Vercel mirror.\n\n## 中文\n\n## 修复\n\n- **应用更新：** 首选源检查更新失败，或更新包下载失败、校验不过时，TypeAloud 会尝试备用源。\n- **本地模型下载：** 上游下载失败后，TypeAloud 会先试 Cloudflare 镜像，再试原有的 Vercel 镜像。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n\n",
     "notesStatus": "available"
   },
   {
