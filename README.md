@@ -35,7 +35,7 @@ Every scene rests on a complete static frame when `prefers-reduced-motion` is se
 ## Implementation
 
 - React, Vite and TypeScript; no additional runtime dependency for motion.
-- `src/content/productMessaging.ts` holds the structured English product copy; `src/content/homeCopy.ts` holds its Chinese translations.
+- `src/content/homeCopy.ts` maps the English homepage strings (the keys) to their Chinese translations.
 - `src/motion.ts` runs the one-time section reveals and scopes their lifecycle to the page. The hero entrance is CSS; both use transform/opacity only. The looping product scenes live in `DictationDemo.css` and `Illustrations.css`.
 - Reduced motion disables entrance, reveals, scene loops, transitions and smooth scrolling. No hidden-by-default reveal content. Observers, animations, frame requests and listeners are cleaned up.
 - Downloads resolve current GitHub assets on a normal click. Modified clicks, metadata errors or missing assets open the latest release page instead of a pinned obsolete installer.

@@ -35,6 +35,7 @@ const workflowSteps = [
 const featuredCapabilities = [
   { id: 'global-hotkey', title: 'Global hold-to-record hotkey', description: 'Hold one key to record (Right Command by default on a Mac), release to stop, and keep your hands on the keyboard.' },
   { id: 'active-app-insertion', title: 'Active-app text insertion', description: 'Transcribed text is sent back to the app and text field that already has your cursor.' },
+  { id: 'ai-polish', title: 'Optional AI polish', description: 'Off by default. Turn it on to tidy punctuation and wording with your own OpenAI or OpenRouter key, in a light, standard or deep pass. History keeps the unpolished transcript.' },
 ] as const
 
 const practicalDetails = [
@@ -45,8 +46,8 @@ const practicalDetails = [
 
 const downloadRequirements = [
   'macOS primary',
-  'Apple Silicon recommended for local dictation',
-  '~1 GB download for Qwen3-ASR 0.6B',
+  'Local dictation on Mac and Windows; fastest on Apple Silicon',
+  '~1 GB download for Qwen3-ASR 0.6B, with a backup mirror and install-from-file if it fails',
   'Microphone required · Accessibility permission on macOS',
 ] as const
 
@@ -250,9 +251,9 @@ function PrivacySection({ locale }: { locale: Locale }) {
 }
 
 const platforms = [
-  { id: 'macos', name: 'macOS', status: 'Primary tested platform', icon: 'apple', downloadLabel: 'Download TypeAloud for Mac' },
-  { id: 'windows', name: 'Windows', status: 'Experimental', icon: 'windows', downloadLabel: 'Download TypeAloud for Windows' },
-  { id: 'linux', name: 'Linux', status: 'Experimental', icon: 'linux', downloadLabel: 'Download TypeAloud for Linux' },
+  { id: 'macos', name: 'macOS', status: 'Primary tested platform', note: null, icon: 'apple', downloadLabel: 'Download TypeAloud for Mac' },
+  { id: 'windows', name: 'Windows', status: 'Beta', note: 'The installer is unsigned, so Windows SmartScreen may warn before it runs.', icon: 'windows', downloadLabel: 'Download TypeAloud for Windows' },
+  { id: 'linux', name: 'Linux', status: 'Experimental', note: 'Not yet tested on a real Linux machine.', icon: 'linux', downloadLabel: 'Download TypeAloud for Linux' },
 ] as const
 
 function PlatformCard({
@@ -282,6 +283,7 @@ function PlatformCard({
       </span>
       <h3>{platform.name}</h3>
       <span className="platform-status">{t(platform.status)}</span>
+      {platform.note && <p className="platform-caveat">{t(platform.note)}</p>}
       <a className="platform-download" href={href} onClick={onClick} aria-busy={isResolving || undefined} aria-label={t(platform.downloadLabel)}>
         {isResolving ? t('Preparing download…') : t('Download')}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg>
@@ -345,7 +347,7 @@ function DownloadSection({ locale, device }: { locale: Locale; device: VisitorDe
         </ul>
         <details className="model-details">
           <summary>{t('Which local engine should I choose?')}</summary>
-          <p>{t('Qwen3-ASR 0.6B is the recommended local model, with a ~1 GB one-time download. Qwen3-ASR 1.7B and Nemotron live transcription are experimental options. The larger Qwen model needs a ~2.52 GB download; performance varies with your hardware.')}</p>
+          <p>{t('Start with Qwen3-ASR 0.6B, a ~1 GB one-time download. Qwen3-ASR 1.7B (~2.52 GB) is more accurate but slower; the app suggests it when this computer runs 0.6B fast enough. Nemotron live transcription is experimental. On slower computers, cloud transcription with your own OpenRouter or OpenAI key is the faster choice.')}</p>
         </details>
         <DownloadButton locale={locale} placement="download-section" platformsHref="#platforms" />
         {device.kind !== 'mobile' && (

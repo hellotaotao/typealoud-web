@@ -12,6 +12,7 @@ const demoCopy = {
     listening: 'Listening...',
     recording: 'Recording 0:04',
     transcribing: 'Transcribing audio...',
+    key: 'Right ⌘',
   },
   zh: {
     label: '动画演示：按住快捷键，说一句混用两种语言的话，松开后 TypeAloud 把文字输入到光标处。',
@@ -23,6 +24,7 @@ const demoCopy = {
     listening: '正在聆听...',
     recording: '录音中 0:04',
     transcribing: '正在转写...',
+    key: '右 ⌘',
   },
 } as const
 
@@ -72,7 +74,7 @@ export default function DictationDemo({ locale }: { locale: Locale }) {
             <div className="dd-bubble">{copy.spoken}</div>
           </div>
           <div className="dd-keys">
-            <kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd>
+            <kbd>{copy.key}</kbd>
           </div>
         </div>
       </div>

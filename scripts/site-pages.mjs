@@ -5,8 +5,8 @@ export const landingPages = JSON.parse(readFileSync(new URL('../src/content/land
 const metadata = {
   en: {
     home: {
-      title: 'TypeAloud | Free Offline Voice Typing for Mac, Windows & Linux',
-      description: 'Free local dictation for macOS, Windows and Linux, without an account or subscription. Optional cloud text polishing uses your own API key.',
+      title: 'TypeAloud | Free Offline Voice Typing for Mac & Windows',
+      description: 'Free local dictation for macOS and Windows, without an account or subscription. Optional cloud text polishing uses your own API key.',
     },
     updates: {
       title: 'TypeAloud product highlights — Milestones in local transcription',
@@ -23,8 +23,8 @@ const metadata = {
   },
   zh: {
     home: {
-      title: 'TypeAloud：免费离线语音输入法，支持 macOS、Windows 和 Linux',
-      description: '在 macOS、Windows 和 Linux 上开口输入，支持中英混说。本地听写免费，无需账号或订阅。可选云端文字润色使用你自己的 API key。',
+      title: 'TypeAloud：免费离线语音输入法，支持 macOS 和 Windows',
+      description: '在 macOS 和 Windows 上开口输入，支持中英混说。本地听写免费，无需账号或订阅。可选云端文字润色使用你自己的 API key。',
     },
     updates: {
       title: 'TypeAloud 重要更新 — 本地语音转写的主要进展',
@@ -69,7 +69,7 @@ export function structuredData(page, locale = 'en') {
       {'@type':'BreadcrumbList',itemListElement:trail.map(({name,url},index) => ({'@type':'ListItem',position:index + 1,name,item:url}))},
     ]};
   }
-  if (page === 'home') return {'@context':'https://schema.org','@type':'SoftwareApplication',name:'TypeAloud',url:meta.url,description:meta.description,inLanguage:meta.lang,applicationCategory:'UtilitiesApplication',operatingSystem:'macOS, Windows, Linux',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}};
+  if (page === 'home') return {'@context':'https://schema.org','@type':'SoftwareApplication',name:'TypeAloud',url:meta.url,description:meta.description,inLanguage:meta.lang,applicationCategory:'UtilitiesApplication',operatingSystem:'macOS, Windows',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}};
   return null;
 }
 export function renderDocument(template, markup, page, locale = 'en') {

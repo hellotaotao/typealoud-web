@@ -133,7 +133,7 @@ describe('TypeAloud launch page', () => {
     const html = renderToStaticMarkup(<App />)
 
     expect(html).toContain('macOS primary')
-    expect(html).toContain('Apple Silicon recommended for local dictation')
+    expect(html).toContain('Local dictation on Mac and Windows; fastest on Apple Silicon')
     expect(html).toContain('~1 GB download for Qwen3-ASR 0.6B')
     expect(html).toContain('Microphone required · Accessibility permission on macOS')
   })
@@ -155,7 +155,7 @@ describe('localized launch page', () => {
     expect(html).toContain('录音发送给 OpenRouter 或 OpenAI')
     expect(html).toContain('听写文字和词典词条直接发送给 OpenAI')
     expect(html).toContain('不经过 TypeAloud 中转')
-    expect(html).toContain('Qwen3-ASR 1.7B 和 Nemotron 实时转写属于实验性选项')
+    expect(html).toContain('Nemotron 实时转写属于实验性选项')
     expect(html).not.toContain('Your voice.')
     expect(html).not.toMatch(/(?:src|href)="\.\//)
   })

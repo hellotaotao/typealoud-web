@@ -63,7 +63,8 @@ describe('illustrated cross-platform homepage', () => {
       expect(platforms).toContain('Windows')
       expect(platforms).toContain('Linux')
       expect(platforms).toContain(locale === 'zh' ? '主要测试平台' : 'Primary tested platform')
-      expect(platforms.match(/Experimental|实验阶段/g)).toHaveLength(2)
+      expect(platforms.match(/Experimental|实验阶段/g)).toHaveLength(1)
+      expect(platforms).toContain(locale === 'zh' ? '测试版' : 'Beta')
       expect(platforms).not.toContain('Same experience')
     })
   }

@@ -72,8 +72,8 @@ export function BenefitIcon({ mark }: { mark: 'offline' | 'local' | 'unlimited' 
 }
 
 const stepCopy = {
-  en: { listening: 'Listening...', title: 'Notes', text: 'Sounds good, see you at ten.' },
-  zh: { listening: '正在聆听...', title: '备忘录', text: '好的，十点见。' },
+  en: { listening: 'Listening...', title: 'Notes', text: 'Sounds good, see you at ten.', key: 'Right ⌘' },
+  zh: { listening: '正在聆听...', title: '备忘录', text: '好的，十点见。', key: '右 ⌘' },
 } as const
 
 export function StepScene({ step, locale }: { step: 'hold' | 'speak' | 'release'; locale: Locale }) {
@@ -81,7 +81,7 @@ export function StepScene({ step, locale }: { step: 'hold' | 'speak' | 'release'
 
   if (step === 'hold') return (
     <div className="ill step-scene step-scene-hold">
-      <div className="ill-stage"><div className="ss-keys"><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd></div></div>
+      <div className="ill-stage"><div className="ss-keys"><kbd>{copy.key}</kbd></div></div>
     </div>
   )
   if (step === 'speak') return (

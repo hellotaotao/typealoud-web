@@ -312,7 +312,7 @@
             "heading": "不换输入法、也不上传的选择",
             "body": [
               "macOS 自带听写不用装任何东西，Apple Silicon 上支持的语言可以在本机处理，但一次只听一种语言，30 秒没声音就停，也不保留记录。",
-              "我们做的 TypeAloud 是开源的听写应用：按住一个键（Mac 上默认是右 Command）说话，松开后文字插入光标处，和任何输入法一起用。本地模式下用千问 Qwen3-ASR 在你的 Mac 上转写，录音不上传，中英混说不用切换语言，所有功能免费、不用登录。它只忠实写下你说的话，没有 AI 改写和手机端。"
+              "我们做的 TypeAloud 是开源的听写应用：按住一个键（Mac 上默认是右 Command）说话，松开后文字插入光标处，和任何输入法一起用。本地模式下用千问 Qwen3-ASR 在你的 Mac 上转写，录音不上传，中英混说不用切换语言，所有功能免费、不用登录。默认只写下你说的话；AI 润色是可选的，要用你自己的 OpenAI 或 OpenRouter key。没有手机端。"
             ]
           },
           {
@@ -389,7 +389,7 @@
           {
             "heading": "Free alternatives",
             "body": [
-              "If you mostly want words at your cursor without AI rewriting, free local apps avoid the subscription: Superwhisper's free tier, Spokenly's local models, Handy, and TypeAloud, which we make ([compared with Wispr Flow](wispr-flow-alternative)). See [free dictation with no word limit](free-dictation-mac) for what each free plan includes."
+              "If you mostly want words at your cursor without requiring AI rewriting, free local apps avoid the subscription: Superwhisper's free tier, Spokenly's local models, Handy, and TypeAloud, which we make ([compared with Wispr Flow](wispr-flow-alternative)). See [free dictation with no word limit](free-dictation-mac) for what each free plan includes."
             ]
           }
         ],
@@ -500,7 +500,7 @@
             ["Works offline", "Yes for local transcription after a one-time model download; cloud polishing needs internet", "Needs an internet connection"],
             ["Account", "Not needed", "Required"],
             ["AI rewriting and formatting", "Optional cloud AI polishing with your own API key", "Yes"],
-            ["Platforms", "macOS; Windows and Linux builds are experimental", "Mac, Windows, iOS and Android"]
+            ["Platforms", "macOS; Windows in beta; Linux build experimental, untested on real hardware", "Mac, Windows, iOS and Android"]
           ]
         },
         "sections": [
@@ -541,7 +541,7 @@
           },
           {
             "q": "Is there a Windows version?",
-            "a": "There are Windows and Linux builds, but they are experimental. macOS is the platform TypeAloud is tested on."
+            "a": "Windows is in beta: dictation works end to end, but the installer is unsigned, so SmartScreen may warn. The Linux build is experimental and has not been tested on a real Linux machine. macOS gets the most testing."
           },
           {
             "q": "Does Wispr Flow work offline?",
@@ -574,7 +574,7 @@
             ["能否离线使用", "本地转写可以，模型只需下载一次；云端润色需要联网", "需要联网"],
             ["账号", "不需要", "需要"],
             ["AI 改写与排版", "可用自己的 API 密钥开启云端 AI 润色", "有"],
-            ["平台", "macOS；Windows 和 Linux 版本为实验性", "Mac、Windows、iOS、Android"]
+            ["平台", "macOS；Windows 为测试版；Linux 版为实验性，未经真机测试", "Mac、Windows、iOS、Android"]
           ]
         },
         "sections": [
@@ -615,7 +615,7 @@
           },
           {
             "q": "有 Windows 版吗？",
-            "a": "有 Windows 和 Linux 版本，但目前是实验性的。TypeAloud 主要在 macOS 上测试。"
+            "a": "Windows 版是测试版：听写全流程可用，但安装包没有代码签名，SmartScreen 可能会提醒。Linux 版是实验性的，还没有在真实的 Linux 电脑上测试过。TypeAloud 在 macOS 上测试得最多。"
           },
           {
             "q": "Wispr Flow 能离线用吗？",
@@ -662,7 +662,7 @@
             ["Works offline", "Yes for local transcription after a one-time model download; cloud polishing needs internet", "Core features need an internet connection"],
             ["Account", "Not needed", "Required"],
             ["AI rewriting and formatting", "Optional cloud AI polishing with your own API key", "Yes"],
-            ["Platforms", "macOS; Windows and Linux builds are experimental", "macOS, Windows, Linux, iOS and Android"]
+            ["Platforms", "macOS; Windows in beta; Linux build experimental, untested on real hardware", "macOS, Windows, Linux, iOS and Android"]
           ]
         },
         "sections": [
@@ -751,7 +751,7 @@
             ["能否离线使用", "本地转写可以，模型只需下载一次；云端润色需要联网", "核心功能需要联网"],
             ["账号", "不需要", "需要"],
             ["AI 改写与排版", "可用自己的 API 密钥开启云端 AI 润色", "有"],
-            ["平台", "macOS；Windows 和 Linux 版本为实验性", "macOS、Windows、Linux、iOS、Android"]
+            ["平台", "macOS；Windows 为测试版；Linux 版为实验性，未经真机测试", "macOS、Windows、Linux、iOS、Android"]
           ]
         },
         "sections": [
@@ -850,7 +850,7 @@
             ["Source code", "Open source (GPL-3.0)", "Closed source"],
             ["AI rewriting modes", "Optional cloud AI polishing with your own API key", "Pro: message, email, custom and context-aware modes"],
             ["Meeting and file transcription", "No", "Meetings on Mac; file transcription with Pro"],
-            ["Platforms", "macOS; Windows and Linux builds are experimental", "Mac, Windows, iOS and Android"]
+            ["Platforms", "macOS; Windows in beta; Linux build experimental, untested on real hardware", "Mac, Windows, iOS and Android"]
           ]
         },
         "sections": [
@@ -920,7 +920,7 @@
             ["源代码", "开源（GPL-3.0）", "闭源"],
             ["AI 改写模式", "可用自己的 API 密钥开启云端 AI 润色", "Pro：消息、邮件、自定义和感知屏幕内容的模式"],
             ["会议与文件转写", "没有", "Mac 上可录会议；文件转写需 Pro"],
-            ["平台", "macOS；Windows 和 Linux 版本为实验性", "Mac、Windows、iOS、Android"]
+            ["平台", "macOS；Windows 为测试版；Linux 版为实验性，未经真机测试", "Mac、Windows、iOS、Android"]
           ]
         },
         "sections": [
