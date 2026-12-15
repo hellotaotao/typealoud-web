@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.27.2",
+    "publishedAt": "2026-12-15T09:34:11Z",
+    "updatedAt": "2026-12-15T09:34:11Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.27.2",
+    "body": "## Fixes\n- Fixed a local speech-recognition model download failure: downloading the Qwen 0.6B model weights (and its audio projector) from the ModelScope mirror could be rejected with a 403 error because the request lacked an identifying User-Agent header. These downloads now identify themselves as TypeAloud, so the download completes normally.\n\n## 中文\n\n## 修复\n- 修复了本地语音识别模型下载失败的问题：从 ModelScope 镜像下载 Qwen 0.6B 模型权重（及其音频投影器）时，由于请求未携带标识用的 User-Agent 头，曾被返回 403 错误而拒绝。现在此类下载会携带 TypeAloud 的身份标识，下载可正常完成。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.27.1",
     "publishedAt": "2026-12-14T12:26:07Z",
     "updatedAt": "2026-12-14T12:26:07Z",
