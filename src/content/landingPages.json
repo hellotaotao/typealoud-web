@@ -497,9 +497,9 @@
             ["Price", "Free", "Free plan; Pro at $15/month, or $12/month billed annually"],
             ["Word limit", "None with a local model", "Free plan: 2,000 words a week on desktop, a smaller weekly limit on mobile"],
             ["Where speech is transcribed", "On your Mac, in local mode", "On Wispr's servers"],
-            ["Works offline", "Yes, after a one-time model download", "Needs an internet connection"],
+            ["Works offline", "Yes for local transcription after a one-time model download; cloud polishing needs internet", "Needs an internet connection"],
             ["Account", "Not needed", "Required"],
-            ["AI rewriting and formatting", "No. It writes what you said", "Yes"],
+            ["AI rewriting and formatting", "Optional cloud AI polishing with your own API key", "Yes"],
             ["Platforms", "macOS; Windows and Linux builds are experimental", "Mac, Windows, iOS and Android"]
           ]
         },
@@ -521,7 +521,7 @@
           {
             "heading": "Where Wispr Flow is the better choice",
             "body": [
-              "Wispr Flow rewrites what you say: it drops filler words, fixes self-corrections and adjusts tone to the app you are in. TypeAloud gives you an accurate transcript of what you said and leaves the wording to you.",
+              "Wispr Flow rewrites what you say: it drops filler words, fixes self-corrections and adjusts tone to the app you are in. TypeAloud transcribes locally by default. Optional AI polishing sends the transcript and dictionary entries, not audio, to the provider you configure with your own API key.",
               "Wispr Flow also has iPhone and Android apps and team plans. TypeAloud is a desktop app, tested mainly on macOS. If you dictate on your phone or need shared team dictionaries, Wispr Flow fits better."
             ]
           }
@@ -533,7 +533,7 @@
           },
           {
             "q": "Does my audio leave my Mac?",
-            "a": "Not in local mode. The model runs on your device and transcripts are saved there. Audio is only uploaded if you choose a cloud engine with your own API key."
+            "a": "Not in local mode. The model runs on your device and transcripts are saved there. Optional AI polishing sends text and dictionary entries, not audio, to your chosen provider. Audio is sent only if you separately choose cloud transcription."
           },
           {
             "q": "Which Macs can run TypeAloud?",
@@ -571,9 +571,9 @@
             ["价格", "免费", "有免费版；Pro 每月 15 美元，年付折合每月 12 美元"],
             ["字数限制", "使用本地模型时没有", "免费版桌面端每周 2,000 词，移动端另有更低的每周限额"],
             ["语音在哪里转写", "本地模式下在你的 Mac 上", "在 Wispr 的服务器上"],
-            ["能否离线使用", "可以，模型只需下载一次", "需要联网"],
+            ["能否离线使用", "本地转写可以，模型只需下载一次；云端润色需要联网", "需要联网"],
             ["账号", "不需要", "需要"],
-            ["AI 改写与排版", "没有，说什么就写什么", "有"],
+            ["AI 改写与排版", "可用自己的 API 密钥开启云端 AI 润色", "有"],
             ["平台", "macOS；Windows 和 Linux 版本为实验性", "Mac、Windows、iOS、Android"]
           ]
         },
@@ -595,7 +595,7 @@
           {
             "heading": "哪些情况下 Wispr Flow 更合适",
             "body": [
-              "Wispr Flow 会改写你说的话：去掉口头禅，处理改口，并按当前应用调整语气。TypeAloud 给你的是准确的逐字转写，措辞由你自己决定。",
+              "Wispr Flow 会改写你说的话：去掉口头禅，处理改口，并按当前应用调整语气。TypeAloud 默认在本地转写。开启可选的 AI 润色后，转写文字和词典条目会发给你用自己的 API 密钥配置的服务商，录音不会发送。",
               "Wispr Flow 还有 iPhone 和 Android 应用，以及团队版。TypeAloud 是桌面应用，主要在 macOS 上测试。如果你主要在手机上听写，或者需要团队共享词典，Wispr Flow 更合适。"
             ]
           }
@@ -607,7 +607,7 @@
           },
           {
             "q": "我的录音会离开 Mac 吗？",
-            "a": "本地模式下不会。模型在你的设备上运行，转写结果也保存在本机。只有当你选择云端引擎并填入自己的 API key 时，音频才会上传。"
+            "a": "本地模式下不会。模型在你的设备上运行，转写结果也保存在本机。可选的 AI 润色只发送转写文字和词典条目，不发送录音。如果另外选用云端转写，录音才会发送给相应的服务商。"
           },
           {
             "q": "哪些 Mac 可以运行 TypeAloud？",
@@ -659,9 +659,9 @@
             ["Price", "Free", "Free plan; Pro at $30/month, or $12/month billed yearly"],
             ["Word limit", "None with a local model", "Weekly limit on the free plan"],
             ["Where speech is transcribed", "On your Mac, in local mode", "In the cloud"],
-            ["Works offline", "Yes, after a one-time model download", "Core features need an internet connection"],
+            ["Works offline", "Yes for local transcription after a one-time model download; cloud polishing needs internet", "Core features need an internet connection"],
             ["Account", "Not needed", "Required"],
-            ["AI rewriting and formatting", "No. It writes what you said", "Yes"],
+            ["AI rewriting and formatting", "Optional cloud AI polishing with your own API key", "Yes"],
             ["Platforms", "macOS; Windows and Linux builds are experimental", "macOS, Windows, Linux, iOS and Android"]
           ]
         },
@@ -670,14 +670,14 @@
             "heading": "What you keep, what you give up",
             "body": [
               "The core habit is the same in both apps: hold a shortcut, talk, and the text appears in the app you were already using. In TypeAloud the default shortcut is Right Command on a Mac (Ctrl+Win on Windows), and the text is inserted at your cursor.",
-              "What Typeless adds is editing. It removes filler words, tidies repetition and formats lists for you. TypeAloud does not rewrite your speech, so what you get is a transcript of what you actually said."
+              "Typeless edits automatically. It removes filler words, tidies repetition and formats lists for you. TypeAloud transcribes locally by default. Optional AI polishing sends the transcript and dictionary entries, not audio, to the provider you configure with your own API key."
             ]
           },
           {
-            "heading": "Your dictation stays on your device",
+            "heading": "Where your audio and text go",
             "body": [
               "Typeless states that it keeps no cloud data after processing. Your audio still has to travel to a server to be transcribed. In TypeAloud's local mode the audio never leaves your Mac at all, which matters when you dictate client names, medical notes or unreleased work.",
-              "It also means dictation keeps working on a plane, on a train, or on a network that blocks cloud services."
+              "Local dictation keeps working offline. Optional cloud polishing and cloud transcription require an internet connection."
             ]
           },
           {
@@ -698,7 +698,7 @@
         "faq": [
           {
             "q": "Is TypeAloud a full replacement for Typeless?",
-            "a": "For dictating text into any Mac app, yes. It does not have Typeless's AI rewriting or its phone apps."
+            "a": "For dictating text into any Mac app, yes. TypeAloud offers optional AI polishing with your own key, but does not have mobile apps or Typeless's automatic per-app tone."
           },
           {
             "q": "How much does TypeAloud cost?",
@@ -748,9 +748,9 @@
             ["价格", "免费", "有免费版；Pro 每月 30 美元，年付折合每月 12 美元"],
             ["字数限制", "使用本地模型时没有", "免费版每周有上限"],
             ["语音在哪里转写", "本地模式下在你的 Mac 上", "在云端"],
-            ["能否离线使用", "可以，模型只需下载一次", "核心功能需要联网"],
+            ["能否离线使用", "本地转写可以，模型只需下载一次；云端润色需要联网", "核心功能需要联网"],
             ["账号", "不需要", "需要"],
-            ["AI 改写与排版", "没有，说什么就写什么", "有"],
+            ["AI 改写与排版", "可用自己的 API 密钥开启云端 AI 润色", "有"],
             ["平台", "macOS；Windows 和 Linux 版本为实验性", "macOS、Windows、Linux、iOS、Android"]
           ]
         },
@@ -759,14 +759,14 @@
             "heading": "哪些一样，哪些没有",
             "body": [
               "两个应用最核心的用法是一样的：按住快捷键说话，文字出现在你正在用的应用里。TypeAloud 在 Mac 上默认用右 Command（Windows 上是 Ctrl+Win），文字直接插入光标处。",
-              "Typeless 多出来的是编辑：它会去掉口头禅，整理重复，自动排成列表。TypeAloud 不改写你说的话，得到的就是你实际说出的内容。"
+              "Typeless 会自动编辑：它会去掉口头禅，整理重复，自动排成列表。TypeAloud 默认在本地转写。开启可选的 AI 润色后，转写文字和词典条目会发给你用自己的 API 密钥配置的服务商，录音不会发送。"
             ]
           },
           {
-            "heading": "听写内容留在自己的设备上",
+            "heading": "录音和文字会发到哪里",
             "body": [
               "Typeless 表示处理完成后不在云端保留数据，但音频仍然要先传到服务器才能转写。TypeAloud 的本地模式下，音频根本不会离开你的 Mac。口述客户姓名、病历或者还没发布的工作内容时，这一点很要紧。",
-              "这也意味着在飞机上、高铁上，或者在屏蔽了云服务的网络里，听写照常可用。"
+              "本地听写断网也能用；可选的云端润色和云端转写需要联网。"
             ]
           },
           {
@@ -787,7 +787,7 @@
         "faq": [
           {
             "q": "TypeAloud 能完全替代 Typeless 吗？",
-            "a": "如果你要的是在 Mac 上任意应用里语音输入文字，可以。它没有 Typeless 的 AI 改写，也没有手机应用。"
+            "a": "如果你要的是在 Mac 上任意应用里语音输入文字，可以。TypeAloud 可以用自己的密钥开启 AI 润色，但没有手机应用，也不像 Typeless 那样按应用自动调整语气。"
           },
           {
             "q": "TypeAloud 怎么收费？",
@@ -848,7 +848,7 @@
             ["Local speech model", "Qwen3-ASR 0.6B, or 1.7B as an option", "Whisper on the free plan; Parakeet and Cohere Transcribe with Pro"],
             ["Word limit", "None with a local model", "None for local Whisper models"],
             ["Source code", "Open source (GPL-3.0)", "Closed source"],
-            ["AI rewriting modes", "No. It writes what you said", "Pro: message, email, custom and context-aware modes"],
+            ["AI rewriting modes", "Optional cloud AI polishing with your own API key", "Pro: message, email, custom and context-aware modes"],
             ["Meeting and file transcription", "No", "Meetings on Mac; file transcription with Pro"],
             ["Platforms", "macOS; Windows and Linux builds are experimental", "Mac, Windows, iOS and Android"]
           ]
@@ -871,8 +871,8 @@
           {
             "heading": "Where Superwhisper is the better choice",
             "body": [
-              "Superwhisper's Pro modes rewrite what you say into an email, a message or your own format, and Super Mode adapts to what is on screen. TypeAloud gives you a faithful transcript and leaves the wording to you.",
-              "Superwhisper also records meetings, transcribes audio files and has iPhone and Android apps. If you need those, or want your speech turned into finished prose, Superwhisper fits better."
+              "Superwhisper's Pro modes rewrite what you say into an email, a message or your own format, and Super Mode adapts to what is on screen. TypeAloud transcribes locally by default. Optional AI polishing sends the transcript and dictionary entries, not audio, to the provider you configure with your own API key.",
+              "Superwhisper also records meetings, transcribes audio files and has iPhone and Android apps. If you need those, or want formatting that adapts to what's on screen, Superwhisper fits better."
             ]
           }
         ],
@@ -887,7 +887,7 @@
           },
           {
             "q": "Does my audio leave my Mac?",
-            "a": "Not in local mode. The model runs on your device and transcripts are saved there. Audio is only uploaded if you choose a cloud engine with your own API key."
+            "a": "Not in local mode. The model runs on your device and transcripts are saved there. Optional AI polishing sends text and dictionary entries, not audio, to your chosen provider. Audio is sent only if you separately choose cloud transcription."
           },
           {
             "q": "Which Macs can run TypeAloud?",
@@ -918,7 +918,7 @@
             ["本地语音模型", "Qwen3-ASR 0.6B，可选 1.7B", "免费版用 Whisper；Parakeet 和 Cohere Transcribe 需 Pro"],
             ["字数限制", "使用本地模型时没有", "本地 Whisper 模型没有"],
             ["源代码", "开源（GPL-3.0）", "闭源"],
-            ["AI 改写模式", "没有，说什么就写什么", "Pro：消息、邮件、自定义和感知屏幕内容的模式"],
+            ["AI 改写模式", "可用自己的 API 密钥开启云端 AI 润色", "Pro：消息、邮件、自定义和感知屏幕内容的模式"],
             ["会议与文件转写", "没有", "Mac 上可录会议；文件转写需 Pro"],
             ["平台", "macOS；Windows 和 Linux 版本为实验性", "Mac、Windows、iOS、Android"]
           ]
@@ -941,8 +941,8 @@
           {
             "heading": "哪些情况下 Superwhisper 更合适",
             "body": [
-              "Superwhisper 的 Pro 模式能把你说的话改写成邮件、消息或你自定义的格式，Super Mode 还会参考屏幕上的内容。TypeAloud 给你的是忠实的逐字转写，措辞由你自己决定。",
-              "Superwhisper 还能录会议、转写音频文件，并且有 iPhone 和 Android 应用。如果你需要这些，或者希望说出来的话直接变成成稿，Superwhisper 更合适。"
+              "Superwhisper 的 Pro 模式能把你说的话改写成邮件、消息或你自定义的格式，Super Mode 还会参考屏幕上的内容。TypeAloud 默认在本地转写。开启可选的 AI 润色后，转写文字和词典条目会发给你用自己的 API 密钥配置的服务商，录音不会发送。",
+              "Superwhisper 还能录会议、转写音频文件，并且有 iPhone 和 Android 应用。如果你需要这些，或者希望根据屏幕内容自动调整格式，Superwhisper 更合适。"
             ]
           }
         ],
@@ -957,7 +957,7 @@
           },
           {
             "q": "我的录音会离开 Mac 吗？",
-            "a": "本地模式下不会。模型在你的设备上运行，转写结果也保存在本机。只有当你选择云端引擎并填入自己的 API key 时，音频才会上传。"
+            "a": "本地模式下不会。模型在你的设备上运行，转写结果也保存在本机。可选的 AI 润色只发送转写文字和词典条目，不发送录音。如果另外选用云端转写，录音才会发送给相应的服务商。"
           },
           {
             "q": "哪些 Mac 可以运行 TypeAloud？",
