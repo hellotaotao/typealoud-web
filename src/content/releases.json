@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.27.3",
+    "publishedAt": "2026-12-15T12:08:40Z",
+    "updatedAt": "2026-12-15T12:08:40Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.27.3",
+    "body": "## What's new\n- **Linux dictation now actually records.** Previous builds relied on WebKitGTK's built-in recording, which never worked — `MediaRecorder` supported no audio format on Linux, so the microphone could never be captured. TypeAloud now records on Linux the same way it does on macOS, through a native ALSA audio stream.\n\n## Improvements\n- Linux recording now includes a watchdog: if the audio stream freezes mid-dictation, it's detected and the clip is treated as incomplete (sent to the error/recovery flow) instead of silently being cut short and transcribed as if nothing went wrong.\n- If the microphone fails to start while you're still holding the hotkey, you now see the actual device/OS error instead of the app silently trying another (broken) recording path.\n\n## Fixes\n- Fixed a bug where, if a new dictation failed to start while the hotkey was held, text from an earlier dictation that was still pending could be lost instead of being typed in (all platforms).\n\n**Linux support note:** recording has been tested in a virtual (containerized) environment, not yet on real Linux hardware — text insertion into other apps is also not yet verified on Linux. If you hit issues on Linux, please report them.\n\n## 中文\n\n## 新功能\n- **Linux 上的语音输入现在可以真正录音了。** 此前版本依赖 WebKitGTK 自带的录音功能，但它从未真正可用——Linux 上 `MediaRecorder` 不支持任何音频格式，导致麦克风始终无法被采集。现在 TypeAloud 在 Linux 上改用与 macOS 相同的方式，通过原生 ALSA 音频流进行录音。\n\n## 改进\n- Linux 录音新增了“看门狗”机制：如果录音过程中音频流卡住/冻结，系统会检测到并将该片段当作不完整处理（进入错误/恢复流程），而不是悄悄截断后当作完整录音去转写。\n- 如果按住快捷键期间麦克风启动失败，现在会显示真实的设备/系统错误信息，而不是静默尝试另一条（实际已损坏的）录音路径。\n\n## 修复\n- 修复了一个问题：如果在按住快捷键期间新的语音输入启动失败，此前尚未输入完成的上一段文字可能会丢失，而不是被正常输入到目标应用中（所有平台均受影响）。\n\n**Linux 支持说明：** 目前录音功能仅在虚拟（容器化）环境中测试过，尚未在真实 Linux 硬件上验证；文本插入到其他应用的功能在 Linux 上也尚未验证。如遇到问题，欢迎反馈。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.27.2",
     "publishedAt": "2026-12-15T09:34:11Z",
     "updatedAt": "2026-12-15T09:34:11Z",
