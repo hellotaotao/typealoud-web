@@ -10,6 +10,13 @@ describe('TypeAloud launch page', () => {
   })
 
   for (const locale of ['en', 'zh'] as const) {
+    it(`shows the Open Source Alternatives listing badge on the ${locale} home page`, () => {
+      const html = renderToStaticMarkup(<App locale={locale} />)
+      expect(html).toContain('<a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg"')
+    })
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
     it(`links the featured ${locale} guides from the page body and the roundup from the header`, () => {
       const html = renderToStaticMarkup(<App locale={locale} />)
       const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ''

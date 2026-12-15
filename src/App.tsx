@@ -367,22 +367,35 @@ function DownloadSection({ locale, device }: { locale: Locale; device: VisitorDe
 function SiteFooter({ locale }: { locale: Locale }) {
   const t = homeCopy(locale)
   return (
-    <footer className="site-footer">
-      <a className="brand-lockup" href="#top" aria-label={t('Back to top')}>
-        <img src="/typealoud-icon.png" alt="" width="42" height="42" />
-        <span>TypeAloud</span>
-      </a>
-      <p>{t('Voice to text. On your device.')}</p>
-      <a href={localizedPath('updates', locale)}>{t('Changelog')}</a>
-      <a href={localizedPath('privacy', locale)}>{t('Privacy policy')}</a>
-      <a
-        href={releasePageUrl}
-        onClick={() => trackGitHubReleasesOpen({ platform: 'all', placement: 'footer', reason: 'manual' })}
-      >
-        {t('GitHub releases ↗')}
-      </a>
-      <a href={sourceRepoUrl}>{t('Open source on GitHub ↗')}</a>
-    </footer>
+    <>
+      <footer className="site-footer">
+        <a className="brand-lockup" href="#top" aria-label={t('Back to top')}>
+          <img src="/typealoud-icon.png" alt="" width="42" height="42" />
+          <span>TypeAloud</span>
+        </a>
+        <p>{t('Voice to text. On your device.')}</p>
+        <a href={localizedPath('updates', locale)}>{t('Changelog')}</a>
+        <a href={localizedPath('privacy', locale)}>{t('Privacy policy')}</a>
+        <a
+          href={releasePageUrl}
+          onClick={() => trackGitHubReleasesOpen({ platform: 'all', placement: 'footer', reason: 'manual' })}
+        >
+          {t('GitHub releases ↗')}
+        </a>
+        <a href={sourceRepoUrl}>{t('Open source on GitHub ↗')}</a>
+      </footer>
+      <p className="site-badges">
+        <a href="https://www.opensourcealternatives.to">
+          <img
+            src="https://www.opensourcealternatives.to/badge-osa.svg"
+            alt="As seen on Open Source Alternatives"
+            width="270"
+            height="20"
+            loading="lazy"
+          />
+        </a>
+      </p>
+    </>
   )
 }
 
