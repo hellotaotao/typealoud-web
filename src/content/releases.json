@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.27.6",
+    "publishedAt": "2026-12-16T23:57:53Z",
+    "updatedAt": "2026-12-16T23:57:53Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.27.6",
+    "body": "## What's new\n\n- Downloaded updates are no longer lost if you quit the app before restarting. The update is now saved to disk and automatically installed the next time you launch TypeAloud, then the app relaunches. If the saved update fails to install twice in a row, or turns out to be corrupt or outdated, it's discarded and TypeAloud falls back to checking for updates normally.\n\n## 中文\n\n## 新功能\n\n- 后台下载的更新不再因为直接退出应用而丢失。现在更新包会保存到磁盘，下次启动 TypeAloud 时会自动安装并重启应用。如果已保存的更新连续两次安装失败，或者文件损坏/已过期，会自动丢弃并恢复正常的更新检查流程。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.27.5",
     "publishedAt": "2026-12-15T15:14:09Z",
     "updatedAt": "2026-12-15T15:16:20Z",
