@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.28.0",
+    "publishedAt": "2026-12-22T14:49:04Z",
+    "updatedAt": "2026-12-22T14:49:04Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.28.0",
+    "body": "## What's new\n- Settings has been redesigned: transcription (speech-to-text) and AI text polish now have separate, independent setup flows, so you can configure each one on its own.\n- Provider API keys are now shared between setup flows — verify an OpenAI/OpenRouter key once and reuse it for transcription or polish, or manage it from one central place.\n- Setup now shows you where your audio and text are sent, and clarifies what happens to transcription or polish if you delete a key.\n\n## Improvements\n- Switching transcription engines keeps your current engine active until the new setup succeeds, so you're never left without a working engine.\n- Model choices you're in the middle of making are preserved when you switch between providers instead of being discarded.\n\n## Fixes\n- Edits in Settings are no longer lost if you navigate away via the tray while editing.\n- A rejected AI polish request no longer blocks transcription — dictation keeps working while polish is paused.\n\n## 中文\n\n## 新增功能\n- 设置页面已重新设计：语音转写（听写）与 AI 文本润色现在拥有各自独立的设置流程，可以分别配置。\n- 服务商 API 密钥现在可在不同设置流程间共享——验证一次 OpenAI/OpenRouter 密钥后，转写和润色均可复用，也可以在统一入口集中管理。\n- 设置页面现在会显示你的音频和文本分别发送到何处，并说明删除某个密钥会对转写或润色功能产生什么影响。\n\n## 改进\n- 切换转写引擎时，系统会保留当前可用的引擎，直到新引擎设置成功，确保不会出现无可用引擎的情况。\n- 在不同服务商之间切换时，正在进行中的模型选择会被保留，不会丢失。\n\n## 修复\n- 修复了在设置页面编辑时，通过托盘图标跳转导致编辑内容丢失的问题。\n- 修复了 AI 润色请求被拒绝时会连带阻塞转写功能的问题，现在润色失败不会影响正常听写。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.27.6",
     "publishedAt": "2026-12-16T23:57:53Z",
     "updatedAt": "2026-12-16T23:57:53Z",
