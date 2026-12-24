@@ -14,6 +14,7 @@ import { useDownload, useVisitorDevice } from './useDownload'
 import { trackGitHubReleasesOpen, trackPlatformPickerOpen } from './analytics'
 import GuideLinks from './landing/GuideLinks'
 import FeaturedGuides from './landing/FeaturedGuides'
+import VoicelyPromo from './VoicelyPromo'
 const workflowSteps = [
   {
     number: '01',
@@ -79,6 +80,7 @@ function App({ locale = 'en' }: { locale?: Locale }) {
         <DownloadSection locale={locale} device={device} />
       </main>
       <GuideLinks locale={locale} />
+      <VoicelyPromo locale={locale} />
       <SiteFooter locale={locale} />
     </div>
   )

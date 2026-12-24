@@ -14,6 +14,7 @@ export const AnalyticsEvents = {
   downloadInstaller: 'Download Installer',
   openGitHubReleases: 'Open GitHub Releases',
   copyDesktopLink: 'Copy Desktop Link',
+  openVoicely: 'Open Voicely',
 } as const
 
 export function trackEvent(name: string, data?: EventData): void {
@@ -50,4 +51,9 @@ export function trackGitHubReleasesOpen(data: {
 
 export function trackCopyDesktopLink(data: { placement: string }): void {
   trackEvent(AnalyticsEvents.copyDesktopLink, data)
+}
+
+// Clicks on the Voicely recommendation near the bottom of the home page.
+export function trackVoicelyOpen(data: { target: 'app-store' | 'website'; locale: string }): void {
+  trackEvent(AnalyticsEvents.openVoicely, data)
 }

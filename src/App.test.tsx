@@ -31,6 +31,17 @@ describe('TypeAloud launch page', () => {
     })
   }
 
+  for (const locale of ['en', 'zh'] as const) {
+    it(`recommends Voicely below the ${locale} page body with tagged links`, () => {
+      const html = renderToStaticMarkup(<App locale={locale} />)
+      const promo = html.match(/<aside class="more-app"[\s\S]*?<\/aside>/)?.[0] ?? ''
+      expect(promo).toContain('href="https://apps.apple.com/app/id6746871154?ct=typealoud-site&amp;mt=8"')
+      const site = locale === 'zh' ? 'https://voicely.taotao.au/zh-hans/' : 'https://voicely.taotao.au/'
+      expect(promo).toContain(`href="${site}?utm_source=typealoud&amp;utm_medium=referral"`)
+      expect(html.indexOf(promo)).toBeGreaterThan(html.indexOf('</main>'))
+    })
+  }
+
   it('renders the local-first hero and primary path', () => {
     const html = renderToStaticMarkup(<App />)
 
