@@ -4,6 +4,7 @@ import SiteHeader from '../SiteHeader'
 import GuideLinks from '../landing/GuideLinks'
 import { inline } from '../updates/inline'
 import { privacyDocument } from './privacyContent'
+import MoreAppsLink from '../MoreAppsLink'
 import '../updates/UpdatesPage.css'
 import '../landing/LandingPage.css'
 import './PrivacyPage.css'
@@ -83,7 +84,7 @@ export default function PrivacyPage({ locale = 'en' }: { locale?: Locale }) {
         <div className="landing-body privacy-body">{blocks(privacy.lines)}</div>
       </main>
       <GuideLinks locale={locale} />
-      <footer className="updates-footer"><a href={home} className="updates-brand">TypeAloud</a><p>{zh ? '你的声音，留在你的设备上。' : 'Your voice. On your device.'}</p><a href={localizedPath('privacy', locale)} aria-current="page">{zh ? '隐私政策' : 'Privacy policy'}</a><a href={`${home}#download`}>{zh ? '下载 TypeAloud' : 'Get TypeAloud'} <span aria-hidden="true">↗</span></a></footer>
+      <footer className="updates-footer"><a href={home} className="updates-brand">TypeAloud</a><p>{zh ? '你的声音，留在你的设备上。' : 'Your voice. On your device.'}</p><a href={localizedPath('privacy', locale)} aria-current="page">{zh ? '隐私政策' : 'Privacy policy'}</a><MoreAppsLink locale={locale} /><a href={`${home}#download`}>{zh ? '下载 TypeAloud' : 'Get TypeAloud'} <span aria-hidden="true">↗</span></a></footer>
     </div>
   )
 }

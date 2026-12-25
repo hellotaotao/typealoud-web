@@ -151,7 +151,7 @@
 .translated-notes summary { cursor: pointer; color: var(--updates-teal); font-size: 0.8rem; }
 .release-source { display: inline-block; margin-top: 20px; font-weight: 650; font-size: 0.76rem; }
 .missing-notes, .legacy-notice { background: #f3f2eb; padding: 16px 20px; color: var(--updates-muted); font-size: 0.86rem; line-height: 1.65; border-radius: 4px; }
-.updates-footer { border-top: 1px solid var(--updates-line); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 34px; font-size: 0.85rem; }
+.updates-footer { border-top: 1px solid var(--updates-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 34px; font-size: 0.85rem; }
 .updates-footer p { color: var(--updates-muted); }
 .updates-footer > a:last-child { color: var(--updates-teal); font-weight: 700; }
 .updates-shell main a:hover, .updates-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }

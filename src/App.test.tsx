@@ -42,6 +42,14 @@ describe('TypeAloud launch page', () => {
     })
   }
 
+  for (const locale of ['en', 'zh'] as const) {
+    it(`links the ${locale} home footer to the other apps with a referral tag`, () => {
+      const footer = renderToStaticMarkup(<App locale={locale} />).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
+      const lang = locale === 'zh' ? 'lang=zh&amp;' : ''
+      expect(footer).toContain(`href="https://taotao.au/?${lang}utm_source=typealoud&amp;utm_medium=referral"`)
+    })
+  }
+
   it('renders the local-first hero and primary path', () => {
     const html = renderToStaticMarkup(<App />)
 
