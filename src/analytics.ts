@@ -15,6 +15,7 @@ export const AnalyticsEvents = {
   openGitHubReleases: 'Open GitHub Releases',
   copyDesktopLink: 'Copy Desktop Link',
   openVoicely: 'Open Voicely',
+  openMoreApps: 'Open More Apps',
 } as const
 
 export function trackEvent(name: string, data?: EventData): void {
@@ -56,4 +57,9 @@ export function trackCopyDesktopLink(data: { placement: string }): void {
 // Clicks on the Voicely recommendation near the bottom of the home page.
 export function trackVoicelyOpen(data: { target: 'app-store' | 'website'; locale: string }): void {
   trackEvent(AnalyticsEvents.openVoicely, data)
+}
+
+// Clicks on the footer link to the hub page listing the developer's other apps.
+export function trackMoreAppsOpen(data: { locale: string }): void {
+  trackEvent(AnalyticsEvents.openMoreApps, data)
 }

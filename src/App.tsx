@@ -15,6 +15,7 @@ import { trackGitHubReleasesOpen, trackPlatformPickerOpen } from './analytics'
 import GuideLinks from './landing/GuideLinks'
 import FeaturedGuides from './landing/FeaturedGuides'
 import VoicelyPromo from './VoicelyPromo'
+import MoreAppsLink from './MoreAppsLink'
 const workflowSteps = [
   {
     number: '01',
@@ -378,6 +379,7 @@ function SiteFooter({ locale }: { locale: Locale }) {
         <p>{t('Voice to text. On your device.')}</p>
         <a href={localizedPath('updates', locale)}>{t('Changelog')}</a>
         <a href={localizedPath('privacy', locale)}>{t('Privacy policy')}</a>
+        <MoreAppsLink locale={locale} />
         <a
           href={releasePageUrl}
           onClick={() => trackGitHubReleasesOpen({ platform: 'all', placement: 'footer', reason: 'manual' })}
