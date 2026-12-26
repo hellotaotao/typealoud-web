@@ -2,8 +2,8 @@ import { trackVoicelyOpen } from './analytics'
 import type { Locale } from './i18n'
 import './VoicelyPromo.css'
 
-// ct is the App Store campaign token. Apple only reports it once the account's provider token (pt) is added.
-const appStoreUrl = 'https://apps.apple.com/app/id6746871154?ct=typealoud-site&mt=8'
+// App Store campaign link: pt is the developer account's provider token, ct names this campaign.
+const appStoreUrl = 'https://apps.apple.com/app/id6746871154?pt=127887805&ct=typealoud-web&mt=8'
 const referral = '?utm_source=typealoud&utm_medium=referral'
 
 const copy = {

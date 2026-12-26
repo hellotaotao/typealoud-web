@@ -35,7 +35,7 @@ describe('TypeAloud launch page', () => {
     it(`recommends Voicely below the ${locale} page body with tagged links`, () => {
       const html = renderToStaticMarkup(<App locale={locale} />)
       const promo = html.match(/<aside class="more-app"[\s\S]*?<\/aside>/)?.[0] ?? ''
-      expect(promo).toContain('href="https://apps.apple.com/app/id6746871154?ct=typealoud-site&amp;mt=8"')
+      expect(promo).toContain('href="https://apps.apple.com/app/id6746871154?pt=127887805&amp;ct=typealoud-web&amp;mt=8"')
       const site = locale === 'zh' ? 'https://voicely.taotao.au/zh-hans/' : 'https://voicely.taotao.au/'
       expect(promo).toContain(`href="${site}?utm_source=typealoud&amp;utm_medium=referral"`)
       expect(html.indexOf(promo)).toBeGreaterThan(html.indexOf('</main>'))
