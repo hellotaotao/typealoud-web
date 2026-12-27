@@ -1,5 +1,16 @@
 [
   {
+    "id": "linux-desktops",
+    "title": "Linux: hold, speak, release on X11 and GNOME Wayland.",
+    "category": "Linux",
+    "timelineLabel": "Linux on Wayland and X11",
+    "introducedVersion": "v1.29.0",
+    "summary": "The whole dictation path now works on Linux: a global shortcut, recording, and text typed into the app you are using. On Wayland, TypeAloud asks for the shortcut and for typing through the system’s own permission dialogs.",
+    "details": ["Home, setup and Settings show whether each Wayland permission has been granted, with a button to ask again. If a desktop lacks the needed support, they say what to do instead.", "Chinese and other text beyond plain ASCII is pasted through the clipboard, which is then restored. This release also fixed the AppImage producing no text, and start at login never taking effect."],
+    "scope": "Experimental. Supports X11 desktops and GNOME 48 or later on Wayland (Ubuntu 25.10 and up); on Ubuntu 24.04, choose “Ubuntu on Xorg” when signing in. Checked on virtual desktops only, not yet on a real Linux machine.",
+    "evolution": []
+  },
+  {
     "id": "ai-polish",
     "title": "AI polish cleans up what you said.",
     "category": "AI polish",
@@ -8,7 +19,7 @@
     "summary": "Optional and off by default: each finished dictation can go as text to an OpenAI model that removes self-corrections and filler, fixes punctuation and sentence breaks, and spells your dictionary terms correctly, including sound-alikes such as “Cloud App” for “Claude App”.",
     "details": ["History keeps the original transcript too, and you can switch between the polished and original versions.", "If polish fails, times out, or returns text that strays too far from what you said, TypeAloud inserts the unpolished transcript instead, so polish never costs you a dictation."],
     "scope": "AI polish needs your own OpenAI or OpenRouter API key and sends the transcript text, with your dictionary terms, to OpenAI (through OpenRouter if you use that key). Audio is never sent for polishing.",
-    "evolution": [{"version": "v1.25.0", "description": "With both an OpenAI and an OpenRouter key saved, you choose which one polishes. Polish got faster through OpenAI's priority processing and a connection opened the moment you release the shortcut, and it now drops restarted half-sentences and tag questions such as 是吧/对吧."}, {"version": "v1.27.0", "description": "Three polish levels, Light, Standard and Deep, each with its own prompt. Chinese dictation gets a dedicated Chinese prompt and other languages a multilingual one, and GPT-6.1 Terra joins as a slower, more careful polish model."}]
+    "evolution": [{"version": "v1.25.0", "description": "With both an OpenAI and an OpenRouter key saved, you choose which one polishes. Polish got faster through OpenAI's priority processing and a connection opened the moment you release the shortcut, and it now drops restarted half-sentences and tag questions such as 是吧/对吧."}, {"version": "v1.27.0", "description": "Three polish levels, Light, Standard and Deep, each with its own prompt. Chinese dictation gets a dedicated Chinese prompt and other languages a multilingual one, and GPT-6.1 Terra joins as a slower, more careful polish model."}, {"version": "v1.28.0", "description": "Settings now sets up transcription and AI polish separately, shows where your audio and your text are sent, and shares one saved provider key between the two. A rejected polish request no longer holds up dictation."}]
   },
   {
     "id": "openrouter-cloud",
@@ -19,7 +30,7 @@
     "summary": "OpenRouter replaced Groq as the main cloud option, offering Qwen3-ASR 1.7B by default (about US$0.03/hour) and Microsoft MAI-Transcribe-2 (about US$0.10/hour) for stronger mixed Chinese and English accuracy.",
     "details": ["OpenRouter now leads the cloud choice in onboarding, Home, and Settings, and is the default suggestion on weaker machines; OpenAI moved under More.", "With Microsoft MAI-Transcribe-2, your custom dictionary is sent as reference terms and profanity masking is turned off. Existing Groq setups migrate automatically, requiring a new OpenRouter API key."],
     "scope": "Optional cloud transcription requires your own OpenRouter API key and uploads audio to the provider. Qwen3-ASR 1.7B on OpenRouter does not support custom dictionary reference terms; pricing figures are approximate.",
-    "evolution": [{"version": "v1.24.0", "description": "API keys moved to one place in Settings, with one editor per provider. A key is checked with the provider before it is saved, and OpenRouter also shows your account balance."}]
+    "evolution": [{"version": "v1.24.0", "description": "API keys moved to one place in Settings, with one editor per provider. A key is checked with the provider before it is saved, and OpenRouter also shows your account balance."}, {"version": "v1.28.0", "description": "Switching engines keeps the current one active until the new setup succeeds, so you are never left without a working engine. A key you have checked once works for both transcription and AI polish."}]
   },
   {
     "id": "single-key-shortcuts",
@@ -96,7 +107,7 @@
     "summary": "The redesigned setup walks through privacy, engine choice, microphone access, macOS Accessibility, shortcut selection and a practice dictation. Leave midway and continue from the same step later.",
     "details": ["Model download and permission setup can proceed alongside each other, with engine selection and readiness tracked separately.", "New installations use Qwen3-ASR 0.6B by default except on machines detected as low-end, which default to OpenRouter (previously OpenAI). Existing installations keep their selected engine."],
     "scope": "Cloud engines (OpenRouter or OpenAI) require your own API key and send audio to the provider. First-run setup no longer offers 1.7B up front; the larger model can be chosen later.",
-    "evolution": [{"version": "v1.15.5", "description": "Windows microphone status now reflects actual recording attempts, with ready, denied, no-device and error states in setup, Home and Settings."}, {"version": "v1.17.0", "description": "First run was simplified to local versus cloud without offering 1.7B up front. Groq and Nemotron moved under More while the active engine stays visible."}, {"version": "v1.21.0", "description": "Onboarding gained a step to pick and test your recording shortcut before continuing."}, {"version": "v1.22.0", "description": "OpenRouter replaced Groq as the main cloud choice (defaulting to Qwen3-ASR 1.7B, with Microsoft MAI-Transcribe-2 as the more accurate option) and became the default suggestion on weaker machines; OpenAI moved under More."}, {"version": "v1.26.0", "description": "The practice step now uses real dictation: holding your shortcut in the practice box records, transcribes and inserts text exactly as in daily use. Choosing a shortcut in Settings simply saves it."}]
+    "evolution": [{"version": "v1.15.5", "description": "Windows microphone status now reflects actual recording attempts, with ready, denied, no-device and error states in setup, Home and Settings."}, {"version": "v1.17.0", "description": "First run was simplified to local versus cloud without offering 1.7B up front. Groq and Nemotron moved under More while the active engine stays visible."}, {"version": "v1.21.0", "description": "Onboarding gained a step to pick and test your recording shortcut before continuing."}, {"version": "v1.22.0", "description": "OpenRouter replaced Groq as the main cloud choice (defaulting to Qwen3-ASR 1.7B, with Microsoft MAI-Transcribe-2 as the more accurate option) and became the default suggestion on weaker machines; OpenAI moved under More."}, {"version": "v1.26.0", "description": "The practice step now uses real dictation: holding your shortcut in the practice box records, transcribes and inserts text exactly as in daily use. Choosing a shortcut in Settings simply saves it."}, {"version": "v1.29.0", "description": "The recommended local model (about 1 GB) starts downloading right after the privacy page, with its progress and a stop button on screen. Quit partway and the download resumes on the next launch. Skipping before dictation can work brings the guide back once more instead of ending it. Computers with limited memory or CPU cores still default to OpenRouter and download nothing on their own."}]
   },
   {
     "id": "native-recording",
@@ -107,7 +118,7 @@
     "summary": "Mac recording moved from the webview microphone API to CoreAudio to address quiet or garbled openings observed on affected Macs. The microphone is opened for each dictation rather than kept active between recordings.",
     "details": ["The macOS microphone indicator is no longer kept on between dictations.", "This is a capture change: it addresses how audio reaches the recognizer, rather than replacing the transcription model."],
     "scope": "CoreAudio capture is macOS-only. Hardware behavior varies; this milestone does not claim every microphone or Bluetooth configuration has been verified.",
-    "evolution": [{"version": "v1.13.2", "description": "Startup and shutdown waits are bounded, and interrupted recordings are identified explicitly so available text can be recovered."}, {"version": "v1.15.2", "description": "Windows and Linux also open and close their webview microphone stream per dictation. Their recording backend remains different from macOS."}]
+    "evolution": [{"version": "v1.13.2", "description": "Startup and shutdown waits are bounded, and interrupted recordings are identified explicitly so available text can be recovered."}, {"version": "v1.15.2", "description": "Windows and Linux also open and close their webview microphone stream per dictation. Their recording backend remains different from macOS."}, {"version": "v1.27.3", "description": "Linux recording moved to a native ALSA stream. The webview recorder it used before supported no audio format there, so earlier Linux builds could not record at all."}]
   },
   {
     "id": "long-dictation",

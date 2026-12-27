@@ -56,8 +56,25 @@ function stripInline(text: string): string {
   return text.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim()
 }
 
-// Short, user-facing headlines for a release: the bold lead of each bullet in its notes.
-// Releases written without bold leads (mostly fix-only patches) have none.
+// The opening clause of each bullet under "What's new", for notes written without bold leads.
+function openingClauses(lines: string[]): string[] {
+  const clauses: string[] = []
+  let inNews = false
+  for (const line of lines) {
+    const heading = /^#{1,6}\s+(.+)$/.exec(line.trim())
+    if (heading) { inNews = /^(?:what[’']s new|新功能|新增功能)$/i.test(heading[1].trim()); continue }
+    const bullet = inNews && /^[-*+]\s+(.+)$/.exec(line)
+    if (!bullet) continue
+    const clause = stripInline(bullet[1]).split(/[:;]\s|\.\s|\s?—+\s?|[：；。]/)[0]
+    const whole = clause.split(/[(（]/).length === clause.split(/[)）]/).length
+    const short = clause.length <= (/[\u4e00-\u9fff]/.test(clause) ? 45 : 90)
+    if (whole && short && !/^nothing new|没有新增/i.test(clause)) clauses.push(clause)
+  }
+  return clauses
+}
+
+// Short, user-facing headlines for a release: the bold lead of each bullet in its notes, or the
+// opening clause of its new features when nothing is bold. Fix-only patches without bold have none.
 export function releaseHeadlines(release: Release, locale: Locale = 'en', limit = 3): string[] {
   if (release.notesStatus !== 'available') return []
   const english: string[] = []
@@ -74,9 +91,10 @@ export function releaseHeadlines(release: Release, locale: Locale = 'en', limit 
     target.push(raw)
   }
   const lines = locale === 'zh' && chinese.some(line => line.trim()) ? chinese : english
-  return lines
+  const bold = lines
     .map(line => /^\s*[-*+]\s+\*\*(.+?)\*\*/.exec(line)?.[1])
     .filter((item): item is string => !!item)
+  return (bold.length > 0 ? bold : openingClauses(lines))
     .map(item => stripInline(item).replace(/[.。:：]$/, ''))
     .filter(item => !/^(?:windows|macos|mac|linux)$/i.test(item))
     .slice(0, limit)

@@ -15,6 +15,17 @@ const bars = (count: number, className = 'ma-bar') => Array.from({ length: count
 
 function Art({ id }: { id: string }) {
   switch (id) {
+    case 'linux-desktops':
+      return (
+        <div className="ma-scene ma-cloud">
+          <span className="ma-chip">{micIcon}</span>
+          <span className="ma-arrow" />
+          <span className="ma-cloud-models">
+            <span className="ma-model-pill" style={{ '--n': 0 } as CSSProperties}>X11</span>
+            <span className="ma-model-pill ma-model-pill-accent" style={{ '--n': 1 } as CSSProperties}>Wayland</span>
+          </span>
+        </div>
+      )
     case 'openrouter-cloud':
       return (
         <div className="ma-scene ma-cloud">

@@ -30,7 +30,7 @@ describe('release evidence and milestone history', () => {
     expect(milestones.find(item => item.id === 'local-transcription')?.introducedVersion).toBe('v1.4.0')
     expect(milestones.find(item => item.id === 'recording-recovery')?.introducedVersion).toBe('v1.8.0')
   })
-  it('keeps milestone facts current and includes major v1.19-v1.24 capabilities', () => {
+  it('keeps milestone facts current and includes major v1.19-v1.29 capabilities', () => {
     for (const locale of ['en', 'zh'] as const) {
       const items = getMilestones(locale)
       const handsFree = items.find(item => item.id === 'hands-free-dictation')!
@@ -39,6 +39,7 @@ describe('release evidence and milestone history', () => {
       expect(recovery.scope).toContain('200')
       expect(recovery.scope).not.toContain('100')
       for (const [id, version] of [
+        ['linux-desktops', 'v1.29.0'],
         ['ai-polish', 'v1.24.0'],
         ['openrouter-cloud', 'v1.22.0'],
         ['single-key-shortcuts', 'v1.21.0'],
@@ -79,5 +80,12 @@ describe('localized release data', () => {
     expect(releaseHeadlines(release)).toEqual(['Faster setup'])
     expect(releaseHeadlines(release, 'zh')).toEqual(['更快的设置'])
     expect(releaseHeadlines({ ...release, notesStatus: 'missing' })).toEqual([])
+  })
+  it('falls back to the opening clause of new features when nothing is bold', () => {
+    const plain = releases.find(record => record.version === 'v1.28.0')!
+    expect(releaseHeadlines(plain, 'en', 1)).toEqual(['Settings has been redesigned'])
+    expect(releaseHeadlines(plain, 'zh', 1)).toEqual(['设置页面已重新设计'])
+    expect(releaseHeadlines({ ...plain, body: "## Fixes\n- Fixed a crash." })).toEqual([])
+    expect(releaseHeadlines({ ...plain, body: "## What's new\n- Nothing new was added this release.\n- Fixes misheard terms (e.g. two names)." })).toEqual([])
   })
 })

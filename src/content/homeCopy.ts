@@ -26,7 +26,7 @@ const chinese = {
   'Experimental': '实验阶段',
   'Beta': '测试版',
   'The installer is unsigned, so Windows SmartScreen may warn before it runs.': '安装包没有代码签名，运行前 Windows SmartScreen 可能会弹出提醒。',
-  'Not yet tested on a real Linux machine.': '还没有在真实的 Linux 电脑上测试过。',
+  'Works on X11 desktops and GNOME 48 or later. Checked on virtual desktops, not yet on a real Linux machine.': '支持 X11 桌面和 GNOME 48 及以上版本。只在虚拟桌面上检查过，还没有在真实的 Linux 电脑上测试。',
   'Local transcription. No signup.': '本地转写，无需注册。',
   'Download a model and transcribe locally without registering or configuring an API key. You can also use cloud transcription through OpenRouter or OpenAI with your own API key.': '下载模型后即可在本地转写，无需注册或配置 API key。偏好云端？也可以使用自己的 API key，接入 OpenRouter 或 OpenAI。',
   'Optional cloud features': '可选的云端功能',

@@ -1,5 +1,16 @@
 [
   {
+    "id": "linux-desktops",
+    "title": "Linux 也能按住说话：支持 X11 和 GNOME Wayland。",
+    "category": "Linux 支持",
+    "timelineLabel": "Linux 支持 Wayland 和 X11",
+    "introducedVersion": "v1.29.0",
+    "summary": "Linux 上的听写流程补齐了：全局快捷键、录音，以及把文字输入到当前应用。在 Wayland 桌面上，快捷键和文字输入的权限通过系统自己的授权弹窗申请。",
+    "details": ["首页、引导和设置页会显示 Wayland 的两项权限是否已授权，并提供重新申请的按钮；桌面环境不支持时，会说明该怎么做。", "中文等非 ASCII 文字通过剪贴板粘贴，粘贴后恢复剪贴板原来的内容。这一版还修好了 AppImage 转写不出文字、开机启动不生效的问题。"],
+    "scope": "实验性支持。适用于 X11 桌面，以及 GNOME 48 及以上的 Wayland 桌面（Ubuntu 25.10 起）；Ubuntu 24.04 请在登录时选择“Ubuntu on Xorg”。目前只在虚拟桌面上检查过，还没有在真实的 Linux 电脑上测试。",
+    "evolution": []
+  },
+  {
     "id": "ai-polish",
     "title": "AI 润色，把说出来的话理成文字。",
     "category": "AI 润色",
@@ -8,7 +19,7 @@
     "summary": "可选功能，默认关闭：每段听写完成后，可以把文字交给 OpenAI 模型润色，去掉说错重来的部分和口头禅，理顺标点和断句，并把词典里的词写对，包括“Cloud App”这类应为“Claude App”的同音误听。",
     "details": ["历史记录同时保留原始转写，可以在润色版和原文之间切换。", "润色失败、超时，或改得离原话太远时，TypeAloud 会直接插入未润色的原文，润色不会让一次听写落空。"],
     "scope": "AI 润色需要你自己的 OpenAI 或 OpenRouter API key，会把转写文字连同词典词条发给 OpenAI（用 OpenRouter key 时经由 OpenRouter）。润色从不发送音频。",
-    "evolution": [{"version": "v1.25.0", "description": "同时保存了 OpenAI 和 OpenRouter 两把 key 时，可以自选用哪一把润色。润色改走 OpenAI 优先处理通道，并在松开快捷键时就预先建立连接，速度更快；还会去掉没说完就重来的半句话，以及“是吧/对吧”这类口头禅。"}, {"version": "v1.27.0", "description": "润色分为轻度、标准、深度三档，各有专门的提示词。中文听写使用专门的中文提示词，其他语言使用多语言提示词；润色模型新增 GPT-6.1 Terra，更慢但更稳。"}]
+    "evolution": [{"version": "v1.25.0", "description": "同时保存了 OpenAI 和 OpenRouter 两把 key 时，可以自选用哪一把润色。润色改走 OpenAI 优先处理通道，并在松开快捷键时就预先建立连接，速度更快；还会去掉没说完就重来的半句话，以及“是吧/对吧”这类口头禅。"}, {"version": "v1.27.0", "description": "润色分为轻度、标准、深度三档，各有专门的提示词。中文听写使用专门的中文提示词，其他语言使用多语言提示词；润色模型新增 GPT-6.1 Terra，更慢但更稳。"}, {"version": "v1.28.0", "description": "设置里把语音转写和 AI 润色分开配置，写明录音和文字分别发到哪里，两边共用同一个已保存的 key。润色请求被拒绝时，不再影响听写。"}]
   },
   {
     "id": "openrouter-cloud",
@@ -19,7 +30,7 @@
     "summary": "OpenRouter 取代 Groq 成为主要云端选项，默认提供千问 Qwen3-ASR 1.7B（约每小时 0.03 美元），并可选微软 MAI-Transcribe-2（约每小时 0.10 美元），中英混说准确率更高。",
     "details": ["引导流程、首页和设置页中，OpenRouter 现为主要云端选项，也是低配设备的默认推荐；OpenAI 收进“更多”。", "使用微软 MAI-Transcribe-2 时，自定义词典会作为参考词一并发送，且始终关闭脏话打码。原有 Groq 配置会自动迁移，需重新填写 OpenRouter API key。"],
     "scope": "可选的云端转写需要你自己的 OpenRouter API key，并会将音频上传至服务提供商。OpenRouter 上的千问模型不支持词典参考；价格为近似估算。",
-    "evolution": [{"version": "v1.24.0", "description": "API key 集中到设置里的同一处，每个服务商一个编辑框。保存前会先向服务商验证 key，OpenRouter 还会显示账户余额。"}]
+    "evolution": [{"version": "v1.24.0", "description": "API key 集中到设置里的同一处，每个服务商一个编辑框。保存前会先向服务商验证 key，OpenRouter 还会显示账户余额。"}, {"version": "v1.28.0", "description": "切换引擎时，新引擎配置成功之前会一直保留原来的引擎，不会出现没有引擎可用的情况。验证过一次的 key，转写和 AI 润色都能用。"}]
   },
   {
     "id": "single-key-shortcuts",
@@ -96,7 +107,7 @@
     "summary": "重新设计的设置引导依次介绍隐私、引擎选择、麦克风权限、macOS 辅助功能权限、快捷键选择和听写练习。中途离开后，下次可以从原来的步骤继续。",
     "details": ["模型下载和权限设置可以同时进行，引擎的选择状态与就绪状态分别显示。", "新安装默认使用 Qwen3-ASR 0.6B；检测为低配置的设备默认使用 OpenRouter（此前为 OpenAI）。已有安装会保留原来选择的引擎。"],
     "scope": "云端引擎（OpenRouter 或 OpenAI）需要你自己的 API key，并会将音频发送给服务提供商。首次设置不再提供 1.7B 选项，较大模型可在之后选择。",
-    "evolution": [{"version": "v1.15.5", "description": "Windows 的麦克风状态改为依据实际录音尝试判断。设置引导、首页和设置页会显示就绪、权限被拒绝、无设备或错误状态。"}, {"version": "v1.17.0", "description": "首次设置简化为选择本地或云端，不再预先提供 1.7B；Groq 和 Nemotron 收进“更多”，当前使用的引擎仍保持可见。"}, {"version": "v1.21.0", "description": "引导流程新增选择并测试录音快捷键的步骤。"}, {"version": "v1.22.0", "description": "OpenRouter 取代 Groq 成为主要云端选项（默认 Qwen3-ASR 1.7B，更准的选项是微软 MAI-Transcribe-2），也成为低配设备的默认推荐；OpenAI 收进“更多”。"}, {"version": "v1.26.0", "description": "练习步骤改为真实听写：在练习框里按住快捷键说话，会像日常使用一样录音、转写并插入文字。在设置里选择快捷键改为直接保存。"}]
+    "evolution": [{"version": "v1.15.5", "description": "Windows 的麦克风状态改为依据实际录音尝试判断。设置引导、首页和设置页会显示就绪、权限被拒绝、无设备或错误状态。"}, {"version": "v1.17.0", "description": "首次设置简化为选择本地或云端，不再预先提供 1.7B；Groq 和 Nemotron 收进“更多”，当前使用的引擎仍保持可见。"}, {"version": "v1.21.0", "description": "引导流程新增选择并测试录音快捷键的步骤。"}, {"version": "v1.22.0", "description": "OpenRouter 取代 Groq 成为主要云端选项（默认 Qwen3-ASR 1.7B，更准的选项是微软 MAI-Transcribe-2），也成为低配设备的默认推荐；OpenAI 收进“更多”。"}, {"version": "v1.26.0", "description": "练习步骤改为真实听写：在练习框里按住快捷键说话，会像日常使用一样录音、转写并插入文字。在设置里选择快捷键改为直接保存。"}, {"version": "v1.29.0", "description": "过了隐私说明页，推荐的本地模型（约 1 GB）就会自动开始下载，页面上显示进度，也可以停止。中途退出，下次启动会接着下载。还不能听写时就跳过引导，下次启动会再出现一次，而不是直接结束。内存或 CPU 核心较少的电脑仍默认使用 OpenRouter，不会自动下载。"}]
   },
   {
     "id": "native-recording",
@@ -107,7 +118,7 @@
     "summary": "Mac 录音从 WebView 麦克风 API 改为 CoreAudio，以处理部分 Mac 上录音开头音量偏低或声音失真的问题。每次听写时才打开麦克风，不再在两次录音之间持续占用。",
     "details": ["两次听写之间，macOS 麦克风指示灯不再持续亮起。", "这次改动针对音频采集方式，改善声音如何送入识别引擎，并未更换转写模型。"],
     "scope": "CoreAudio 录音仅适用于 macOS。不同硬件的表现可能不同，并非所有麦克风或蓝牙配置都已验证。",
-    "evolution": [{"version": "v1.13.2", "description": "为录音启动和结束设置了等待上限，并明确识别被中断的录音，以便恢复已获得的文字。"}, {"version": "v1.15.2", "description": "Windows 和 Linux 也改为每次听写分别打开和关闭 WebView 麦克风流，其录音后端仍与 macOS 不同。"}]
+    "evolution": [{"version": "v1.13.2", "description": "为录音启动和结束设置了等待上限，并明确识别被中断的录音，以便恢复已获得的文字。"}, {"version": "v1.15.2", "description": "Windows 和 Linux 也改为每次听写分别打开和关闭 WebView 麦克风流，其录音后端仍与 macOS 不同。"}, {"version": "v1.27.3", "description": "Linux 录音改用系统原生的 ALSA 音频流。之前用的 WebView 录音在 Linux 上不支持任何音频格式，所以更早的 Linux 版本完全录不了音。"}]
   },
   {
     "id": "long-dictation",

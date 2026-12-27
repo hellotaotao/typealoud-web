@@ -256,7 +256,7 @@ function PrivacySection({ locale }: { locale: Locale }) {
 const platforms = [
   { id: 'macos', name: 'macOS', status: 'Primary tested platform', note: null, icon: 'apple', downloadLabel: 'Download TypeAloud for Mac' },
   { id: 'windows', name: 'Windows', status: 'Beta', note: 'The installer is unsigned, so Windows SmartScreen may warn before it runs.', icon: 'windows', downloadLabel: 'Download TypeAloud for Windows' },
-  { id: 'linux', name: 'Linux', status: 'Experimental', note: 'Not yet tested on a real Linux machine.', icon: 'linux', downloadLabel: 'Download TypeAloud for Linux' },
+  { id: 'linux', name: 'Linux', status: 'Experimental', note: 'Works on X11 desktops and GNOME 48 or later. Checked on virtual desktops, not yet on a real Linux machine.', icon: 'linux', downloadLabel: 'Download TypeAloud for Linux' },
 ] as const
 
 function PlatformCard({
