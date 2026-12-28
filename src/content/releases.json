@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.29.2",
+    "publishedAt": "2026-12-28T14:55:06Z",
+    "updatedAt": "2026-12-28T14:55:06Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.29.2",
+    "body": "## Fixes\n\n- **Windows:** Fixed dictated text getting garbled into repeated characters (e.g. \"Hello\" becoming \"Hellooooo\") when inserted into Notepad on Windows 11. All other apps are unaffected.\n\n## 中文\n\n## Fixes / 修复\n\n- **Windows：** 修复了在 Windows 11 记事本中插入听写文字时，文字被篡改为重复字符（例如 \"Hello\" 变成 \"Hellooooo\"）的问题。其他应用不受影响。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.29.1",
     "publishedAt": "2026-12-28T09:26:04Z",
     "updatedAt": "2026-12-28T09:26:04Z",
