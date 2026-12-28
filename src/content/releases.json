@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.29.1",
+    "publishedAt": "2026-12-28T09:26:04Z",
+    "updatedAt": "2026-12-28T09:26:04Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.29.1",
+    "body": "## Fixes\n\n- **Windows: fixed the local Qwen engine failing to start on a clean install.** The engine's files require a Microsoft Visual C++ runtime that wasn't being bundled, so on a fresh Windows machine every attempt to start it popped up confusing system error dialogs while the app still showed the engine as \"Ready.\" The installer now ships the missing runtime files, and the app copies them into place automatically — including for engines that were downloaded by earlier versions of TypeAloud.\n- When the local engine still can't start for some other reason, TypeAloud no longer shows raw system error dialogs. Instead, Home, first-run setup, Settings, and the recording window all clearly report that the engine is broken, your recording is preserved instead of lost, and Settings offers a one-click **Repair** action.\n- Settings now flags an engine that can't start with a warning badge (instead of looking ready or \"in use\"), and the error message is shorter and clearer (\"Qwen can't start — repair it in Settings or use a cloud engine\").\n\n## 中文\n\n## 修复\n\n- **修复 Windows 上本地 Qwen 引擎在全新系统上无法启动的问题。** 引擎文件依赖的 Microsoft Visual C++ 运行库此前没有一并打包，导致在未安装该运行库的全新 Windows 电脑上，每次启动引擎都会弹出令人困惑的系统报错窗口，而应用界面却仍显示引擎“已就绪”。现在安装包会附带所需的运行库文件，应用也会自动将其复制到位——即便是旧版本 TypeAloud 下载的引擎也能被自动修复。\n- 当本地引擎因其他原因仍无法启动时，应用不再弹出生硬的系统报错对话框，而是在主页、首次设置、设置页和录音窗口统一清晰地提示引擎故障；此时录音内容会被保留而不会丢失，设置页还提供一键“修复”选项。\n- 设置页中，无法启动的引擎现在会显示警告徽标（而不是显示为就绪或“使用中”），错误提示也更短更清晰（“Qwen 无法启动——请在设置里修复，或改用云端引擎”）。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.29.0",
     "publishedAt": "2026-12-27T12:24:13Z",
     "updatedAt": "2026-12-27T12:24:13Z",
