@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.29.3",
+    "publishedAt": "2026-12-29T13:15:36Z",
+    "updatedAt": "2026-12-29T13:15:36Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.29.3",
+    "body": "## Fixes\n\n- **Windows:** fixed the Home screen showing the microphone as \"not yet checked\" right after launch on slower machines, even though it was already working. The saved status is now restored before the app's windows are shown.\n- Settings now also refreshes the microphone status (not just Accessibility) when you switch back to the app, so it stays accurate without needing to click the recheck button.\n\n## 中文\n\n## 修复\n\n- **Windows：** 修复了在较慢的电脑上，启动后主界面会短暂把实际可用的麦克风显示为\"尚未检测\"的问题；现在应用窗口出现前就会先恢复已保存的麦克风状态。\n- 切回应用窗口时，设置页现在会同时刷新麦克风状态（此前只刷新辅助功能权限状态），无需手动点击重新检测即可保持状态准确。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.29.2",
     "publishedAt": "2026-12-28T14:55:06Z",
     "updatedAt": "2026-12-28T14:55:06Z",
