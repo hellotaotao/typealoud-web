@@ -15,6 +15,17 @@ const bars = (count: number, className = 'ma-bar') => Array.from({ length: count
 
 function Art({ id }: { id: string }) {
   switch (id) {
+    case 'chinese-script':
+      return (
+        <div className="ma-scene ma-cloud">
+          <span className="ma-chip" lang="zh-CN"><b>里</b></span>
+          <span className="ma-arrow" />
+          <span className="ma-cloud-models">
+            <span className="ma-model-pill" lang="zh-TW" style={{ '--n': 0 } as CSSProperties}>裡</span>
+            <span className="ma-model-pill ma-model-pill-accent" lang="zh-HK" style={{ '--n': 1 } as CSSProperties}>裏</span>
+          </span>
+        </div>
+      )
     case 'linux-desktops':
       return (
         <div className="ma-scene ma-cloud">

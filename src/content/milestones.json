@@ -1,5 +1,16 @@
 [
   {
+    "id": "chinese-script",
+    "title": "Speak Chinese, get Simplified or Traditional.",
+    "category": "Chinese characters",
+    "timelineLabel": "Traditional Chinese",
+    "introducedVersion": "v1.30.0",
+    "summary": "Chinese dictations can now be written in Simplified, Taiwan or Hong Kong characters. The default, Automatic, follows your interface language, your system languages and the Chinese keyboards you have installed.",
+    "details": ["Only the characters change, never the words: what you said stays what you said, and text that is already Traditional is left alone.", "The interface is available in Traditional Chinese too, in Taiwan’s wording. History search finds a dictation whether you type Simplified or Traditional."],
+    "scope": "Works with every engine, local or cloud. On Linux, Automatic does not look at installed keyboards; you can always pick the characters yourself in Settings.",
+    "evolution": []
+  },
+  {
     "id": "linux-desktops",
     "title": "Linux: hold, speak, release on X11 and GNOME Wayland.",
     "category": "Linux",

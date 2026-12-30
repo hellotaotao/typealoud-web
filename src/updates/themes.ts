@@ -3,6 +3,7 @@ import type { Locale } from '../i18n'
 export type MilestoneTheme = 'speak' | 'local' | 'reliable' | 'ease'
 
 const themes: Record<string, MilestoneTheme> = {
+  'chinese-script': 'ease',
   'linux-desktops': 'speak',
   'ai-polish': 'ease',
   'openrouter-cloud': 'local',

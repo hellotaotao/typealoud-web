@@ -24,7 +24,7 @@ const metadata = {
   zh: {
     home: {
       title: 'TypeAloud：免费离线语音输入法，支持 macOS 和 Windows',
-      description: '在 macOS 和 Windows 上开口输入，支持中英混说。本地听写免费，无需账号或订阅。可选云端文字润色使用你自己的 API key。',
+      description: '在 macOS 和 Windows 上开口输入，支持中英混说，可输出简体或繁体。本地听写免费，无需账号或订阅。可选云端文字润色使用你自己的 API key。',
     },
     updates: {
       title: 'TypeAloud 重要更新 — 本地语音转写的主要进展',
