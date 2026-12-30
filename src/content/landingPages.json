@@ -312,7 +312,7 @@
             "heading": "不换输入法、也不上传的选择",
             "body": [
               "macOS 自带听写不用装任何东西，Apple Silicon 上支持的语言可以在本机处理，但一次只听一种语言，30 秒没声音就停，也不保留记录。",
-              "我们做的 TypeAloud 是开源的听写应用：按住一个键（Mac 上默认是右 Command）说话，松开后文字插入光标处，和任何输入法一起用。本地模式下用千问 Qwen3-ASR 在你的 Mac 上转写，录音不上传，中英混说不用切换语言，所有功能免费、不用登录。默认只写下你说的话；AI 润色是可选的，要用你自己的 OpenAI 或 OpenRouter key。没有手机端。"
+              "我们做的 TypeAloud 是开源的听写应用：按住一个键（Mac 上默认是右 Command）说话，松开后文字插入光标处，和任何输入法一起用。本地模式下用千问 Qwen3-ASR 在你的 Mac 上转写，录音不上传，中英混说不用切换语言，结果可以是简体，也可以是台湾或香港字形的繁体，所有功能免费、不用登录。默认只写下你说的话；AI 润色是可选的，要用你自己的 OpenAI 或 OpenRouter key。没有手机端。"
             ]
           },
           {
@@ -2168,6 +2168,10 @@
             "a": "Its training data mixes Simplified and Traditional text. An initial prompt written in Simplified Chinese usually steers it to Simplified."
           },
           {
+            "q": "Can I get Traditional Chinese instead?",
+            "a": "With Whisper, write the initial prompt in Traditional Chinese. Qwen3-ASR answers in Simplified even for Taiwanese Mandarin and Cantonese, so its text has to be converted afterwards: OpenCC is the usual tool if you run the model yourself, and TypeAloud, which we make, converts to Taiwan or Hong Kong characters before inserting the text."
+          },
+          {
             "q": "Which dictation apps use Whisper?",
             "a": "Many local Mac apps, including [Superwhisper](superwhisper-alternative), [VoiceInk](free-dictation-mac) and [MacWhisper](mac-speech-to-text), offer Whisper models."
           },
@@ -2241,6 +2245,10 @@
           {
             "q": "Whisper 为什么输出繁体？",
             "a": "它的训练数据里简体和繁体混在一起。用简体中文写 initial prompt，通常就能让它输出简体。"
+          },
+          {
+            "q": "想要繁体（正體中文）怎么办？",
+            "a": "用 Whisper 的话，把 initial prompt 写成繁体。Qwen3-ASR 即使听的是台湾国语或粤语也输出简体，要再转换一次：自己跑模型可以用 OpenCC；我们做的 TypeAloud 会先转成台湾或香港字形，再输入到光标处。"
           },
           {
             "q": "哪些听写应用用的是 Whisper？",
@@ -2475,6 +2483,10 @@
           {
             "q": "Is Qwen3-ASR good at Chinese?",
             "a": "It covers Mandarin, Cantonese and 22 Chinese dialects, and handles mixed Chinese–English. Test with your own speech; see [mixed Chinese–English dictation](chinese-english-dictation)."
+          },
+          {
+            "q": "Does Qwen3-ASR write Traditional Chinese?",
+            "a": "In our use, no: it answers in Simplified characters whatever the speaker’s accent. Run the text through OpenCC with the s2tw (Taiwan) or s2hk (Hong Kong) configuration, or use an app that converts it for you."
           }
         ]
       },
@@ -2552,6 +2564,10 @@
           {
             "q": "Qwen3-ASR 中文好吗？",
             "a": "它支持普通话、粤语和 22 种中文方言，也能处理中英混说。最好用你自己的话测一测，见[中英混合语音输入](chinese-english-dictation)。"
+          },
+          {
+            "q": "Qwen3-ASR 能输出繁体吗？",
+            "a": "我们用下来不能：不管说话人是哪里口音，它都输出简体。可以用 OpenCC 的 s2tw（台湾）或 s2hk（香港）配置转换，或者用会自动转换的应用。"
           }
         ]
       }

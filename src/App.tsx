@@ -37,6 +37,7 @@ const workflowSteps = [
 const featuredCapabilities = [
   { id: 'global-hotkey', title: 'Global hold-to-record hotkey', description: 'Hold one key to record (Right Command by default on a Mac), release to stop, and keep your hands on the keyboard.' },
   { id: 'active-app-insertion', title: 'Active-app text insertion', description: 'Transcribed text is sent back to the app and text field that already has your cursor.' },
+  { id: 'chinese-script', title: 'Simplified or Traditional Chinese', description: 'Transcripts follow your system: Simplified, or Traditional with Taiwan or Hong Kong characters. Only the characters change, never your words.' },
   { id: 'ai-polish', title: 'Optional AI polish', description: 'Off by default. Turn it on to tidy punctuation and wording with your own OpenAI or OpenRouter key, in a light, standard or deep pass. History keeps the unpolished transcript.' },
 ] as const
 

@@ -107,6 +107,8 @@ const chinese = {
   'Transcribed text is sent back to the app and text field that already has your cursor.': '转写后的文字直接输入光标所在的应用和文本框。',
   '100% local transcription': '100% 本地转写',
   'Turn speech into text on your Mac. In local mode, your audio and transcript stay on your device.': '在你的 Mac 上把语音转成文字。本地模式下，音频和转写文字都留在设备上。',
+  'Simplified or Traditional Chinese': '简体、繁體都可以',
+  'Transcripts follow your system: Simplified, or Traditional with Taiwan or Hong Kong characters. Only the characters change, never your words.': '转写结果跟随你的系统：简体，或台湾、香港字形的繁体。只换字形，不改你说的词。',
   'Optional AI polish': '可选 AI 润色',
   'Off by default. Turn it on to tidy punctuation and wording with your own OpenAI or OpenRouter key, in a light, standard or deep pass. History keeps the unpolished transcript.': '默认关闭。打开后用你自己的 OpenAI 或 OpenRouter key 整理标点和措辞，分轻度、标准、深度三档。历史记录里保留润色前的文字。',
   'Speak it. Write it in English.': '说出想法，写成英文。',
