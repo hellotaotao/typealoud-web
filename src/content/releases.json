@@ -1,5 +1,13 @@
 [
   {
+    "version": "v1.30.0",
+    "publishedAt": "2026-12-30T13:30:29Z",
+    "updatedAt": "2026-12-30T13:30:29Z",
+    "url": "https://github.com/hellotaotao/typealoud/releases/tag/v1.30.0",
+    "body": "## What's new\n- **Traditional Chinese support.** TypeAloud can now write Chinese dictations in Simplified, Taiwan, or Hong Kong characters instead of only Simplified. \"Automatic\" picks the right set from your interface language, system language list, or keyboard/input source. The interface itself is now also available in Traditional Chinese (Taiwan wording, shown for Hong Kong and Macau too).\n  - Conversion changes characters only, never vocabulary — your wording is preserved.\n  - History search now matches across scripts, so searching in either Simplified or Traditional finds both.\n  - Text that's already Traditional (or mostly Japanese) is left alone, so long dictations aren't converted twice.\n\n## Improvements\n- Anonymous usage reporting (used only to see how setup is going, never text or audio — see `PRIVACY.md`) now sends key setup milestones — a finished model download, your first dictation, your first successful one, and completing onboarding — right away, instead of waiting for the next hourly check. This mainly makes our own setup-funnel data more accurate; it doesn't change what is collected.\n\n## Fixes\n- None beyond the above — no other user-facing bugs were addressed in this release.\n\n## 中文\n\n## 新功能\n- **支持繁体中文。** 听写结果现在可以输出为简体、台湾繁体或香港繁体字形，不再只有简体。选择\"自动\"时，会根据界面语言、系统语言列表或键盘输入法自动判断使用哪一套字形。界面本身现在也提供繁体中文版本（采用台湾用词，香港和澳门也会显示此版本）。\n  - 转换只改变字形，不改变用词，确保不会改变你说的内容。\n  - 历史记录搜索现在可以跨字形匹配，用简体或繁体搜索都能找到对方。\n  - 已经是繁体（或主要是日文）的文本会被识别并跳过转换，避免长听写被重复转换导致出错。\n\n## 改进\n- 匿名使用统计（仅用于了解新用户的设置进度，从不包含文字或语音内容，详见 `PRIVACY.md`）现在会在关键设置节点——模型下载完成、首次听写、首次听写成功、完成引导——发生时立即上报，而不必等到下一次整点检查。这主要是让我们自己看到的设置漏斗数据更准确，并不改变所收集的内容。\n\n## 修复\n- 本次发布除以上内容外，没有其他用户可感知的问题修复。\n\n## Download / 下载\n\nPick the one installer for your platform:\n- **macOS** — the `.dmg`\n- **Windows** — the `_x64-setup.exe` (or `.msi`)\n- **Linux** — the `.AppImage` (portable), `.deb` (Debian/Ubuntu), or `.rpm` (Fedora/RHEL)\n\nThe remaining files (`*.sig`, `latest.json`, `*.app.tar.gz`) are used by the built-in auto-updater — you don't need to download them.\n\n（各平台任选一个安装：macOS 下 `.dmg`，Windows 下 `_x64-setup.exe` 或 `.msi`，Linux 下 `.AppImage`/`.deb`/`.rpm`。带 `.sig`、`latest.json`、`*.app.tar.gz` 的是自动更新用的，无需下载。）\n",
+    "notesStatus": "available"
+  },
+  {
     "version": "v1.29.3",
     "publishedAt": "2026-12-29T13:15:36Z",
     "updatedAt": "2026-12-29T13:15:36Z",
