@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import DownloadButton from './DownloadButton'
 import { AnalyticsEvents } from './analytics'
+import { windowsStoreUrl } from './downloads'
 import { executeDownloadAction } from './useDownload'
 
 describe('DownloadButton states', () => {
@@ -12,7 +13,7 @@ describe('DownloadButton states', () => {
     expect(html).not.toContain('复制电脑下载页链接')
   })
 
-  it('renders fixed website entrypoints for Mac, Windows, and Linux desktops', () => {
+  it('renders fixed website entrypoints for Mac and Linux desktops', () => {
     expect(
       renderToStaticMarkup(
         <DownloadButton locale="en" placement="hero" initialDevice={{ kind: 'desktop', platform: 'macos' }} />,
@@ -21,15 +22,27 @@ describe('DownloadButton states', () => {
 
     expect(
       renderToStaticMarkup(
-        <DownloadButton locale="en" placement="hero" initialDevice={{ kind: 'desktop', platform: 'windows' }} />,
-      ),
-    ).toContain('href="/download/windows"')
-
-    expect(
-      renderToStaticMarkup(
         <DownloadButton locale="en" placement="hero" initialDevice={{ kind: 'desktop', platform: 'linux' }} />,
       ),
     ).toContain('href="/download/linux"')
+  })
+
+  it('sends Windows desktops to the Microsoft Store from every placement', () => {
+    for (const placement of ['header', 'hero', 'download-section', 'landing-hero', 'landing-cta'] as const) {
+      for (const [locale, label, name] of [
+        ['en', placement === 'header' ? 'Microsoft Store' : 'Get it from Microsoft Store', 'Get TypeAloud for Windows from Microsoft Store'],
+        ['zh', placement === 'header' ? '微软商店' : '从微软商店安装', '从微软商店安装 Windows 版 TypeAloud'],
+      ] as const) {
+        const html = renderToStaticMarkup(
+          <DownloadButton locale={locale} placement={placement} initialDevice={{ kind: 'desktop', platform: 'windows' }} initialNoMatch />,
+        )
+        expect(html).toContain(`href="${windowsStoreUrl}"`)
+        expect(html).toContain(`<span>${label}</span>`)
+        expect(html).toContain(`aria-label="${name}"`)
+        expect(html).not.toContain('/download/windows')
+        expect(html).not.toContain('download-recovery')
+      }
+    }
   })
 
   it('stays on the site and offers Retry and View GitHub Releases when no matching package exists', () => {
@@ -50,11 +63,11 @@ describe('DownloadButton states', () => {
       <DownloadButton
         locale="zh"
         placement="hero"
-        initialDevice={{ kind: 'desktop', platform: 'windows' }}
+        initialDevice={{ kind: 'desktop', platform: 'macos' }}
         initialNoMatch
       />,
     )
-    expect(zhHtml).toContain('暂未找到匹配的 Windows 安装包。')
+    expect(zhHtml).toContain('暂未找到匹配的 Mac 安装包。')
     expect(zhHtml).toContain('重试')
     expect(zhHtml).toContain('查看 GitHub 发布页')
   })

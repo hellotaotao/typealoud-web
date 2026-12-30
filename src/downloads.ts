@@ -39,6 +39,15 @@ export const downloadEntryPaths: Record<DownloadPlatform, string> = {
   linux: '/download/linux',
 }
 
+// Windows downloads open the Microsoft Store listing: the Store signs its package, so visitors get
+// no SmartScreen warning, while our own installer is unsigned. cid names this site as the campaign
+// in Partner Center's acquisition reports.
+export const windowsStoreId = '9MZ5CCNNNM5D'
+export const windowsStoreUrl = `https://apps.microsoft.com/detail/${windowsStoreId}?cid=typealoud-web`
+
+// Set to true to also show a small link to the unsigned installer on the Windows platform card.
+export const showWindowsDirectInstaller: boolean = false
+
 // The mainland-China mirror: TypeAloud's release workflow copies each release's
 // macOS and Windows installers into this site's /download path, because GitHub
 // is slow or unreachable from mainland China. The index names the current files.

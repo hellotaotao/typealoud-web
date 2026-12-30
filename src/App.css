@@ -341,6 +341,7 @@
 .platform-download { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; color: var(--teal); font-size: 0.9rem; font-weight: 750; }
 .platform-download::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .platform-download svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.platform-direct { position: relative; z-index: 1; margin-top: 12px; color: #5d6b6f; font-size: 0.78rem; line-height: 1.45; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
 .platform-card:hover .platform-download, .platform-download:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .download-other { display: block; width: fit-content; margin-top: 18px; padding-block: 10px; color: #cfe6e8; font-size: 0.86rem; text-decoration: underline; text-underline-offset: 4px; }
 .download-other:hover, .download-other:focus-visible { color: #fff; }
@@ -459,6 +460,7 @@
   .platform-status { grid-column: 2 / 4; margin-top: 6px; padding: 6px 10px; font-size: 0.68rem; }
   .platform-card .download-recovery { grid-column: 1 / -1; margin-top: 12px; }
   .platform-caveat { grid-column: 2 / 4; margin-top: 6px; font-size: 0.72rem; text-align: left; }
+  .platform-direct { grid-column: 2 / 4; margin-top: 6px; font-size: 0.72rem; text-align: left; }
   .download-section { padding-inline: 20px; }
   .download-copy { width: 100%; padding-block: 67px 72px; }
   .download-copy h2 { font-size: 2.8rem; }

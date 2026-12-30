@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { trackInstallerDownload, trackGitHubReleasesOpen, trackPlatformPickerOpen } from './analytics'
+import { trackInstallerDownload, trackGitHubReleasesOpen, trackMicrosoftStoreOpen, trackPlatformPickerOpen } from './analytics'
 import {
   getCurrentVisitorDevice,
   getDownloadEntryUrl,
   getSyncedDownloadUrl,
   releasePageUrl,
   resolveDownloadTarget,
+  windowsStoreUrl,
   type DownloadPlatform,
   type DownloadResolution,
   type VisitorDevice,
@@ -65,6 +66,8 @@ export interface UseDownloadOptions {
   platformsHref?: string
   deviceKind?: VisitorDevice['kind']
   initialNoMatch?: boolean
+  // Fetch the Windows installer instead of opening the Microsoft Store.
+  directInstaller?: boolean
 }
 
 export async function executeDownloadAction({
@@ -95,14 +98,15 @@ export async function executeDownloadAction({
 }
 
 // Link props that start the synced installer for a platform through its fixed
-// website entrypoint (/download/mac, /download/windows, /download/linux), or
-// lead to the platform picker when no desktop platform is known.
+// website entrypoint (/download/mac, /download/linux), open the Microsoft Store
+// for Windows, or lead to the platform picker when no desktop platform is known.
 export function useDownload(
   platform: DownloadPlatform | null,
   placement: DownloadPlacement,
   options: UseDownloadOptions = {},
 ) {
-  const { platformsHref = '#platforms', deviceKind = platform ? 'desktop' : 'unknown', initialNoMatch = false } = options
+  const { platformsHref = '#platforms', deviceKind = platform ? 'desktop' : 'unknown', initialNoMatch = false, directInstaller = false } = options
+  const opensStore = platform === 'windows' && !directInstaller
   const [isResolving, setIsResolving] = useState(false)
   const [noMatch, setNoMatch] = useState(initialNoMatch)
   const busyRef = useRef(false)
@@ -111,7 +115,7 @@ export function useDownload(
     setNoMatch(initialNoMatch)
   }, [initialNoMatch, platform])
 
-  const href = platform ? getDownloadEntryUrl(platform) : platformsHref
+  const href = opensStore ? windowsStoreUrl : platform ? getDownloadEntryUrl(platform) : platformsHref
 
   const startDownload = async (isRetry: boolean) => {
     if (!platform || busyRef.current) {
@@ -140,6 +144,12 @@ export function useDownload(
         device: deviceKind,
         source: 'button',
       })
+      return
+    }
+
+    // A plain link: the browser opens the Store page itself, in a new tab on modified clicks.
+    if (opensStore) {
+      trackMicrosoftStoreOpen({ placement })
       return
     }
 
@@ -179,7 +189,8 @@ export function useDownload(
     href,
     onClick,
     isResolving,
-    noMatch,
+    // The Store link does not depend on a matching installer.
+    noMatch: noMatch && !opensStore,
     retry,
     onOpenGitHubReleases,
     releasePageUrl,

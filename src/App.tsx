@@ -9,7 +9,7 @@ import DownloadButton from './DownloadButton'
 import DownloadRecovery from './DownloadRecovery'
 import DictationDemo from './DictationDemo'
 import { AppsScene, BenefitIcon, StepScene } from './Illustrations'
-import { parseUnavailableDownloadParam, releasePageUrl, sourceRepoUrl, type DownloadPlatform, type VisitorDevice } from './downloads'
+import { parseUnavailableDownloadParam, releasePageUrl, showWindowsDirectInstaller, sourceRepoUrl, type DownloadPlatform, type VisitorDevice } from './downloads'
 import { useDownload, useVisitorDevice } from './useDownload'
 import { trackGitHubReleasesOpen, trackPlatformPickerOpen } from './analytics'
 import GuideLinks from './landing/GuideLinks'
@@ -255,9 +255,9 @@ function PrivacySection({ locale }: { locale: Locale }) {
 }
 
 const platforms = [
-  { id: 'macos', name: 'macOS', status: 'Primary tested platform', note: null, icon: 'apple', downloadLabel: 'Download TypeAloud for Mac' },
-  { id: 'windows', name: 'Windows', status: 'Beta', note: 'The installer is unsigned, so Windows SmartScreen may warn before it runs.', icon: 'windows', downloadLabel: 'Download TypeAloud for Windows' },
-  { id: 'linux', name: 'Linux', status: 'Experimental', note: 'Works on X11 desktops and GNOME 48 or later. Checked on virtual desktops, not yet on a real Linux machine.', icon: 'linux', downloadLabel: 'Download TypeAloud for Linux' },
+  { id: 'macos', name: 'macOS', status: 'Primary tested platform', note: null, icon: 'apple', action: 'Download', downloadLabel: 'Download TypeAloud for Mac' },
+  { id: 'windows', name: 'Windows', status: 'Beta', note: 'Installs and updates through Microsoft Store.', icon: 'windows', action: 'Microsoft Store', downloadLabel: 'Get TypeAloud for Windows from Microsoft Store' },
+  { id: 'linux', name: 'Linux', status: 'Experimental', note: 'Works on X11 desktops and GNOME 48 or later. Checked on virtual desktops, not yet on a real Linux machine.', icon: 'linux', action: 'Download', downloadLabel: 'Download TypeAloud for Linux' },
 ] as const
 
 function PlatformCard({
@@ -289,7 +289,7 @@ function PlatformCard({
       <span className="platform-status">{t(platform.status)}</span>
       {platform.note && <p className="platform-caveat">{t(platform.note)}</p>}
       <a className="platform-download" href={href} onClick={onClick} aria-busy={isResolving || undefined} aria-label={t(platform.downloadLabel)}>
-        {isResolving ? t('Preparing download…') : t('Download')}
+        {isResolving ? t('Preparing download…') : t(platform.action)}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg>
       </a>
       {noMatch && (
@@ -302,7 +302,34 @@ function PlatformCard({
           onOpenGitHubReleases={onOpenGitHubReleases}
         />
       )}
+      {platform.id === 'windows' && showWindowsDirectInstaller && (
+        <WindowsDirectInstaller locale={locale} initialNoMatch={initialNoMatch} />
+      )}
     </li>
+  )
+}
+
+export function WindowsDirectInstaller({ locale, initialNoMatch = false }: { locale: Locale; initialNoMatch?: boolean }) {
+  const t = homeCopy(locale)
+  const { href, onClick, isResolving, noMatch, retry, onOpenGitHubReleases, releasePageUrl: latestReleasesUrl } =
+    useDownload('windows', 'platforms', { initialNoMatch, directInstaller: true })
+
+  return (
+    <>
+      <a className="platform-direct" href={href} onClick={onClick} aria-busy={isResolving || undefined}>
+        {isResolving ? t('Preparing download…') : t('Direct installer (unsigned, so SmartScreen may warn)')}
+      </a>
+      {noMatch && (
+        <DownloadRecovery
+          locale={locale}
+          platform="windows"
+          isResolving={isResolving}
+          releasePageUrl={latestReleasesUrl}
+          onRetry={retry}
+          onOpenGitHubReleases={onOpenGitHubReleases}
+        />
+      )}
+    </>
   )
 }
 

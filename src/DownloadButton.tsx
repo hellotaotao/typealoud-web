@@ -12,9 +12,9 @@ import DownloadRecovery from './DownloadRecovery'
 import { copyTextToClipboard, useDownload, useVisitorDevice, type DownloadPlacement } from './useDownload'
 
 const downloadPlatforms = {
-  macos: { label: 'Download for Mac', name: 'Mac' },
-  windows: { label: 'Download for Windows', name: 'Windows' },
-  linux: { label: 'Download for Linux', name: 'Linux' },
+  macos: { label: 'Download for Mac', shortLabel: 'Download for Mac', accessibleLabel: 'Download TypeAloud for Mac' },
+  windows: { label: 'Get it from Microsoft Store', shortLabel: 'Microsoft Store', accessibleLabel: 'Get TypeAloud for Windows from Microsoft Store' },
+  linux: { label: 'Download for Linux', shortLabel: 'Download for Linux', accessibleLabel: 'Download TypeAloud for Linux' },
 } as const
 
 export default function DownloadButton({
@@ -118,14 +118,15 @@ export default function DownloadButton({
   }
 
   const platformDetails = platform ? downloadPlatforms[platform] : null
-  const label = t(platformDetails?.label ?? 'Choose your platform')
+  // The header has no room for the full Store label at narrow desktop widths.
+  const label = t(platformDetails?.[placement === 'header' ? 'shortLabel' : 'label'] ?? 'Choose your platform')
 
   return (
     <div className="download-control">
       <a
         className="download-button"
         href={href}
-        aria-label={platformDetails ? t(`Download TypeAloud for ${platformDetails.name}`) : undefined}
+        aria-label={platformDetails ? t(platformDetails.accessibleLabel) : undefined}
         aria-busy={isResolving || undefined}
         onClick={onClick}
       >

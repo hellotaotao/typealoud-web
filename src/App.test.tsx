@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App from './App'
+import App, { WindowsDirectInstaller } from './App'
+import { windowsStoreUrl } from './downloads'
 
 describe('TypeAloud launch page', () => {
   it('links to product updates from the header and mobile-visible footer', () => {
@@ -64,10 +65,25 @@ describe('TypeAloud launch page', () => {
     expect(html).toContain('id="platforms"')
     expect(html).toContain('All platforms')
     expect(html).toContain('href="/download/mac"')
-    expect(html).toContain('href="/download/windows"')
+    expect(html).toContain(`href="${windowsStoreUrl}"`)
     expect(html).toContain('href="/download/linux"')
     expect(html).toContain('href="#workflow"')
   })
+
+  for (const locale of ['en', 'zh'] as const) {
+    it(`sends the ${locale} Windows card to the Microsoft Store and drops the unsigned-installer note`, () => {
+      const card = renderToStaticMarkup(<App locale={locale} />).match(/<li class="platform-card platform-windows[\s\S]*?<\/li>/)?.[0] ?? ''
+      expect(card).toContain(`href="${windowsStoreUrl}"`)
+      const note = card.match(/<p class="platform-caveat">([^<]*)<\/p>/)?.[1]
+      expect(note).toBe(locale === 'zh' ? '通过微软商店安装和更新。' : 'Installs and updates through Microsoft Store.')
+    })
+
+    it(`keeps an optional ${locale} direct installer link that says it is unsigned`, () => {
+      const html = renderToStaticMarkup(<WindowsDirectInstaller locale={locale} />)
+      expect(html).toContain('href="/download/windows"')
+      expect(html).toContain('SmartScreen')
+    })
+  }
 
   it('uses the real brand, product, and waveform assets', () => {
     const html = renderToStaticMarkup(<App />)
@@ -106,7 +122,7 @@ describe('TypeAloud launch page', () => {
     expect(html).toContain('aria-label="Primary navigation"')
     expect(html).toContain('aria-label="Download TypeAloud for Mac"')
     expect(html).toContain('href="/download/mac"')
-    expect(html).toContain('href="/download/windows"')
+    expect(html).toContain(`href="${windowsStoreUrl}"`)
     expect(html).toContain('href="/download/linux"')
     expect(html).toContain(
       'href="https://github.com/hellotaotao/typealoud/releases/latest"',

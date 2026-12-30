@@ -5,6 +5,7 @@ import {
   trackEvent,
   trackGitHubReleasesOpen,
   trackInstallerDownload,
+  trackMicrosoftStoreOpen,
   trackPlatformPickerOpen,
 } from './analytics'
 
@@ -20,18 +21,20 @@ describe('trackEvent and download-flow analytics', () => {
     expect(va).toHaveBeenCalledWith('event', { name: 'Download', data: { platform: 'macos', placement: 'hero' } })
   })
 
-  it('separates platform picker open, installer jump, and GitHub releases jump into distinct events', () => {
+  it('separates platform picker open, installer jump, Microsoft Store jump, and GitHub releases jump into distinct events', () => {
     const va = vi.fn()
     vi.stubGlobal('window', { va })
 
     trackPlatformPickerOpen({ placement: 'hero', device: 'unknown', source: 'button' })
     trackInstallerDownload({ platform: 'macos', placement: 'hero', source: 'release' })
+    trackMicrosoftStoreOpen({ placement: 'hero' })
     trackGitHubReleasesOpen({ platform: 'macos', placement: 'platforms', reason: 'no-match' })
     trackCopyDesktopLink({ placement: 'hero' })
 
     expect(va.mock.calls).toEqual([
       ['event', { name: AnalyticsEvents.openPlatformPicker, data: { placement: 'hero', device: 'unknown', source: 'button' } }],
       ['event', { name: AnalyticsEvents.downloadInstaller, data: { platform: 'macos', placement: 'hero', source: 'release' } }],
+      ['event', { name: 'Open Microsoft Store', data: { platform: 'windows', placement: 'hero' } }],
       ['event', { name: AnalyticsEvents.openGitHubReleases, data: { platform: 'macos', placement: 'platforms', reason: 'no-match' } }],
       ['event', { name: AnalyticsEvents.copyDesktopLink, data: { placement: 'hero' } }],
     ])

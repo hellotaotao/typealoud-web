@@ -12,6 +12,7 @@ declare global {
 export const AnalyticsEvents = {
   openPlatformPicker: 'Open Platform Picker',
   downloadInstaller: 'Download Installer',
+  openMicrosoftStore: 'Open Microsoft Store',
   openGitHubReleases: 'Open GitHub Releases',
   copyDesktopLink: 'Copy Desktop Link',
   openVoicely: 'Open Voicely',
@@ -40,6 +41,11 @@ export function trackInstallerDownload(data: {
   source: 'release' | 'mirror' | 'entry'
 }): void {
   trackEvent(AnalyticsEvents.downloadInstaller, data)
+}
+
+// Windows downloads leave for the Microsoft Store, so they are counted apart from installer downloads.
+export function trackMicrosoftStoreOpen(data: { placement: string }): void {
+  trackEvent(AnalyticsEvents.openMicrosoftStore, { platform: 'windows', ...data })
 }
 
 export function trackGitHubReleasesOpen(data: {

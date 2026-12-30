@@ -38,7 +38,8 @@ Every scene rests on a complete static frame when `prefers-reduced-motion` is se
 - `src/content/homeCopy.ts` maps the English homepage strings (the keys) to their Chinese translations.
 - `src/motion.ts` runs the one-time section reveals and scopes their lifecycle to the page. The hero entrance is CSS; both use transform/opacity only. The looping product scenes live in `DictationDemo.css` and `Illustrations.css`.
 - Reduced motion disables entrance, reveals, scene loops, transitions and smooth scrolling. No hidden-by-default reveal content. Observers, animations, frame requests and listeners are cleaned up.
-- Downloads resolve current GitHub assets on a normal click. Modified clicks, metadata errors or missing assets open the latest release page instead of a pinned obsolete installer.
+- Windows download buttons open the Microsoft Store listing (`windowsStoreId` in `src/downloads.ts`) and report `Open Microsoft Store` instead of `Download Installer`. `showWindowsDirectInstaller` in the same file adds a small link to the unsigned installer on the Windows platform card; `/download/windows` keeps serving that installer either way.
+- Mac and Linux downloads resolve current GitHub assets on a normal click. Modified clicks, metadata errors or missing assets open the latest release page instead of a pinned obsolete installer.
 
 ## Development and validation
 
