@@ -735,20 +735,20 @@
         ]
       },
       "zh": {
-        "title": "Typeless 平替与价格：免费版、Pro 12 还是 30 美元、离线方案 — TypeAloud",
-        "description": "Typeless Pro 年付折合每月 12 美元，按月付却要 30 美元。免费版包含什么，以及在本机转写、不限字数的免费替代 TypeAloud。",
+        "title": "Typeless 免费平替：Windows / Mac 离线语音输入与价格对比 | TypeAloud",
+        "description": "找 Typeless 免费平替？TypeAloud 支持 Windows（测试版）和 Mac，下载 Qwen3-ASR 本地模型后可离线中英混合输入，无需注册、不限字数。附 Typeless 免费版与 Pro 价格对比。",
         "nav": "Typeless 平替",
         "eyebrow": "TypeAloud 对比 Typeless",
-        "heading": ["Typeless 的平替，", "免费，断网也能用。"],
-        "intro": "Typeless 是云端语音输入工具，免费版每周有字数上限，Pro 每月 12 到 30 美元。TypeAloud 是一款 Mac 语音输入应用，它把转写放在你的 Mac 上完成，所以免费、不限量，关掉 Wi-Fi 照样能用。",
+        "heading": ["Typeless 免费平替", "Windows 和 Mac，离线也能输入。"],
+        "intro": "TypeAloud 是一款开源语音输入工具，支持 Windows（测试版）和 Mac。在编辑器、聊天窗口或文档里按住快捷键，说完松手，文字直接插入光标处。选择本地 Qwen3-ASR 并完成首次模型下载后，中英混合听写无需联网、无需账号、不限字数。Typeless 则提供云端转写与自动文字整理。",
         "table": {
           "caption": "TypeAloud 与 Typeless 对比",
           "columns": ["", "TypeAloud", "Typeless"],
           "rows": [
             ["价格", "免费", "有免费版；Pro 每月 30 美元，年付折合每月 12 美元"],
             ["字数限制", "使用本地模型时没有", "免费版每周有上限"],
-            ["语音在哪里转写", "本地模式下在你的 Mac 上", "在云端"],
-            ["能否离线使用", "本地转写可以，模型只需下载一次；云端润色需要联网", "核心功能需要联网"],
+            ["语音在哪里转写", "本地模式下在你的电脑上（Windows 或 Mac）", "在云端"],
+            ["能否离线使用", "本地转写可以，模型只需下载一次；可选云端功能需要联网", "核心功能需要联网"],
             ["账号", "不需要", "需要"],
             ["AI 改写与排版", "可用自己的 API 密钥开启云端 AI 润色", "有"],
             ["平台", "macOS；Windows 为测试版；Linux 版为实验性，未经真机测试", "macOS、Windows、Linux、iOS、Android"]
@@ -756,16 +756,24 @@
         },
         "sections": [
           {
+            "heading": "在 Windows 上试一次离线中英混合输入",
+            "body": [
+              "先[选择 Windows 安装包](home#platforms)，安装后允许麦克风权限。打开 TypeAloud 设置，选 Qwen3-ASR 0.6B 本地模型，完成约 1 GB 的首次下载；关闭可选的云端转写与 AI 润色。",
+              "下载完成后，可以先断开网络，打开记事本并把光标放在空白处。按住 Ctrl+Win，试着说：先检查这个 API 的 error handling，再补一个 unit test。松开快捷键，查看听写结果；英文技术词和中文需求可以在同一句里说，无需来回切换输入法。",
+              "这个练习同样适合平时用 Cursor、VS Code 或其他编辑器写需求的开发者。先在本地记事本确认输入，再切换到自己的编辑器。Mac 上用默认右 Command 完成同样的操作。更多例子见[中英混合语音输入](chinese-english-dictation)。"
+            ]
+          },
+          {
             "heading": "哪些一样，哪些没有",
             "body": [
-              "两个应用最核心的用法是一样的：按住快捷键说话，文字出现在你正在用的应用里。TypeAloud 在 Mac 上默认用右 Command（Windows 上是 Ctrl+Win），文字直接插入光标处。",
-              "Typeless 会自动编辑：它会去掉口头禅，整理重复，自动排成列表。TypeAloud 默认在本地转写。开启可选的 AI 润色后，转写文字和词典条目会发给你用自己的 API 密钥配置的服务商，录音不会发送。"
+              "两个应用都可以把口述变成正在使用的应用中的文字。TypeAloud 的 Windows 默认快捷键是 Ctrl+Win，Mac 是右 Command；松开后文字插入光标处。",
+              "Typeless 会自动编辑：它会去掉口头禅，整理重复，自动排成列表。TypeAloud 选择本地模型时在设备上转写。开启可选的 AI 润色后，转写文字和词典条目会发给你用自己的 API 密钥配置的服务商，录音不会发送。"
             ]
           },
           {
             "heading": "录音和文字会发到哪里",
             "body": [
-              "Typeless 表示处理完成后不在云端保留数据，但音频仍然要先传到服务器才能转写。TypeAloud 的本地模式下，音频根本不会离开你的 Mac。口述客户姓名、病历或者还没发布的工作内容时，这一点很要紧。",
+              "Typeless 表示处理完成后不在云端保留数据，但音频仍然要先传到服务器才能转写。TypeAloud 选择本地转写、关闭可选云端功能时，录音在你的电脑上处理。口述客户姓名、病历或者还没发布的工作内容时，这一点很要紧。",
               "本地听写断网也能用；可选的云端润色和云端转写需要联网。"
             ]
           },
@@ -787,7 +795,7 @@
         "faq": [
           {
             "q": "TypeAloud 能完全替代 Typeless 吗？",
-            "a": "如果你要的是在 Mac 上任意应用里语音输入文字，可以。TypeAloud 可以用自己的密钥开启 AI 润色，但没有手机应用，也不像 Typeless 那样按应用自动调整语气。"
+            "a": "如果你主要想在 Windows 或 Mac 的文字编辑器、聊天软件、文档里语音输入，TypeAloud 是一个免费的本地方案。Windows 目前为测试版；它也支持用自己的密钥开启可选 AI 润色，但没有手机应用，也不像 Typeless 那样按应用自动调整语气。"
           },
           {
             "q": "TypeAloud 怎么收费？",
@@ -799,7 +807,7 @@
           },
           {
             "q": "运行需要什么条件？",
-            "a": "一台 Mac，最好是 Apple Silicon 芯片；推荐模型约 1 GB；另外需要麦克风和辅助功能权限。"
+            "a": "Windows（测试版）或 Mac；本地推荐模型 Qwen3-ASR 0.6B 首次下载约 1 GB，另需麦克风权限，Mac 还需要辅助功能权限。Windows 官网安装包没有代码签名，SmartScreen 可能会提醒。Mac 的本地听写推荐 Apple Silicon。"
           },
           {
             "q": "Typeless 免费吗？",
@@ -815,7 +823,7 @@
           },
           {
             "q": "Typeless 能离线用吗？",
-            "a": "它的转写和编辑都在云端完成，官方 FAQ 也说核心功能在联网时效果最好。TypeAloud 的本地模式不需要网络。"
+            "a": "Typeless 的转写和编辑依赖云端网络连接。TypeAloud 选用本地模型并完成下载后，语音转写可离线使用。"
           },
           {
             "q": "Typeless 和 Wispr Flow 哪个好？",

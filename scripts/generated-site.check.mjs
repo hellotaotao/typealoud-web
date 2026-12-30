@@ -57,3 +57,16 @@ test('built pages contain localized HTML, reciprocal metadata and working local 
   for(const {url} of sitePages) assert.ok(sitemap.includes(`<loc>${url}</loc>`));
   assert.ok((await readFile('dist/robots.txt','utf8')).includes('Sitemap: https://typealoud.app/sitemap.xml'));
 });
+
+test('Chinese Typeless alternative gives a Windows-first offline workflow, preserving the existing download path and canonical', async () => {
+  const html = await readFile('dist/zh/typeless-alternative.html', 'utf8');
+  assert.ok(html.includes('Windows 和 Mac，离线也能输入。'));
+  assert.ok(html.includes('在 Windows 上试一次离线中英混合输入'));
+  assert.ok(html.includes('Ctrl+Win'));
+  assert.ok(html.includes('Qwen3-ASR 0.6B'));
+  assert.ok(html.includes('先检查这个 API 的 error handling，再补一个 unit test'));
+  assert.ok(html.includes('href="/zh#platforms"'));
+  assert.ok(html.includes('TypeAloud：Windows 和 Mac 免费离线语音输入。'));
+  assert.ok(!html.includes('TypeAloud：免费的 Mac 语音输入，在本机转写。'));
+  assert.ok(html.includes('rel="canonical" href="https://typealoud.app/zh/typeless-alternative"'));
+});
