@@ -46,7 +46,7 @@ export const windowsStoreId = '9MZ5CCNNNM5D'
 export const windowsStoreUrl = `https://apps.microsoft.com/detail/${windowsStoreId}?cid=typealoud-web`
 
 // Set to true to also show a small link to the unsigned installer on the Windows platform card.
-export const showWindowsDirectInstaller: boolean = false
+export const showWindowsDirectInstaller: boolean = true
 
 // The mainland-China mirror: TypeAloud's release workflow copies each release's
 // macOS and Windows installers into this site's /download path, because GitHub

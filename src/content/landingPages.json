@@ -807,7 +807,7 @@
           },
           {
             "q": "运行需要什么条件？",
-            "a": "Windows（测试版）或 Mac；本地推荐模型 Qwen3-ASR 0.6B 首次下载约 1 GB，另需麦克风权限，Mac 还需要辅助功能权限。Windows 官网安装包没有代码签名，SmartScreen 可能会提醒。Mac 的本地听写推荐 Apple Silicon。"
+            "a": "Windows（测试版）或 Mac；本地推荐模型 Qwen3-ASR 0.6B 首次下载约 1 GB，另需麦克风权限，Mac 还需要辅助功能权限。Windows 版从微软商店安装。Mac 的本地听写推荐 Apple Silicon。"
           },
           {
             "q": "Typeless 免费吗？",
