@@ -98,6 +98,8 @@ export function createDownloadHandler({
   fetchImpl = fetch,
   releasePageUrl = RELEASE_PAGE_URL,
   timeoutMs = 2500,
+  // Each host names the visitor's country its own way; worker/index.js passes Cloudflare's.
+  countryOf = (request) => request.headers.get('x-vercel-ip-country'),
 }) {
   return async function handleDownload(request) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -114,7 +116,7 @@ export function createDownloadHandler({
 
     const formatJson = url.searchParams.get('format') === 'json';
     const preferMirror =
-      request.headers.get('x-vercel-ip-country')?.toUpperCase() === 'CN' ||
+      countryOf(request)?.toUpperCase() === 'CN' ||
       url.searchParams.get('mirror') === '1';
 
     const syncedUrl = getSyncedPlatformUrl(manifest, platform);

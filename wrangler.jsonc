@@ -1,0 +1,17 @@
+// Cloudflare build of typealoud.app: npm run deploy:cloudflare
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "typealoud-web",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /changelog is served from changelog.html; /changelog/ and /changelog.html lead there.
+    "html_handling": "drop-trailing-slash"
+  },
+  // Installers, models and engine archives behind /download/, also public at models.typealoud.app.
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "typealoud-models" }],
+  // The test address. typealoud.app itself still points at Vercel.
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
