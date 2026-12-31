@@ -46,7 +46,8 @@
     { "source": "/zh/wechat-input-alternative", "destination": "/zh/best-chinese-voice-input-mac", "permanent": true },
     { "source": "/iflytek-input-alternative", "destination": "/chinese-english-dictation", "permanent": true },
     { "source": "/zh/iflytek-input-alternative", "destination": "/zh/best-chinese-voice-input-mac", "permanent": true },
-    { "source": "/zh/dragon-mac-alternative", "destination": "/zh/best-dictation-apps-mac", "permanent": true }
+    { "source": "/zh/dragon-mac-alternative", "destination": "/zh/best-dictation-apps-mac", "permanent": true },
+    { "source": "/download/models/:path*", "destination": "https://models.typealoud.app/models/:path*", "permanent": false }
   ],
   "rewrites": [
     { "source": "/v1/polish", "destination": "/api/polish" },

@@ -6,7 +6,8 @@ import { sitePages } from './site-pages.mjs';
 
 export function redirectsFile(redirects) {
   // Vercel drops a trailing slash before it matches; here each rule needs both spellings.
-  return redirects.flatMap(({ source, destination, permanent }) =>
+  // The rule with a pattern sends model files to R2, which worker/index.js already serves itself.
+  return redirects.filter(({ source }) => !source.includes(':')).flatMap(({ source, destination, permanent }) =>
     [source, `${source}/`].map((from) => `${from} ${destination} ${permanent ? 308 : 307}\n`)).join('');
 }
 
@@ -30,5 +31,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { redirects } = JSON.parse(await readFile('vercel.json', 'utf8'));
   await writeFile('dist/_redirects', redirectsFile(redirects) + pageSpellings(sitePages.map(({ path }) => path)));
   await writeFile('dist/_headers', HEADERS_FILE);
-  console.log(`Cloudflare: ${redirects.length} redirects and the header rules written`);
+  console.log('Cloudflare: redirects and header rules written');
 }

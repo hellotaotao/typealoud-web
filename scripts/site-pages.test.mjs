@@ -85,11 +85,17 @@ test('a one-language page links only its own language and is the x-default', () 
 test('every redirect of a removed page lands on a published page and replaces no published one', () => {
   const {redirects} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));
   const published = new Set(sitePages.map(({path}) => path));
-  for (const {source,destination,permanent} of redirects) {
+  for (const {source,destination,permanent} of redirects.filter(({source}) => !source.startsWith('/download/'))) {
     assert.equal(permanent,true,source);
     assert.ok(published.has(destination),`${source} -> ${destination}`);
     assert.ok(!published.has(source),`${source} is still published`);
   }
+});
+test('model files, and nothing else under /download/, are sent to R2 with a redirect that can be undone', () => {
+  const {redirects} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));
+  assert.deepEqual(redirects.filter(({source}) => source.startsWith('/download/')), [
+    {source: '/download/models/:path*', destination: 'https://models.typealoud.app/models/:path*', permanent: false},
+  ]);
 });
 test('fixed platform download rewrites precede the blob store wildcard rewrite', () => {
   const {rewrites} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));

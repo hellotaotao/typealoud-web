@@ -77,10 +77,11 @@ test('unchanged, missing and HEAD requests send no body', async () => {
   assert.equal((await ask('latest.json', {}, 'POST')).status, 405);
 });
 
-test('every vercel.json redirect reaches Cloudflare as a permanent one, with and without a slash', () => {
+test('every vercel.json page redirect reaches Cloudflare as a permanent one, with and without a slash', () => {
   const { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   const lines = redirectsFile(redirects).trim().split('\n');
-  assert.equal(lines.length, redirects.length * 2);
+  assert.equal(lines.length, redirects.filter(({ permanent }) => permanent).length * 2);
+  assert.ok(lines.every((line) => line.endsWith(' 308')));
   assert.ok(lines.includes('/zh/typeless-pricing/ /zh/typeless-alternative 308'));
 });
 
