@@ -1,6 +1,7 @@
 export const RELEASE_PAGE_URL = 'https://github.com/hellotaotao/typealoud/releases/latest';
 export const RELEASE_DOWNLOAD_PREFIX = 'https://github.com/hellotaotao/typealoud/releases/download/';
-export const BLOB_BASE_URL = 'https://649ogrnzpi9dgfiw.public.blob.vercel-storage.com';
+// The R2 bucket with TypeAloud's own copies of installers, models and engine archives.
+export const MIRROR_BASE_URL = 'https://models.typealoud.app';
 
 export const PLATFORM_SLUGS = {
   macos: 'mac',
@@ -73,9 +74,9 @@ function preferChineseFallback(request, url) {
   return /\bzh\b/.test(acceptLanguage);
 }
 
-async function resolveMirrorTarget(platform, { blobBaseUrl, fetchImpl, timeoutMs, manifest }) {
+async function resolveMirrorTarget(platform, { mirrorBaseUrl, fetchImpl, timeoutMs, manifest }) {
   try {
-    const response = await fetchImpl(`${blobBaseUrl}/releases/current.json`, {
+    const response = await fetchImpl(`${mirrorBaseUrl}/releases/current.json`, {
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) return null;
@@ -94,7 +95,7 @@ async function resolveMirrorTarget(platform, { blobBaseUrl, fetchImpl, timeoutMs
 
 export function createDownloadHandler({
   manifest,
-  blobBaseUrl = BLOB_BASE_URL,
+  mirrorBaseUrl = MIRROR_BASE_URL,
   fetchImpl = fetch,
   releasePageUrl = RELEASE_PAGE_URL,
   timeoutMs = 2500,
@@ -123,14 +124,14 @@ export function createDownloadHandler({
     let target = null;
 
     if (preferMirror) {
-      target = await resolveMirrorTarget(platform, { blobBaseUrl, fetchImpl, timeoutMs, manifest });
+      target = await resolveMirrorTarget(platform, { mirrorBaseUrl, fetchImpl, timeoutMs, manifest });
       if (!target && syncedUrl) {
         target = { url: syncedUrl, source: 'release', version: manifest?.version ?? null };
       }
     } else if (syncedUrl) {
       target = { url: syncedUrl, source: 'release', version: manifest?.version ?? null };
     } else {
-      target = await resolveMirrorTarget(platform, { blobBaseUrl, fetchImpl, timeoutMs, manifest });
+      target = await resolveMirrorTarget(platform, { mirrorBaseUrl, fetchImpl, timeoutMs, manifest });
     }
 
     if (target) {

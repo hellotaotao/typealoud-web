@@ -56,7 +56,10 @@ test('redirects desktop entrypoints to synced release installers without calling
 test('prefers mainland China mirror for CN visitors and falls back to synced installer for Linux', async () => {
   const handle = createDownloadHandler({
     manifest: sampleManifest,
-    fetchImpl: async () => Response.json(mirrorIndex),
+    fetchImpl: async (url) => {
+      assert.equal(url, 'https://models.typealoud.app/releases/current.json');
+      return Response.json(mirrorIndex);
+    },
   });
 
   const macRes = await handle(

@@ -91,16 +91,19 @@ test('every redirect of a removed page lands on a published page and replaces no
     assert.ok(!published.has(source),`${source} is still published`);
   }
 });
-test('model files, and nothing else under /download/, are sent to R2 with a redirect that can be undone', () => {
+test('large files under /download/ are sent to R2 with redirects that can be undone', () => {
   const {redirects} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));
   assert.deepEqual(redirects.filter(({source}) => source.startsWith('/download/')), [
     {source: '/download/models/:path*', destination: 'https://models.typealoud.app/models/:path*', permanent: false},
+    {source: '/download/runtime/:path*', destination: 'https://models.typealoud.app/runtime/:path*', permanent: false},
+    {source: '/download/releases/:tag(v[^/]+)/:file', destination: 'https://models.typealoud.app/releases/:tag/:file', permanent: false},
   ]);
 });
-test('fixed platform download rewrites precede the blob store wildcard rewrite', () => {
+test('fixed platform download rewrites precede the wildcard rewrite, which serves the small manifests from R2', () => {
   const {rewrites} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url),'utf8'));
   const wildcardIndex = rewrites.findIndex(rule => rule.source === '/download/:path*');
   assert.ok(wildcardIndex >= 0);
+  assert.equal(rewrites[wildcardIndex].destination, 'https://models.typealoud.app/:path*');
   for (const [source, destination] of [
     ['/download/mac', '/api/download?platform=macos'],
     ['/download/macos', '/api/download?platform=macos'],

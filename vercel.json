@@ -47,7 +47,9 @@
     { "source": "/iflytek-input-alternative", "destination": "/chinese-english-dictation", "permanent": true },
     { "source": "/zh/iflytek-input-alternative", "destination": "/zh/best-chinese-voice-input-mac", "permanent": true },
     { "source": "/zh/dragon-mac-alternative", "destination": "/zh/best-dictation-apps-mac", "permanent": true },
-    { "source": "/download/models/:path*", "destination": "https://models.typealoud.app/models/:path*", "permanent": false }
+    { "source": "/download/models/:path*", "destination": "https://models.typealoud.app/models/:path*", "permanent": false },
+    { "source": "/download/runtime/:path*", "destination": "https://models.typealoud.app/runtime/:path*", "permanent": false },
+    { "source": "/download/releases/:tag(v[^/]+)/:file", "destination": "https://models.typealoud.app/releases/:tag/:file", "permanent": false }
   ],
   "rewrites": [
     { "source": "/v1/polish", "destination": "/api/polish" },
@@ -57,7 +59,7 @@
     { "source": "/download/linux", "destination": "/api/download?platform=linux" },
     {
       "source": "/download/:path*",
-      "destination": "https://649ogrnzpi9dgfiw.public.blob.vercel-storage.com/:path*"
+      "destination": "https://models.typealoud.app/:path*"
     }
   ]
 }

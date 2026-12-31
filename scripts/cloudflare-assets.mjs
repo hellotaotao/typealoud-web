@@ -6,7 +6,7 @@ import { sitePages } from './site-pages.mjs';
 
 export function redirectsFile(redirects) {
   // Vercel drops a trailing slash before it matches; here each rule needs both spellings.
-  // The rule with a pattern sends model files to R2, which worker/index.js already serves itself.
+  // The rules with a pattern send files to R2, which worker/index.js already serves itself.
   return redirects.filter(({ source }) => !source.includes(':')).flatMap(({ source, destination, permanent }) =>
     [source, `${source}/`].map((from) => `${from} ${destination} ${permanent ? 308 : 307}\n`)).join('');
 }
