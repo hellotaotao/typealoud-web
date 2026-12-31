@@ -40,6 +40,19 @@ describe('trackEvent and download-flow analytics', () => {
     ])
   })
 
+  it('sends the same click to Google Analytics under a valid event name', () => {
+    const gtag = vi.fn()
+    vi.stubGlobal('window', { gtag, va: () => { throw new Error('blocked') } })
+
+    trackInstallerDownload({ platform: 'macos', placement: 'hero', source: 'release' })
+    trackMicrosoftStoreOpen({ placement: 'hero' })
+
+    expect(gtag.mock.calls).toEqual([
+      ['event', 'download_installer', { platform: 'macos', placement: 'hero', click_source: 'release' }],
+      ['event', 'open_microsoft_store', { platform: 'windows', placement: 'hero' }],
+    ])
+  })
+
   it('does nothing when the analytics queue is missing', () => {
     vi.stubGlobal('window', {})
     expect(() => trackEvent('Download')).not.toThrow()
