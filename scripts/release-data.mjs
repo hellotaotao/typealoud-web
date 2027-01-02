@@ -56,11 +56,13 @@ export function validateSnapshotUpdate(before, after) {
 }
 
 // Every installer a person might pick by hand, for the download page. Tauri names the ARM64
-// AppImage and rpm "aarch64" and the deb "arm64".
+// AppImage and rpm "aarch64", and the deb and Windows installers "arm64".
 const packageMatchers = {
   'macos-dmg': /_universal\.dmg$/,
   'windows-exe': /_x64-setup\.exe$/,
   'windows-msi': /_x64_en-US\.msi$/,
+  'windows-arm64-exe': /_arm64-setup\.exe$/,
+  'windows-arm64-msi': /_arm64_en-US\.msi$/,
   'linux-x64-deb': /_amd64\.deb$/,
   'linux-x64-rpm': /\.x86_64\.rpm$/,
   'linux-x64-appimage': /_amd64\.AppImage$/,

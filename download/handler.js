@@ -11,7 +11,7 @@ export const PLATFORM_SLUGS = {
 
 const assetMatchers = {
   macos: [/universal\.dmg$/i, /\.dmg$/i],
-  windows: [/x64-setup\.exe$/i, /\.exe$/i, /\.msi$/i],
+  windows: [/x64-setup\.exe$/i, /x64_en-US\.msi$/i],
   linux: [/amd64\.AppImage$/i, /\.AppImage$/i, /amd64\.deb$/i, /\.deb$/i],
 };
 

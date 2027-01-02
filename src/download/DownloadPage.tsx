@@ -54,6 +54,7 @@ export default function DownloadPage({ locale = 'en' }: { locale?: Locale }) {
   const version = syncedDownloads.version.replace(/^v/, '')
   // A fixed time zone keeps the prerendered date and the visitor's the same.
   const released = new Date(syncedDownloads.publishedAt).toLocaleDateString(zh ? 'zh-CN' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  const windowsArm = Boolean(packages['windows-arm64-exe'])
   const processors = linuxProcessors.filter(({ id }) => linuxFormats.some((format) => packages[`linux-${id}-${format.id}`]))
 
   return (
@@ -98,11 +99,23 @@ export default function DownloadPage({ locale = 'en' }: { locale?: Locale }) {
               <a className="package-link" href={windowsStoreUrl} onClick={() => trackMicrosoftStoreOpen({ placement })}><span>{zh ? '从微软商店安装' : 'Get it from Microsoft Store'}</span></a>
             </div>
             <h3>{zh ? '安装包' : 'Direct installers'}</h3>
-            <p>{zh ? '支持 Intel 和 AMD 处理器，ARM 电脑请从微软商店安装。.msi 适用于企业部署。' : 'For Intel and AMD PCs; on ARM, use the Microsoft Store. Use the .msi for managed deployment.'}</p>
+            <p>{windowsArm
+              ? (zh ? '.msi 适用于企业部署。' : 'Use the .msi for managed deployment.')
+              : (zh ? '支持 Intel 和 AMD 处理器，ARM 电脑请从微软商店安装。.msi 适用于企业部署。' : 'For Intel and AMD PCs; on ARM, use the Microsoft Store. Use the .msi for managed deployment.')}</p>
+            {windowsArm && <h4>{zh ? 'x64（Intel、AMD）' : 'x64 (Intel, AMD)'}</h4>}
             <div className="package-list">
               <PackageLink id="windows-exe">{zh ? '安装程序（.exe）' : 'Installer (.exe)'}</PackageLink>
               <PackageLink id="windows-msi">{zh ? 'MSI 包（.msi）' : 'MSI package (.msi)'}</PackageLink>
             </div>
+            {windowsArm && (
+              <>
+                <h4>ARM64</h4>
+                <div className="package-list">
+                  <PackageLink id="windows-arm64-exe">{zh ? '安装程序（.exe）' : 'Installer (.exe)'}</PackageLink>
+                  <PackageLink id="windows-arm64-msi">{zh ? 'MSI 包（.msi）' : 'MSI package (.msi)'}</PackageLink>
+                </div>
+              </>
+            )}
             <p>{zh ? '安装包未经代码签名。如果出现 SmartScreen 提示，请点击“更多信息”，再点击“仍要运行”。' : 'These installers are not code-signed. If SmartScreen appears, select More info, then Run anyway.'}</p>
           </section>
 

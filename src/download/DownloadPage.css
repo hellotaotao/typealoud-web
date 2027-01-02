@@ -4,6 +4,7 @@
 .download-body > section { scroll-margin-top: 24px; }
 .download-body > section + section { padding-top: 58px; border-top: 1px solid var(--updates-line); }
 .download-body h3 { margin: 32px 0 10px; font-size: 1.15rem; font-weight: 750; letter-spacing: -0.02em; }
+.download-body h4 { margin: 20px 0 -6px; font-size: 1rem; font-weight: 700; }
 .download-body h3 code { margin-left: 6px; font-size: 0.75em; font-weight: 500; }
 .download-body ol, .download-body ul { margin: 18px 0 0; padding-left: 1.3em; color: #354b52; font-size: 1.04rem; line-height: 1.7; }
 .download-body li + li { margin-top: 8px; }

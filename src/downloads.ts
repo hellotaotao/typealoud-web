@@ -24,6 +24,8 @@ export type PackageId =
   | 'macos-dmg'
   | 'windows-exe'
   | 'windows-msi'
+  | 'windows-arm64-exe'
+  | 'windows-arm64-msi'
   | `linux-${'x64' | 'arm64'}-${'deb' | 'rpm' | 'appimage'}`
 
 export interface ReleasePackage {
@@ -68,7 +70,7 @@ const mirrorBaseUrl = '/download/'
 
 const assetMatchers: Record<DownloadPlatform, RegExp[]> = {
   macos: [/universal\.dmg$/i, /\.dmg$/i],
-  windows: [/x64-setup\.exe$/i, /\.exe$/i, /\.msi$/i],
+  windows: [/x64-setup\.exe$/i, /x64_en-US\.msi$/i],
   linux: [/amd64\.AppImage$/i, /\.AppImage$/i, /amd64\.deb$/i, /\.deb$/i],
 }
 

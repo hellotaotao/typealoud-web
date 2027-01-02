@@ -103,8 +103,12 @@ test('extracts synced installer URLs from the latest published release only', ()
   });
 });
 
-test('lists x64 and ARM64 Linux packages under the names Tauri gives them, never a signature', () => {
+test('lists x64 and ARM64 packages under the names Tauri gives them, never a signature', () => {
   const names = {
+    'windows-exe': 'TypeAloud_1.31.0_x64-setup.exe',
+    'windows-msi': 'TypeAloud_1.31.0_x64_en-US.msi',
+    'windows-arm64-exe': 'TypeAloud_1.31.0_arm64-setup.exe',
+    'windows-arm64-msi': 'TypeAloud_1.31.0_arm64_en-US.msi',
     'linux-x64-deb': 'TypeAloud_1.31.0_amd64.deb',
     'linux-x64-rpm': 'TypeAloud-1.31.0-1.x86_64.rpm',
     'linux-x64-appimage': 'TypeAloud_1.31.0_amd64.AppImage',
@@ -118,4 +122,5 @@ test('lists x64 and ARM64 Linux packages under the names Tauri gives them, never
   const { packages, platforms } = extractLatestDownloads([{...item('v1.31.0'), assets}]);
   assert.deepEqual(Object.fromEntries(Object.entries(packages).map(([id, { name }]) => [id, name])), names);
   assert.equal(platforms.linux.name, names['linux-x64-appimage']);
+  assert.equal(platforms.windows.name, names['windows-exe']);
 });
