@@ -63,7 +63,7 @@ export const windowsStoreUrl = `https://apps.microsoft.com/detail/${windowsStore
 export const showWindowsDirectInstaller: boolean = true
 
 // The mainland-China mirror: TypeAloud's release workflow copies each release's
-// macOS and Windows installers into this site's /download path, because GitHub
+// installers into this site's /download path, because GitHub
 // is slow or unreachable from mainland China. The index names the current files.
 export const mirrorIndexUrl = '/download/releases/current.json'
 const mirrorBaseUrl = '/download/'
@@ -229,7 +229,7 @@ async function resolveMirrorDownloadUrl(
 }
 
 // The installer a visitor picked by hand. In mainland China it comes from the mirror when the
-// mirror has that exact file; Linux packages are not mirrored.
+// mirror has that exact file.
 export async function resolvePackageUrl(
   file: ReleasePackage,
   { fetchRelease = (url) => fetch(url), timeZone = currentTimeZone() }: Pick<ResolveDownloadTargetOptions, 'fetchRelease' | 'timeZone'> = {},
