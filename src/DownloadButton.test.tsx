@@ -8,7 +8,7 @@ import { executeDownloadAction } from './useDownload'
 describe('DownloadButton states', () => {
   it('renders platform picker link when device is unknown', () => {
     const html = renderToStaticMarkup(<DownloadButton locale="zh" placement="hero" />)
-    expect(html).toContain('href="/zh#platforms"')
+    expect(html).toContain('href="/zh/download"')
     expect(html).toContain('选择下载平台')
     expect(html).not.toContain('复制电脑下载页链接')
   })

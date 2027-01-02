@@ -103,11 +103,11 @@ function HeroSection({ locale, device }: { locale: Locale; device: VisitorDevice
           </h1>
           <p className="hero-description">{t('Turn your voice into text on your device, right in the app you’re using—even when you mix languages.')}</p>
           <div className="hero-actions">
-            <DownloadButton locale={locale} placement="hero" platformsHref="#platforms" />
+            <DownloadButton locale={locale} placement="hero" />
             {device.kind !== 'mobile' && (
               <a
                 className="text-link"
-                href="#platforms"
+                href={localizedPath('download', locale)}
                 onClick={() => trackPlatformPickerOpen({ placement: 'hero', device: device.kind, source: 'all-platforms-link' })}
               >
                 {t('All platforms')}
@@ -302,6 +302,9 @@ function PlatformCard({
           onOpenGitHubReleases={onOpenGitHubReleases}
         />
       )}
+      {platform.id === 'linux' && (
+        <a className="platform-direct" href={`${localizedPath('download', locale)}#linux`}>{t('deb, rpm and ARM64 packages')}</a>
+      )}
       {platform.id === 'windows' && showWindowsDirectInstaller && (
         <WindowsDirectInstaller locale={locale} initialNoMatch={initialNoMatch} />
       )}
@@ -380,11 +383,11 @@ function DownloadSection({ locale, device }: { locale: Locale; device: VisitorDe
           <summary>{t('Which local engine should I choose?')}</summary>
           <p>{t('Start with Qwen3-ASR 0.6B, a ~1 GB one-time download. Qwen3-ASR 1.7B (~2.52 GB) is more accurate but slower; the app suggests it when this computer runs 0.6B fast enough. Nemotron live transcription is experimental. On slower computers, cloud transcription with your own OpenRouter or OpenAI key is the faster choice.')}</p>
         </details>
-        <DownloadButton locale={locale} placement="download-section" platformsHref="#platforms" />
+        <DownloadButton locale={locale} placement="download-section" />
         {device.kind !== 'mobile' && (
           <a
             className="download-other"
-            href="#platforms"
+            href={localizedPath('download', locale)}
             onClick={() => trackPlatformPickerOpen({ placement: 'download-section', device: device.kind, source: 'all-platforms-link' })}
           >
             {t('All platforms')}
@@ -405,6 +408,7 @@ function SiteFooter({ locale }: { locale: Locale }) {
           <span>TypeAloud</span>
         </a>
         <p>{t('Voice to text. On your device.')}</p>
+        <a href={localizedPath('download', locale)}>{t('All downloads')}</a>
         <a href={localizedPath('updates', locale)}>{t('Changelog')}</a>
         <a href={localizedPath('privacy', locale)}>{t('Privacy policy')}</a>
         <MoreAppsLink locale={locale} />

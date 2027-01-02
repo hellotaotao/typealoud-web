@@ -11,9 +11,10 @@ try {
   const {default: UpdatesPage} = await server.ssrLoadModule('/src/updates/UpdatesPage.tsx');
   const {default: LandingPage} = await server.ssrLoadModule('/src/landing/LandingPage.tsx');
   const {default: PrivacyPage} = await server.ssrLoadModule('/src/privacy/PrivacyPage.tsx');
+  const {default: DownloadPage} = await server.ssrLoadModule('/src/download/DownloadPage.tsx');
   const landingIds = new Set(landingPages.map(({id}) => id));
   for (const {page,locale,path} of sitePages) {
-    const element = page === 'home' ? createElement(App,{locale,preview:null}) : page === 'privacy' ? createElement(PrivacyPage,{locale}) : createElement(landingIds.has(page) ? LandingPage : UpdatesPage,{page,locale});
+    const element = page === 'home' ? createElement(App,{locale,preview:null}) : page === 'download' ? createElement(DownloadPage,{locale}) : page === 'privacy' ? createElement(PrivacyPage,{locale}) : createElement(landingIds.has(page) ? LandingPage : UpdatesPage,{page,locale});
     const markup = renderToString(element);
     const html = renderDocument(template,markup,page,locale);
     if (path === '/') {

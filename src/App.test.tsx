@@ -61,7 +61,7 @@ describe('TypeAloud launch page', () => {
     expect(html).toContain('Hold. Speak. Release.')
     expect(html).not.toContain('Download for Mac')
     expect(html).toContain('Choose your platform')
-    expect(html).toContain('href="#platforms"')
+    expect(html).toContain('href="/download"')
     expect(html).toContain('id="platforms"')
     expect(html).toContain('All platforms')
     expect(html).toContain('href="/download/mac"')

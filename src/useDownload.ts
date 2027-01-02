@@ -60,7 +60,7 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 
 // Where a download link sits on the page, reported with download-flow events so
 // placements can be compared. The page path is recorded by Web Analytics itself.
-export type DownloadPlacement = 'header' | 'hero' | 'download-section' | 'platforms' | 'landing-hero' | 'landing-cta'
+export type DownloadPlacement = 'header' | 'hero' | 'download-section' | 'platforms' | 'landing-hero' | 'landing-cta' | 'download-page'
 
 export interface UseDownloadOptions {
   platformsHref?: string

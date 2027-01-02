@@ -1,5 +1,5 @@
 import syncedDownloads from './content/downloads.json'
-import type { Locale } from './i18n'
+import { localizedPath, type Locale } from './i18n'
 
 export type DownloadPlatform = 'macos' | 'windows' | 'linux'
 
@@ -18,6 +18,18 @@ export interface SyncedDownloadManifest {
   publishedAt?: string | null
   releaseUrl?: string | null
   platforms?: Partial<Record<DownloadPlatform, { name?: string; url?: string } | null>>
+}
+
+export type PackageId =
+  | 'macos-dmg'
+  | 'windows-exe'
+  | 'windows-msi'
+  | `linux-${'x64' | 'arm64'}-${'deb' | 'rpm' | 'appimage'}`
+
+export interface ReleasePackage {
+  name: string
+  url: string
+  size: number | null
 }
 
 interface FetchResponse {
@@ -65,7 +77,7 @@ export function getDownloadEntryUrl(platform: DownloadPlatform): string {
 }
 
 export function getDesktopDownloadPageUrl(locale: Locale): string {
-  return locale === 'zh' ? 'https://typealoud.app/zh#platforms' : 'https://typealoud.app/#platforms'
+  return `https://typealoud.app${localizedPath('download', locale)}`
 }
 
 export function detectVisitorDevice(
@@ -196,19 +208,35 @@ async function fetchJson(url: string, fetchImpl: FetchDownloadMeta): Promise<Rec
   }
 }
 
+async function fetchMirrorAssets(fetchImpl: FetchDownloadMeta): Promise<ReleaseAsset[]> {
+  const paths = (await fetchJson(mirrorIndexUrl, fetchImpl))?.paths
+  if (!Array.isArray(paths)) {
+    return []
+  }
+
+  return paths
+    .filter((path): path is string => typeof path === 'string' && path.startsWith('releases/') && !path.includes('..'))
+    .map((path) => ({ name: path.slice(path.lastIndexOf('/') + 1), browser_download_url: mirrorBaseUrl + path }))
+}
+
 async function resolveMirrorDownloadUrl(
   platform: DownloadPlatform,
   fetchImpl: FetchDownloadMeta,
 ): Promise<string | null> {
-  const paths = (await fetchJson(mirrorIndexUrl, fetchImpl))?.paths
-  if (!Array.isArray(paths)) {
-    return null
-  }
+  return selectReleaseAsset(platform, await fetchMirrorAssets(fetchImpl))?.browser_download_url ?? null
+}
 
-  const assets = paths
-    .filter((path): path is string => typeof path === 'string' && path.startsWith('releases/') && !path.includes('..'))
-    .map((path) => ({ name: path.slice(path.lastIndexOf('/') + 1), browser_download_url: mirrorBaseUrl + path }))
-  return selectReleaseAsset(platform, assets)?.browser_download_url ?? null
+// The installer a visitor picked by hand. In mainland China it comes from the mirror when the
+// mirror has that exact file; Linux packages are not mirrored.
+export async function resolvePackageUrl(
+  file: ReleasePackage,
+  { fetchRelease = (url) => fetch(url), timeZone = currentTimeZone() }: Pick<ResolveDownloadTargetOptions, 'fetchRelease' | 'timeZone'> = {},
+): Promise<{ url: string; source: 'release' | 'mirror' }> {
+  if (isMainlandChinaTimeZone(timeZone)) {
+    const copy = (await fetchMirrorAssets(fetchRelease)).find(({ name }) => name === file.name)
+    if (copy) return { url: copy.browser_download_url, source: 'mirror' }
+  }
+  return { url: file.url, source: 'release' }
 }
 
 function isValidResolvedTargetUrl(url: unknown): url is string {

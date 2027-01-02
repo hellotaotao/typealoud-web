@@ -4,6 +4,10 @@ export const siteUrl = 'https://typealoud.app';
 export const landingPages = JSON.parse(readFileSync(new URL('../src/content/landingPages.json', import.meta.url), 'utf8')).pages;
 const metadata = {
   en: {
+    download: {
+      title: 'Download TypeAloud for Mac, Windows and Linux',
+      description: 'Every TypeAloud installer in one place, with steps: macOS, Windows from Microsoft Store or an installer, and Linux deb, rpm and AppImage for x64 and ARM64.',
+    },
     home: {
       title: 'TypeAloud | Free Offline Voice Typing for Mac & Windows',
       description: 'Free local dictation for macOS and Windows, without an account or subscription. Optional cloud text polishing uses your own API key.',
@@ -22,6 +26,10 @@ const metadata = {
     },
   },
   zh: {
+    download: {
+      title: '下载 TypeAloud：Mac、Windows、Linux 安装方法',
+      description: 'TypeAloud 全部安装包和安装步骤：macOS，Windows 微软商店或安装包，以及 Linux 的 deb、rpm、AppImage（x64 和 ARM64）。',
+    },
     home: {
       title: 'TypeAloud：免费离线语音输入法，支持 macOS 和 Windows',
       description: '在 macOS 和 Windows 上开口输入，支持中英混说，可输出简体或繁体。本地听写免费，无需账号或订阅。可选云端文字润色使用你自己的 API key。',
@@ -44,7 +52,7 @@ for (const landing of landingPages) {
   // A landing page written for one language's readers has only that language's copy.
   for (const locale of ['en','zh']) if (landing[locale]) metadata[locale][landing.id] = {title:landing[locale].title, description:landing[locale].description};
 }
-const pageIds = ['home','updates','changelog','privacy',...landingPages.map(({id}) => id)];
+const pageIds = ['home','download','updates','changelog','privacy',...landingPages.map(({id}) => id)];
 
 export function pageMetadata(page, locale = 'en') {
   if (!Object.hasOwn(metadata, locale) || !Object.hasOwn(metadata[locale], page)) throw new Error(`Unknown page or locale: ${page}/${locale}`);

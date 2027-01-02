@@ -20,7 +20,7 @@ const downloadPlatforms = {
 export default function DownloadButton({
   locale,
   placement,
-  platformsHref = `${localizedPath('home', locale)}#platforms`,
+  platformsHref = localizedPath('download', locale),
   initialDevice,
   initialNoMatch = false,
 }: {

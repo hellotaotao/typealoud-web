@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { landingPages, sitePages, pageLocales, pageMetadata } from './site-pages.mjs';
 const releases = JSON.parse(await readFile('src/content/releases.json', 'utf8'));
+const downloads = JSON.parse(await readFile('src/content/downloads.json', 'utf8'));
 const milestones = JSON.parse(await readFile('src/content/milestones.json', 'utf8'));
 // Matches how React's server renderer escapes text content.
 const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
@@ -34,6 +35,9 @@ test('built pages contain localized HTML, reciprocal metadata and working local 
     } else if(page === 'updates') {
       for(const milestone of milestones) assert.ok(html.includes(`id="${milestone.id}"`),milestone.id);
       assert.ok(html.includes(locale === 'zh' ? '首次' : 'First introduced'));
+    } else if(page === 'download') {
+      for(const id of ['macos','windows','linux']) assert.ok(html.includes(`id="${id}"`),`${path}: ${id}`);
+      for(const {url:file} of Object.values(downloads.packages)) assert.ok(html.includes(`href="${file}"`),`${path}: ${file}`);
     } else if(page === 'privacy') {
       for(const text of ['PostHog','daily_usage','<table','<pre>']) assert.ok(html.includes(text),`${path}: ${text}`);
       assert.ok(html.includes(locale === 'zh' ? '绝不发送' : 'What is never sent'));
@@ -65,7 +69,7 @@ test('Chinese Typeless alternative gives a Windows-first offline workflow, prese
   assert.ok(html.includes('Ctrl+Win'));
   assert.ok(html.includes('Qwen3-ASR 0.6B'));
   assert.ok(html.includes('先检查这个 API 的 error handling，再补一个 unit test'));
-  assert.ok(html.includes('href="/zh#platforms"'));
+  assert.ok(html.includes('href="/zh/download"'));
   assert.ok(html.includes('TypeAloud：Windows 和 Mac 免费离线语音输入。'));
   assert.ok(!html.includes('TypeAloud：免费的 Mac 语音输入，在本机转写。'));
   assert.ok(html.includes('rel="canonical" href="https://typealoud.app/zh/typeless-alternative"'));

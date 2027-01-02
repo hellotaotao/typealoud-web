@@ -27,8 +27,8 @@ test('sitemap exposes homepage and both independent views without artificial dat
   assert.ok(!xml.includes('<lastmod>'));
 });
 
-test('serves six language-specific metadata documents with reciprocal alternatives', () => {
-  for (const page of ['home','updates','changelog','privacy']) {
+test('serves language-specific metadata documents with reciprocal alternatives', () => {
+  for (const page of ['home','download','updates','changelog','privacy']) {
     for (const locale of ['en','zh']) {
       const meta = pageMetadata(page,locale);
       const path = `${locale === 'zh' ? '/zh' : ''}${page === 'home' ? '' : `/${page}`}` || '/';
@@ -47,7 +47,7 @@ test('serves six language-specific metadata documents with reciprocal alternativ
 });
 test('sitemap includes every language each page is written in', () => {
   const sitemap = renderSitemap();
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,8 + landingPages.reduce((sum,page) => sum + pageLocales(page.id).length,0));
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,10 + landingPages.reduce((sum,page) => sum + pageLocales(page.id).length,0));
   assert.deepEqual(pageLocales('dragon-mac-alternative'),['en']);
   assert.deepEqual(pageLocales('best-chinese-voice-input-mac'),['zh']);
   assert.ok(!sitemap.includes('/zh/dragon-mac-alternative'));

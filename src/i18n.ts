@@ -18,8 +18,8 @@ export const landingPageIds = [
   'qwen3-asr-mac',
 ] as const
 export type LandingPageId = (typeof landingPageIds)[number]
-export type Page = 'home' | 'updates' | 'changelog' | 'privacy' | LandingPageId
-const pages: readonly Page[] = ['home', 'updates', 'changelog', 'privacy', ...landingPageIds]
+export type Page = 'home' | 'download' | 'updates' | 'changelog' | 'privacy' | LandingPageId
+const pages: readonly Page[] = ['home', 'download', 'updates', 'changelog', 'privacy', ...landingPageIds]
 
 // Landing pages written for one language's readers only; every other page exists in both.
 const singleLanguagePages: Partial<Record<Page, Locale>> = {

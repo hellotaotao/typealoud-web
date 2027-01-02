@@ -25,6 +25,8 @@ const chinese = {
   'Primary tested platform': '主要测试平台',
   'Experimental': '实验阶段',
   'Beta': '测试版',
+  'deb, rpm and ARM64 packages': 'deb、rpm 和 ARM64 安装包',
+  'All downloads': '全部下载',
   'Installs and updates through Microsoft Store.': '通过微软商店安装和更新。',
   'Direct installer (unsigned, so SmartScreen may warn)': '直接下载安装包（没有代码签名，SmartScreen 可能会提醒）',
   'Works on X11 desktops and GNOME 48 or later. Checked on virtual desktops, not yet on a real Linux machine.': '支持 X11 桌面和 GNOME 48 及以上版本。只在虚拟桌面上检查过，还没有在真实的 Linux 电脑上测试。',

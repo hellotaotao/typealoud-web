@@ -1,0 +1,24 @@
+.download-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.download-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--updates-line); border-radius: 999px; background: #fff; color: var(--updates-teal); font-size: 0.9rem; font-weight: 700; }
+.download-jump a:hover { border-color: var(--updates-teal); }
+.download-body > section { scroll-margin-top: 24px; }
+.download-body > section + section { padding-top: 58px; border-top: 1px solid var(--updates-line); }
+.download-body h3 { margin: 32px 0 10px; font-size: 1.15rem; font-weight: 750; letter-spacing: -0.02em; }
+.download-body h3 code { margin-left: 6px; font-size: 0.75em; font-weight: 500; }
+.download-body ol, .download-body ul { margin: 18px 0 0; padding-left: 1.3em; color: #354b52; font-size: 1.04rem; line-height: 1.7; }
+.download-body li + li { margin-top: 8px; }
+.package-list { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 18px; }
+.package-link { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 10px 20px; border: 1px solid var(--updates-teal); border-radius: 10px; background: #fff; color: var(--updates-teal); font-weight: 700; }
+.package-link:hover { background: #eef4f1; }
+.package-link small { color: var(--updates-muted); font-size: 0.8rem; font-weight: 500; }
+.install-commands summary { padding-block: 10px; color: var(--updates-teal); font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+.install-commands pre { margin: 6px 0 16px; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--updates-line); border-radius: 10px; background: #fff; }
+.install-commands pre code { padding: 0; background: none; font-size: 0.86rem; line-height: 1.6; overflow-wrap: normal; }
+@media (max-width: 720px) {
+  .download-body > section + section { padding-top: 44px; }
+}
+.download-body ol + p { margin-top: 18px; }
+.install-commands p { margin-bottom: 12px; }
+.landing-hero > .download-version { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; max-width: none; margin-top: 22px; color: var(--updates-muted); font-size: 1rem; }
+.download-version strong { color: var(--updates-ink); font-size: 1.2rem; font-weight: 750; }
+.download-version a { color: var(--updates-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }

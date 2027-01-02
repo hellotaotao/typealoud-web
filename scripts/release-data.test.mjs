@@ -94,5 +94,28 @@ test('extracts synced installer URLs from the latest published release only', ()
         url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_amd64.AppImage',
       },
     },
+    packages: {
+      'macos-dmg': { name: 'TypeAloud_1.25.1_universal.dmg', url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_universal.dmg', size: null },
+      'windows-exe': { name: 'TypeAloud_1.25.1_x64-setup.exe', url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_x64-setup.exe', size: null },
+      'windows-msi': { name: 'TypeAloud_1.25.1_x64_en-US.msi', url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_x64_en-US.msi', size: null },
+      'linux-x64-appimage': { name: 'TypeAloud_1.25.1_amd64.AppImage', url: 'https://github.com/hellotaotao/typealoud/releases/download/v1.25.1/TypeAloud_1.25.1_amd64.AppImage', size: null },
+    },
   });
+});
+
+test('lists x64 and ARM64 Linux packages under the names Tauri gives them, never a signature', () => {
+  const names = {
+    'linux-x64-deb': 'TypeAloud_1.31.0_amd64.deb',
+    'linux-x64-rpm': 'TypeAloud-1.31.0-1.x86_64.rpm',
+    'linux-x64-appimage': 'TypeAloud_1.31.0_amd64.AppImage',
+    'linux-arm64-deb': 'TypeAloud_1.31.0_arm64.deb',
+    'linux-arm64-rpm': 'TypeAloud-1.31.0-1.aarch64.rpm',
+    'linux-arm64-appimage': 'TypeAloud_1.31.0_aarch64.AppImage',
+  };
+  const assets = Object.values(names).reverse().flatMap(name => [`${name}.sig`, name]).map(name => ({
+    name, size: 5, browser_download_url: `https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/${name}`,
+  }));
+  const { packages, platforms } = extractLatestDownloads([{...item('v1.31.0'), assets}]);
+  assert.deepEqual(Object.fromEntries(Object.entries(packages).map(([id, { name }]) => [id, name])), names);
+  assert.equal(platforms.linux.name, names['linux-x64-appimage']);
 });

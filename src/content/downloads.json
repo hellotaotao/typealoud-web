@@ -15,5 +15,52 @@
       "name": "TypeAloud_1.31.0_amd64.AppImage",
       "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_amd64.AppImage"
     }
+  },
+  "packages": {
+    "macos-dmg": {
+      "name": "TypeAloud_1.31.0_universal.dmg",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_universal.dmg",
+      "size": 53698722
+    },
+    "windows-exe": {
+      "name": "TypeAloud_1.31.0_x64-setup.exe",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_x64-setup.exe",
+      "size": 34796257
+    },
+    "windows-msi": {
+      "name": "TypeAloud_1.31.0_x64_en-US.msi",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_x64_en-US.msi",
+      "size": 37335040
+    },
+    "linux-x64-deb": {
+      "name": "TypeAloud_1.31.0_amd64.deb",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_amd64.deb",
+      "size": 37494158
+    },
+    "linux-x64-rpm": {
+      "name": "TypeAloud-1.31.0-1.x86_64.rpm",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud-1.31.0-1.x86_64.rpm",
+      "size": 37500376
+    },
+    "linux-x64-appimage": {
+      "name": "TypeAloud_1.31.0_amd64.AppImage",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_amd64.AppImage",
+      "size": 126216696
+    },
+    "linux-arm64-deb": {
+      "name": "TypeAloud_1.31.0_arm64.deb",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_arm64.deb",
+      "size": 33324820
+    },
+    "linux-arm64-rpm": {
+      "name": "TypeAloud-1.31.0-1.aarch64.rpm",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud-1.31.0-1.aarch64.rpm",
+      "size": 33329854
+    },
+    "linux-arm64-appimage": {
+      "name": "TypeAloud_1.31.0_aarch64.AppImage",
+      "url": "https://github.com/hellotaotao/typealoud/releases/download/v1.31.0/TypeAloud_1.31.0_aarch64.AppImage",
+      "size": 119573000
+    }
   }
 }

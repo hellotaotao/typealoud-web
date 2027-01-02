@@ -41,6 +41,8 @@ Every scene rests on a complete static frame when `prefers-reduced-motion` is se
 - Windows download buttons open the Microsoft Store listing (`windowsStoreId` in `src/downloads.ts`) and report `Open Microsoft Store` instead of `Download Installer`. `showWindowsDirectInstaller` in the same file adds a small link to the unsigned installer on the Windows platform card; `/download/windows` keeps serving that installer either way.
 - Mac and Linux downloads resolve current GitHub assets on a normal click. Modified clicks, metadata errors or missing assets open the latest release page instead of a pinned obsolete installer.
 
+- `/download` (`src/download/DownloadPage.tsx`) lists every installer with its install steps, for visitors on another computer or with a processor the button cannot detect. Its files come from `packages` in `src/content/downloads.json`, written by `npm run releases:sync`; a package missing from the release is not shown.
+
 ## Development and validation
 
 ```bash

@@ -55,6 +55,27 @@ export function validateSnapshotUpdate(before, after) {
   }
 }
 
+// Every installer a person might pick by hand, for the download page. Tauri names the ARM64
+// AppImage and rpm "aarch64" and the deb "arm64".
+const packageMatchers = {
+  'macos-dmg': /_universal\.dmg$/,
+  'windows-exe': /_x64-setup\.exe$/,
+  'windows-msi': /_x64_en-US\.msi$/,
+  'linux-x64-deb': /_amd64\.deb$/,
+  'linux-x64-rpm': /\.x86_64\.rpm$/,
+  'linux-x64-appimage': /_amd64\.AppImage$/,
+  'linux-arm64-deb': /_arm64\.deb$/,
+  'linux-arm64-rpm': /\.aarch64\.rpm$/,
+  'linux-arm64-appimage': /_aarch64\.AppImage$/,
+};
+
+function listPackages(assets) {
+  return Object.fromEntries(Object.entries(packageMatchers).flatMap(([id, matcher]) => {
+    const asset = assets.find(({ name }) => matcher.test(name));
+    return asset ? [[id, { name: asset.name, url: asset.browser_download_url, size: asset.size ?? null }]] : [];
+  }));
+}
+
 export function extractLatestDownloads(records) {
   const normalized = normalizeReleases(records);
   if (!normalized.length) return null;
@@ -84,5 +105,6 @@ export function extractLatestDownloads(records) {
       windows: pick('windows'),
       linux: pick('linux'),
     },
+    packages: listPackages(validAssets),
   };
 }

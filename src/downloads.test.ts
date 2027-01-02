@@ -100,8 +100,8 @@ describe('fixed entrypoints and desktop download page urls', () => {
   })
 
   it('builds localized desktop download page urls', () => {
-    expect(getDesktopDownloadPageUrl('en')).toBe('https://typealoud.app/#platforms')
-    expect(getDesktopDownloadPageUrl('zh')).toBe('https://typealoud.app/zh#platforms')
+    expect(getDesktopDownloadPageUrl('en')).toBe('https://typealoud.app/download')
+    expect(getDesktopDownloadPageUrl('zh')).toBe('https://typealoud.app/zh/download')
   })
 
   it('parses ?download_unavailable query parameter safely', () => {

@@ -51,6 +51,8 @@ export function trackInstallerDownload(data: {
   platform: string
   placement: string
   source: 'release' | 'mirror' | 'entry'
+  // Which installer, when the visitor picked one by hand on the download page.
+  package?: string
 }): void {
   trackEvent(AnalyticsEvents.downloadInstaller, data)
 }
